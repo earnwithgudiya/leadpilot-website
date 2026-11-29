@@ -347,25 +347,127 @@ function showDraft(id){
     }
   };
 
-  $("sendWhatsAppDraft").onclick=async()=>{
-    const btn=$("sendWhatsAppDraft");
-    if(!l.phone){toast("Add this lead’s WhatsApp number (with country code) first, then save the lead.");return;}
-    const message=textarea.value.trim();
-    if(!message){toast("Write a message before sending.");return;}
-    if(!currentUser){toast("Please sign in first.");return;}
-    btn.disabled=true;btn.textContent="Sending…";
-    try{
-      const {data,error}=await sb.functions.invoke("whatsapp-send",{body:{to:l.phone,message}});
-      if(error)throw new Error(error.message||"WhatsApp request failed");
-      if(!data?.success)throw new Error(typeof data?.error==="string"?data.error:JSON.stringify(data?.error||"Message was not accepted."));
-      aiStatus.textContent="✓ Meta accepted the WhatsApp message request. Delivery status may update separately.";
-      toast("WhatsApp message accepted by Meta.");
-    }catch(err){
-      console.error("WhatsApp send error:",err);
-      toast("WhatsApp: "+err.message);
-      aiStatus.textContent="WhatsApp message was not confirmed. Check the number, test-recipient access, and Edge Function logs.";
-    }finally{btn.disabled=false;btn.textContent="Send WhatsApp";}
-  };
+ $("sendWhatsAppDraft").onclick=async()=>{
+  const btn=$("sendWhatsAppDraft");
+
+  if(!l.phone){
+    toast("Add this lead's WhatsApp number with country code first.");
+    return;
+  }
+
+  const message=textarea.value.trim();
+
+  if(!message){
+    toast("Write a message before sending.");
+    return;
+  }
+
+  if(!currentUser){
+    toast("Please sign in first.");
+    return;
+  }
+
+  if(btn.dataset.sending==="true")return;
+
+  btn.dataset.sending="true";
+  btn.disabled=true;
+  btn.textContent="Sending...";
+
+  aiStatus.textContent="Connecting to WhatsApp...";
+
+  try{
+    const {data,error}=await sb.functions.invoke(
+      "whatsapp-send",
+      {
+        body:{
+          to:l.phone,
+          message:message
+        }
+      }
+    );
+
+    if(error){
+      let details=null;
+
+      try{
+        if(error.context){
+          details=await error.context.json();
+        }
+      }catch(e){
+        details=null;
+      }
+
+      console.error("WhatsApp HTTP error:",{
+        message:error.message,
+        details:details
+      });
+
+      const metaError=details?.error;
+
+      const readableError=
+        typeof metaError==="string"
+          ?metaError
+          :metaError?.message||
+           details?.message||
+           error.message||
+           "WhatsApp request failed.";
+
+      const code=details?.meta_code||
+                 metaError?.code||
+                 null;
+
+      throw new Error(
+        code
+          ?readableError+" (Error code: "+code+")"
+          :readableError
+      );
+    }
+
+    if(!data){
+      throw new Error("No response received from WhatsApp function.");
+    }
+
+    if(!data.success){
+      const readableError=
+        typeof data.error==="string"
+          ?data.error
+          :data.error?.message||
+           JSON.stringify(data.error)||
+           "Message was not accepted.";
+
+      throw new Error(
+        data.meta_code
+          ?readableError+" (Error code: "+data.meta_code+")"
+          :readableError
+      );
+    }
+
+    aiStatus.textContent=
+      "✓ WhatsApp message accepted by Meta. Delivery confirmation may follow.";
+
+    toast("WhatsApp message accepted by Meta.");
+
+    console.log("WhatsApp success:",data);
+
+  }catch(err){
+
+    console.error("WhatsApp sending failure:",err);
+
+    const errorMessage=err.message||"Unknown WhatsApp error.";
+
+    toast("WhatsApp: "+errorMessage);
+
+    aiStatus.textContent=
+      "WhatsApp failed: "+errorMessage;
+
+  }finally{
+
+    btn.disabled=false;
+    btn.dataset.sending="false";
+    btn.textContent="Send WhatsApp";
+
+  }
+};
 
   $("saveGmailDraft").onclick=async()=>{
     const btn=$("saveGmailDraft");
