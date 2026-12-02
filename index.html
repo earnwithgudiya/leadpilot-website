@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">\n<meta name="description" content="LeadPilot — secure lead management and follow-up workspace.">\n<meta name="leadpilot-build" content="2026.11-whatsapp-phone-1">
+<meta name="theme-color" content="#080d1b">\n<meta name="description" content="LeadPilot — secure lead management and follow-up workspace.">\n<meta name="leadpilot-build" content="2026.12-ai-sales-studio-1">
 <title>LeadPilot — Lead Recovery Workspace</title>
 <style>
 :root{--bg:#080d1b;--panel:#10182a;--panel2:#131f35;--line:#25314a;--text:#eef4ff;--muted:#9aa9c2;--blue:#5794ff;--cyan:#55d7f3;--green:#4adea3;--amber:#ffc66d;--red:#ff8290}
@@ -25,6 +25,18 @@ margin:8px 0;
 .nav button{width:100%}
 .nav .ico{display:inline-block}
  }
+
+/* AI Sales Studio */
+.studio-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.studio-tabs button{border:1px solid var(--line);background:#101a2c;color:var(--muted);border-radius:9px;padding:9px 13px}
+.studio-tabs button.active{background:#1b3153;color:#fff;border-color:#5794ff}
+.studio-panel{display:none}.studio-panel.active{display:block}
+.studio-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#081222;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:90px;color:#dce8fb;font-size:13px;line-height:1.65}
+.studio-output:empty:before{content:"AI results will appear here.";color:#7183a2}
+.studio-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.studio-help{font-size:12px;color:var(--muted);margin:7px 0 14px}
+.studio-panel .form-grid{margin-bottom:12px}
+
 </style>
  <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6XBQRVEFHE"></script>
@@ -85,6 +97,57 @@ margin:8px 0;
   <section class="view" id="priority"><div class="card"><div class="card-head"><div><h2>Lead priority</h2><p>AI scores appear after you run AI scoring; otherwise the estimate is shown.</p></div><span class="pill amber">HIGHEST FIRST</span></div><div id="priorityList"></div></div></section>
   <section class="view" id="followups"><div class="card"><div class="card-head"><div><h2>Follow-up queue</h2><p>Suggested actions based on each lead's status and follow-up date.</p></div><span class="pill blue" id="queueCount">0 OPEN</span></div><div id="queueList"></div></div></section>
   <section class="view" id="drafts"><div class="card"><div class="card-head"><div><h2>AI message drafts</h2><p>AI-generated drafts from your lead details. Review before sending.</p></div><button type="button" class="btn" onclick="document.getElementById('draftList').scrollIntoView({behavior:'smooth'});">EDIT BEFORE SENDING</button></div><div id="draftList"></div></div></section>
+
+  <section class="view" id="studio">
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-head"><div><h2>AI Sales Studio</h2><p>Turn sales conversations into clear next steps and client-ready proposals.</p></div><span class="pill blue">AI WORKSPACE</span></div>
+      <div class="notice">Your signed-in LeadPilot session is used automatically. You do not need to copy or paste an access token. Meeting transcripts and proposal details are sent to your deployed ai-sales-studio Edge Function.</div>
+      <div class="studio-tabs">
+        <button type="button" class="active" data-studio-tab="meeting">Meeting Intelligence</button>
+        <button type="button" data-studio-tab="proposal">Proposal Generator</button>
+        <button type="button" data-studio-tab="checker">Proposal Checker</button>
+        <button type="button" data-studio-tab="compare">Compare Meetings</button>
+      </div>
+    </div>
+    <div class="card studio-panel active" id="studio-meeting">
+      <div class="card-head"><div><h2>Meeting Intelligence</h2><p>Analyse a call transcript and save structured meeting insights.</p></div><span class="pill green">TRANSCRIPT → INSIGHTS</span></div>
+      <div class="form-grid">
+        <div class="form-group"><label for="meetingLead">Link to lead (optional)</label><select class="field" id="meetingLead"><option value="">No linked lead</option></select></div>
+        <div class="form-group"><label for="meetingTitle">Meeting title</label><input class="field" id="meetingTitle" maxlength="160" placeholder="Website project discovery call"></div>
+        <div class="form-group full"><label for="meetingTranscript">Meeting transcript *</label><textarea class="field" id="meetingTranscript" rows="9" maxlength="50000" placeholder="Paste the meeting transcript here..."></textarea></div>
+      </div>
+      <p class="studio-help">Paste only information you are permitted to process. Remove passwords, payment-card details, and unrelated sensitive information.</p>
+      <div class="studio-actions"><button class="btn primary" id="analyseMeetingBtn" type="button">✦ Analyse meeting</button></div>
+      <div class="studio-output" id="meetingOutput" aria-live="polite"></div>
+    </div>
+    <div class="card studio-panel" id="studio-proposal">
+      <div class="card-head"><div><h2>Proposal Generator</h2><p>Create a structured first draft for a prospect. Review all figures and terms before sharing.</p></div><span class="pill blue">CLIENT PROPOSAL</span></div>
+      <div class="form-grid">
+        <div class="form-group"><label for="proposalLead">Link to lead (optional)</label><select class="field" id="proposalLead"><option value="">No linked lead</option></select></div>
+        <div class="form-group"><label for="proposalMeeting">Meeting ID (optional)</label><input class="field" id="proposalMeeting" type="number" min="1" placeholder="Saved meeting ID"></div>
+        <div class="form-group"><label for="proposalTitle">Proposal title *</label><input class="field" id="proposalTitle" maxlength="180" placeholder="Website Design & Development Proposal"></div>
+        <div class="form-group"><label for="proposalClient">Client / company name *</label><input class="field" id="proposalClient" maxlength="160" placeholder="Client or business name"></div>
+        <div class="form-group full"><label for="proposalScope">Project brief / scope *</label><textarea class="field" id="proposalScope" rows="6" maxlength="12000" placeholder="Describe the client's problem, requested work, goals, and any agreed requirements..."></textarea></div>
+        <div class="form-group"><label for="proposalCurrency">Currency</label><select class="field" id="proposalCurrency"><option>USD</option><option>INR</option><option>EUR</option><option>GBP</option><option>AED</option></select></div>
+      </div>
+      <div class="studio-actions"><button class="btn primary" id="generateProposalBtn" type="button">✦ Generate proposal</button></div>
+      <div class="studio-output" id="proposalOutput" aria-live="polite"></div>
+    </div>
+    <div class="card studio-panel" id="studio-checker">
+      <div class="card-head"><div><h2>Proposal Quality Checker</h2><p>Find missing information, unclear terms, and potential risks before sending.</p></div></div>
+      <div class="form-group"><label for="checkerText">Proposal text *</label><textarea class="field" id="checkerText" rows="10" maxlength="30000" style="width:100%" placeholder="Paste the proposal you want reviewed..."></textarea></div>
+      <div class="studio-actions"><button class="btn primary" id="checkProposalBtn" type="button">Check proposal</button></div>
+      <div class="studio-output" id="checkerOutput" aria-live="polite"></div>
+    </div>
+    <div class="card studio-panel" id="studio-compare">
+      <div class="card-head"><div><h2>Meeting Comparison</h2><p>Compare saved meetings to identify progress, changed requirements, and unresolved objections.</p></div></div>
+      <div class="form-group"><label for="compareLead">Lead (optional)</label><select class="field" id="compareLead"><option value="">All my meetings</option></select></div>
+      <p class="studio-help">The comparison uses saved meeting records. For a useful comparison, analyse at least two meetings first.</p>
+      <div class="studio-actions"><button class="btn primary" id="compareMeetingsBtn" type="button">Compare saved meetings</button></div>
+      <div class="studio-output" id="compareOutput" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section class="view" id="settings"><div class="card" style="margin-bottom:16px"><div class="card-head"><div><h2>Gmail integration</h2><p>Connect your own Gmail account to save follow-up messages as drafts.</p></div><span class="pill amber" id="gmailStatus">Not connected</span></div><div class="notice">LeadPilot requests Gmail compose permission only. It creates drafts in Gmail; it does not send emails automatically. Review and send them yourself.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="connectGmailBtn">Connect Gmail</button><button class="btn" id="disconnectGmailBtn" style="display:none">Disconnect Gmail</button><button class="btn" id="refreshGmailBtn">Refresh status</button></div><p id="gmailMessage" class="stat-note" role="status" style="margin-top:14px">Connect Gmail to enable saving drafts directly to your mailbox.</p></div><div class="card"><h2>Privacy & safety</h2><p class="stat-note" style="line-height:1.8">Google authorization is handled by a Supabase Edge Function. OAuth refresh tokens stay encrypted server-side. Never paste secrets or service-role keys into this page or GitHub.</p></div></section>
 </main>
 </div>
@@ -187,7 +250,7 @@ function render(){
  filterLeads();
 }
 function filterLeads(){const q=($("leadSearch").value||"").toLowerCase(),s=$("statusFilter").value;let found=leads.filter(l=>(!s||l.status===s)&&[l.name,l.business,l.service].join(" ").toLowerCase().includes(q));$("leadsTable").innerHTML=found.map(l=>`<tr><td><div class="person"><div class="avatar">${initials(l.name)}</div><div><strong>${esc(l.name)}</strong><small>${esc(l.business)}</small></div></div></td><td>${esc(l.service||"—")}</td><td>${money(l.budget)}</td><td>${badge(l.status)}</td><td>${fmtDate(l.date)}</td><td><span class="score ${scoreClass(priority(l))}">${priority(l)}</span></td><td><button class="btn" onclick="scoreLead(${l.id})">✨ AI score</button> <button class="btn" onclick="editLead(${l.id})">Edit</button> <button class="btn" onclick="deleteLead(${l.id})" aria-label="Delete ${esc(l.name)}">×</button></td></tr>`).join("")||`<tr><td colspan="7" class="empty">No matching leads found.</td></tr>`}
-const titles={overview:["Good to see you.","A clearer view of your pipeline, priorities, and next follow-ups."],leads:["All leads","Keep prospect details and follow-up dates in one place."],priority:["Lead priority","A focused view of which open conversations may need attention."],followups:["Follow-up queue","Know who to contact next and why."],drafts:["AI message drafts","Personalized starter messages to review before sending."],settings:["Integrations","Connect the tools you use to follow up with leads."]};
+const titles={overview:["Good to see you.","A clearer view of your pipeline, priorities, and next follow-ups."],leads:["All leads","Keep prospect details and follow-up dates in one place."],priority:["Lead priority","A focused view of which open conversations may need attention."],followups:["Follow-up queue","Know who to contact next and why."],drafts:["AI message drafts","Personalized starter messages to review before sending."],studio:["AI Sales Studio","Meeting intelligence and professional proposal workflows."],settings:["Integrations","Connect the tools you use to follow up with leads."]};
 function go(view){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===view));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("pageTitle").textContent=titles[view][0];$("pageSubtitle").textContent=titles[view][1];window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view))); $("mobileMenuBtn").onclick=()=>{
 $("mobileMenuBtn").textContent=$("mobileMenuBtn").textContent.includes("☰")?"✕ Close":"☰ Menu";
@@ -250,6 +313,80 @@ async function refreshGmailStatus(){try{const d=await gmailCall("status");const 
 $("connectGmailBtn").onclick=async()=>{const b=$("connectGmailBtn");b.disabled=true;$("gmailMessage").textContent="Preparing Google authorization…";try{const d=await gmailCall("connect");if(!d.authUrl)throw new Error("No Google authorization URL returned.");location.href=d.authUrl}catch(e){$("gmailMessage").textContent=e.message;b.disabled=false}};
 $("disconnectGmailBtn").onclick=async()=>{if(!confirm("Disconnect Gmail from this LeadPilot account?"))return;try{await gmailCall("disconnect");toast("Gmail disconnected.");await refreshGmailStatus()}catch(e){toast(e.message)}};
 $("refreshGmailBtn").onclick=refreshGmailStatus;
+
+// AI Sales Studio: Supabase Functions invoke attaches the current user's session token automatically.
+function studioLeadOptions(){
+  ["meetingLead","proposalLead","compareLead"].forEach(id=>{
+    const el=$(id); if(!el)return;
+    const keep=el.value;
+    const emptyLabel=id==="compareLead"?"All my meetings":"No linked lead";
+    el.innerHTML=`<option value="">${emptyLabel}</option>`+leads.map(l=>`<option value="${esc(l.id)}">${esc(l.name)} · ${esc(l.business)}</option>`).join("");
+    if([...el.options].some(o=>o.value===keep))el.value=keep;
+  });
+}
+function studioTab(name){
+  document.querySelectorAll("[data-studio-tab]").forEach(b=>b.classList.toggle("active",b.dataset.studioTab===name));
+  document.querySelectorAll(".studio-panel").forEach(p=>p.classList.toggle("active",p.id==="studio-"+name));
+}
+document.querySelectorAll("[data-studio-tab]").forEach(b=>b.addEventListener("click",()=>studioTab(b.dataset.studioTab)));
+function studioPrint(id,data){
+  const el=$(id);
+  const result=data?.result ?? data?.data ?? data;
+  el.textContent=typeof result==="string"?result:JSON.stringify(result,null,2);
+}
+async function studioRequest(action,payload,button,outputId){
+  if(!currentUser)throw new Error("Please sign in first.");
+  const original=button.textContent;
+  button.disabled=true;button.textContent="Working…";
+  $(outputId).textContent="AI is processing your request. Please wait…";
+  try{
+    const {data,error}=await sb.functions.invoke("ai-sales-studio",{body:{action,...payload}});
+    if(error)throw new Error(error.message||"AI Sales Studio request failed.");
+    if(data?.error)throw new Error(typeof data.error==="string"?data.error:JSON.stringify(data.error));
+    if(data?.success===false)throw new Error(data.message||"The request was not completed.");
+    studioPrint(outputId,data);
+    toast("AI Sales Studio completed the request.");
+    return data;
+  }catch(err){
+    console.error("AI Sales Studio error:",err);
+    $(outputId).textContent="Request failed: "+(err.message||"Please try again.")+"\n\nCheck that the ai-sales-studio Edge Function is deployed, its Gemini secret name is configured, and the function accepts this action.";
+    toast("AI Sales Studio: "+(err.message||"Request failed"));
+    return null;
+  }finally{button.disabled=false;button.textContent=original}
+}
+$("analyseMeetingBtn").onclick=()=>{
+  const transcript=$("meetingTranscript").value.trim();
+  if(!transcript){toast("Paste a meeting transcript first.");return}
+  const leadId=$("meetingLead").value;
+  studioRequest("analyze_meeting",{
+    transcript,
+    meeting_title:$("meetingTitle").value.trim()||"Sales meeting",
+    meeting_date:new Date().toISOString(),
+    ...(leadId?{lead_id:Number(leadId)}:{})
+  },$("analyseMeetingBtn"),"meetingOutput");
+};
+$("generateProposalBtn").onclick=()=>{
+  const title=$("proposalTitle").value.trim(),client=$("proposalClient").value.trim(),scope=$("proposalScope").value.trim();
+  if(!title||!client||!scope){toast("Complete proposal title, client name, and project brief.");return}
+  const leadId=$("proposalLead").value,meetingId=$("proposalMeeting").value;
+  studioRequest("generate_proposal",{
+    proposal_title:title,client_name:client,scope_of_work:scope,currency:$("proposalCurrency").value,
+    ...(leadId?{lead_id:Number(leadId)}:{}),
+    ...(meetingId?{meeting_id:Number(meetingId)}:{})
+  },$("generateProposalBtn"),"proposalOutput");
+};
+$("checkProposalBtn").onclick=()=>{
+  const proposal_text=$("checkerText").value.trim();
+  if(!proposal_text){toast("Paste proposal text first.");return}
+  studioRequest("check_proposal",{proposal_text},$("checkProposalBtn"),"checkerOutput");
+};
+$("compareMeetingsBtn").onclick=()=>{
+  const leadId=$("compareLead").value;
+  studioRequest("compare_meetings",{
+    ...(leadId?{lead_id:Number(leadId)}:{})
+  },$("compareMeetingsBtn"),"compareOutput");
+};
+
 function showDraft(id){
   let l=leads.find(x=>String(x.id)===String(id));
   if(!l)return;
@@ -347,127 +484,25 @@ function showDraft(id){
     }
   };
 
- $("sendWhatsAppDraft").onclick=async()=>{
-  const btn=$("sendWhatsAppDraft");
-
-  if(!l.phone){
-    toast("Add this lead's WhatsApp number with country code first.");
-    return;
-  }
-
-  const message=textarea.value.trim();
-
-  if(!message){
-    toast("Write a message before sending.");
-    return;
-  }
-
-  if(!currentUser){
-    toast("Please sign in first.");
-    return;
-  }
-
-  if(btn.dataset.sending==="true")return;
-
-  btn.dataset.sending="true";
-  btn.disabled=true;
-  btn.textContent="Sending...";
-
-  aiStatus.textContent="Connecting to WhatsApp...";
-
-  try{
-    const {data,error}=await sb.functions.invoke(
-      "whatsapp-send",
-      {
-        body:{
-          to:l.phone,
-          message:message
-        }
-      }
-    );
-
-    if(error){
-      let details=null;
-
-      try{
-        if(error.context){
-          details=await error.context.json();
-        }
-      }catch(e){
-        details=null;
-      }
-
-      console.error("WhatsApp HTTP error:",{
-        message:error.message,
-        details:details
-      });
-
-      const metaError=details?.error;
-
-      const readableError=
-        typeof metaError==="string"
-          ?metaError
-          :metaError?.message||
-           details?.message||
-           error.message||
-           "WhatsApp request failed.";
-
-      const code=details?.meta_code||
-                 metaError?.code||
-                 null;
-
-      throw new Error(
-        code
-          ?readableError+" (Error code: "+code+")"
-          :readableError
-      );
-    }
-
-    if(!data){
-      throw new Error("No response received from WhatsApp function.");
-    }
-
-    if(!data.success){
-      const readableError=
-        typeof data.error==="string"
-          ?data.error
-          :data.error?.message||
-           JSON.stringify(data.error)||
-           "Message was not accepted.";
-
-      throw new Error(
-        data.meta_code
-          ?readableError+" (Error code: "+data.meta_code+")"
-          :readableError
-      );
-    }
-
-    aiStatus.textContent=
-      "✓ WhatsApp message accepted by Meta. Delivery confirmation may follow.";
-
-    toast("WhatsApp message accepted by Meta.");
-
-    console.log("WhatsApp success:",data);
-
-  }catch(err){
-
-    console.error("WhatsApp sending failure:",err);
-
-    const errorMessage=err.message||"Unknown WhatsApp error.";
-
-    toast("WhatsApp: "+errorMessage);
-
-    aiStatus.textContent=
-      "WhatsApp failed: "+errorMessage;
-
-  }finally{
-
-    btn.disabled=false;
-    btn.dataset.sending="false";
-    btn.textContent="Send WhatsApp";
-
-  }
-};
+  $("sendWhatsAppDraft").onclick=async()=>{
+    const btn=$("sendWhatsAppDraft");
+    if(!l.phone){toast("Add this lead’s WhatsApp number (with country code) first, then save the lead.");return;}
+    const message=textarea.value.trim();
+    if(!message){toast("Write a message before sending.");return;}
+    if(!currentUser){toast("Please sign in first.");return;}
+    btn.disabled=true;btn.textContent="Sending…";
+    try{
+      const {data,error}=await sb.functions.invoke("whatsapp-send",{body:{to:l.phone,message}});
+      if(error)throw new Error(error.message||"WhatsApp request failed");
+      if(!data?.success)throw new Error(typeof data?.error==="string"?data.error:JSON.stringify(data?.error||"Message was not accepted."));
+      aiStatus.textContent="✓ Meta accepted the WhatsApp message request. Delivery status may update separately.";
+      toast("WhatsApp message accepted by Meta.");
+    }catch(err){
+      console.error("WhatsApp send error:",err);
+      toast("WhatsApp: "+err.message);
+      aiStatus.textContent="WhatsApp message was not confirmed. Check the number, test-recipient access, and Edge Function logs.";
+    }finally{btn.disabled=false;btn.textContent="Send WhatsApp";}
+  };
 
   $("saveGmailDraft").onclick=async()=>{
     const btn=$("saveGmailDraft");
