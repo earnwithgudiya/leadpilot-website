@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">\n<meta name="description" content="LeadPilot — secure lead management and follow-up workspace.">\n<meta name="leadpilot-build" content="2026.12-ai-sales-studio-1">
+<meta name="theme-color" content="#080d1b">
+<meta name="description" content="LeadPilot — secure lead management and follow-up workspace.">
+<meta name="leadpilot-build" content="2026.12-ai-sales-studio-pro-final">
 <title>LeadPilot — Lead Recovery Workspace</title>
 <style>
 :root{--bg:#080d1b;--panel:#10182a;--panel2:#131f35;--line:#25314a;--text:#eef4ff;--muted:#9aa9c2;--blue:#5794ff;--cyan:#55d7f3;--green:#4adea3;--amber:#ffc66d;--red:#ff8290}
@@ -34,7 +36,7 @@ margin:8px 0;
 .studio-output{white-space:pre-wrap;overflow-wrap:anywhere;background:#081222;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:90px;color:#dce8fb;font-size:13px;line-height:1.65}
 .studio-output:empty:before{content:"AI results will appear here.";color:#7183a2}
 .studio-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
-.studio-help{font-size:12px;color:var(--muted);margin:7px 0 14px}
+.studio-help{font-size:12px;color:var(--muted);margin:7px 0 14px}.studio-output{max-height:560px;overflow:auto;overflow-wrap:anywhere}.studio-actions .btn:disabled{opacity:.55;cursor:wait}.studio-panel .form-group{min-width:0}
 .studio-panel .form-grid{margin-bottom:12px}
 
 </style>
@@ -73,6 +75,7 @@ margin:8px 0;
     <button data-view="priority"><span class="ico">↗</span>Lead priority</button>
     <button data-view="followups"><span class="ico">◷</span>Follow-up queue</button>
     <button data-view="drafts"><span class="ico">✧</span>AI message drafts</button>
+    <button data-view="studio"><span class="ico">✦</span>AI Sales Studio</button>
     <button data-view="settings"><span class="ico">✉</span>Integrations</button>
   </nav>
   <div class="side-bottom"><span class="pill blue">SECURE WORKSPACE</span><p style="font-size:12px;margin:10px 0 4px">Your next customer could be in your follow-up list.</p><small>Track leads. Spot risks. Follow up.</small></div>
@@ -114,6 +117,7 @@ margin:8px 0;
       <div class="form-grid">
         <div class="form-group"><label for="meetingLead">Link to lead (optional)</label><select class="field" id="meetingLead"><option value="">No linked lead</option></select></div>
         <div class="form-group"><label for="meetingTitle">Meeting title</label><input class="field" id="meetingTitle" maxlength="160" placeholder="Website project discovery call"></div>
+        <div class="form-group full"><label for="meetingTranscriptFile">Import transcript file (TXT or DOCX)</label><input class="field" id="meetingTranscriptFile" type="file" accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><p class="studio-help">Files are read in your browser; the extracted transcript is placed in the box below. Maximum 10 MB.</p></div>
         <div class="form-group full"><label for="meetingTranscript">Meeting transcript *</label><textarea class="field" id="meetingTranscript" rows="9" maxlength="50000" placeholder="Paste the meeting transcript here..."></textarea></div>
       </div>
       <p class="studio-help">Paste only information you are permitted to process. Remove passwords, payment-card details, and unrelated sensitive information.</p>
@@ -124,13 +128,19 @@ margin:8px 0;
       <div class="card-head"><div><h2>Proposal Generator</h2><p>Create a structured first draft for a prospect. Review all figures and terms before sharing.</p></div><span class="pill blue">CLIENT PROPOSAL</span></div>
       <div class="form-grid">
         <div class="form-group"><label for="proposalLead">Link to lead (optional)</label><select class="field" id="proposalLead"><option value="">No linked lead</option></select></div>
-        <div class="form-group"><label for="proposalMeeting">Meeting ID (optional)</label><input class="field" id="proposalMeeting" type="number" min="1" placeholder="Saved meeting ID"></div>
+        <div class="form-group"><label for="proposalMeeting">Meeting ID (optional)</label><input class="field" id="proposalMeeting" type="text" placeholder="Paste saved meeting UUID (optional)"></div>
         <div class="form-group"><label for="proposalTitle">Proposal title *</label><input class="field" id="proposalTitle" maxlength="180" placeholder="Website Design & Development Proposal"></div>
         <div class="form-group"><label for="proposalClient">Client / company name *</label><input class="field" id="proposalClient" maxlength="160" placeholder="Client or business name"></div>
         <div class="form-group full"><label for="proposalScope">Project brief / scope *</label><textarea class="field" id="proposalScope" rows="6" maxlength="12000" placeholder="Describe the client's problem, requested work, goals, and any agreed requirements..."></textarea></div>
         <div class="form-group"><label for="proposalCurrency">Currency</label><select class="field" id="proposalCurrency"><option>USD</option><option>INR</option><option>EUR</option><option>GBP</option><option>AED</option></select></div>
       </div>
       <div class="studio-actions"><button class="btn primary" id="generateProposalBtn" type="button">✦ Generate proposal</button></div>
+      <div class="studio-actions"><button class="btn" id="copyProposalBtn" type="button">Copy proposal</button><button class="btn" id="exportProposalBtn" type="button">Print / Save as PDF</button></div>
+      <div class="form-grid" style="margin-top:12px"><div class="form-group"><label for="proposalStatusSelect">Proposal status</label><select class="field" id="proposalStatusSelect"><option value="Draft">Draft</option><option value="Sent">Sent</option><option value="Viewed">Viewed</option><option value="Accepted">Accepted</option><option value="Rejected">Rejected</option></select></div><div class="form-group"><label for="proposalStatusId">Saved proposal ID</label><input class="field" id="proposalStatusId" placeholder="Filled after generation" readonly></div></div>
+      <div class="form-group" style="margin-top:12px"><label for="proposalRevisionInstruction">Revision instruction</label><textarea class="field" id="proposalRevisionInstruction" rows="3" style="width:100%" placeholder="e.g. Add a 3-phase milestone plan and clarify the payment schedule..."></textarea></div>
+      <div class="studio-actions"><button class="btn" id="saveProposalStatusBtn" type="button">Update saved status</button><button class="btn" id="reviseProposalBtn" type="button">Create new version</button><button class="btn" id="loadStudioHistoryBtn" type="button">Refresh history</button><button class="btn" id="loadProposalVersionsBtn" type="button">View version history</button></div>
+      <div class="form-grid" style="margin:12px 0"><div class="form-group"><label for="savedProposalSelect">Saved proposals</label><select class="field" id="savedProposalSelect"><option value="">Refresh history first</option></select></div><div class="form-group" style="align-self:end"><button class="btn" id="loadSelectedProposalBtn" type="button">Load selected proposal</button></div></div>
+      <div class="studio-output" id="proposalHistoryOutput" aria-live="polite"></div>
       <div class="studio-output" id="proposalOutput" aria-live="polite"></div>
     </div>
     <div class="card studio-panel" id="studio-checker">
@@ -145,6 +155,9 @@ margin:8px 0;
       <p class="studio-help">The comparison uses saved meeting records. For a useful comparison, analyse at least two meetings first.</p>
       <div class="studio-actions"><button class="btn primary" id="compareMeetingsBtn" type="button">Compare saved meetings</button></div>
       <div class="studio-output" id="compareOutput" aria-live="polite"></div>
+      <div class="studio-actions"><button class="btn" id="loadMeetingHistoryBtn" type="button">Load saved meetings</button></div>
+      <div class="form-grid"><div class="form-group"><label for="meetingHistorySelect">Saved meeting</label><select class="field" id="meetingHistorySelect"><option value="">Load meetings first</option></select></div><div class="form-group" style="align-self:end"><button class="btn" id="useMeetingForProposalBtn" type="button">Use selected meeting in proposal →</button></div></div>
+      <div class="studio-output" id="meetingHistoryOutput" aria-live="polite"></div>
     </div>
   </section>
 
@@ -156,7 +169,8 @@ margin:8px 0;
   <form id="leadForm"><input type="hidden" id="editId"><div class="form-grid">
    <div class="form-group"><label for="name">Contact name *</label><input class="field" id="name" required maxlength="80" placeholder="e.g. Alex Morgan"></div>
    <div class="form-group"><label for="business">Business / company *</label><input class="field" id="business" required maxlength="100" placeholder="e.g. Bright Studio"></div>
-   <div class="form-group"><label for="email">Contact email</label><input class="field" id="email" type="email" maxlength="254" placeholder="alex@example.com"></div>\n   <div class="form-group"><label for="phone">WhatsApp number</label><input class="field" id="phone" type="tel" inputmode="tel" maxlength="20" placeholder="+91 98765 43210"><small style="color:var(--muted)">Include country code. Optional.</small></div>
+   <div class="form-group"><label for="email">Contact email</label><input class="field" id="email" type="email" maxlength="254" placeholder="alex@example.com"></div>
+   <div class="form-group"><label for="phone">WhatsApp number</label><input class="field" id="phone" type="tel" inputmode="tel" maxlength="20" placeholder="+91 98765 43210"><small style="color:var(--muted)">Include country code. Optional.</small></div>
    <div class="form-group"><label for="service">Service needed</label><input class="field" id="service" maxlength="100" placeholder="e.g. Website redesign"></div>
    <div class="form-group"><label for="budget">Budget (number)</label><input class="field" id="budget" type="number" min="0" placeholder="15000"></div>
    <div class="form-group"><label for="status">Lead status</label><select class="field" id="status"><option>New</option><option>Contacted</option><option>Follow-up</option><option>Won</option><option>Lost</option></select></div>
@@ -174,10 +188,11 @@ margin:8px 0;
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script>
 
 function localDate(offset){let d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
-const SUPABASE_URL="https://kpqjdegogmxwmujvolho.supabase.co";
+const SUPABASE_URL="https://kpqjdegoqmxwmujolvho.supabase.co";
 // Paste the Supabase publishable key from Project Settings > API Keys in the string below.
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_wKR47lrTUT4-W0hO6SZhtA_3F1BpmwD";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
@@ -248,9 +263,10 @@ function render(){
  $("priorityList").innerHTML=[...open].sort((a,b)=>priority(b)-priority(a)).map(l=>`<div class="queue-item"><div><strong>${esc(l.name)} · ${esc(l.business)}</strong><p>${esc(l.service||"Service not set")} · Budget ${money(l.budget)} · ${overdue(l)?"Follow-up overdue":`Follow-up ${fmtDate(l.date)}`}</p></div><div style="text-align:right"><div class="score ${scoreClass(priority(l))}">${priority(l)}/100</div><button class="btn" style="margin-top:6px" onclick="showDraft(${l.id})">Prepare follow-up</button></div></div>`).join("")||`<div class="empty">No open leads to prioritize.</div>`;
  $("draftList").innerHTML=draftable.map(l=>`<div class="queue-item"><div><strong>${esc(l.name)} · ${esc(l.business)}</strong><p>${esc(l.service||"Service not set")} · ${badge(l.status)}</p></div><button class="btn" onclick="showDraft(${l.id})">View draft →</button></div>`).join("")||`<div class="empty">No open leads need a draft right now.</div>`;
  filterLeads();
+ studioLeadOptions();
 }
 function filterLeads(){const q=($("leadSearch").value||"").toLowerCase(),s=$("statusFilter").value;let found=leads.filter(l=>(!s||l.status===s)&&[l.name,l.business,l.service].join(" ").toLowerCase().includes(q));$("leadsTable").innerHTML=found.map(l=>`<tr><td><div class="person"><div class="avatar">${initials(l.name)}</div><div><strong>${esc(l.name)}</strong><small>${esc(l.business)}</small></div></div></td><td>${esc(l.service||"—")}</td><td>${money(l.budget)}</td><td>${badge(l.status)}</td><td>${fmtDate(l.date)}</td><td><span class="score ${scoreClass(priority(l))}">${priority(l)}</span></td><td><button class="btn" onclick="scoreLead(${l.id})">✨ AI score</button> <button class="btn" onclick="editLead(${l.id})">Edit</button> <button class="btn" onclick="deleteLead(${l.id})" aria-label="Delete ${esc(l.name)}">×</button></td></tr>`).join("")||`<tr><td colspan="7" class="empty">No matching leads found.</td></tr>`}
-const titles={overview:["Good to see you.","A clearer view of your pipeline, priorities, and next follow-ups."],leads:["All leads","Keep prospect details and follow-up dates in one place."],priority:["Lead priority","A focused view of which open conversations may need attention."],followups:["Follow-up queue","Know who to contact next and why."],drafts:["AI message drafts","Personalized starter messages to review before sending."],studio:["AI Sales Studio","Meeting intelligence and professional proposal workflows."],settings:["Integrations","Connect the tools you use to follow up with leads."]};
+const titles={overview:["Good to see you.","A clearer view of your pipeline, priorities, and next follow-ups."],leads:["All leads","Keep prospect details and follow-up dates in one place."],priority:["Lead priority","A focused view of which open conversations may need attention."],followups:["Follow-up queue","Know who to contact next and why."],drafts:["AI message drafts","Personalized starter messages to review before sending."],studio:["AI Sales Studio","Advanced meeting intelligence and professional proposal workflows."],settings:["Integrations","Connect the tools you use to follow up with leads."]};
 function go(view){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===view));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("pageTitle").textContent=titles[view][0];$("pageSubtitle").textContent=titles[view][1];window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view))); $("mobileMenuBtn").onclick=()=>{
 $("mobileMenuBtn").textContent=$("mobileMenuBtn").textContent.includes("☰")?"✕ Close":"☰ Menu";
@@ -331,14 +347,20 @@ function studioTab(name){
 document.querySelectorAll("[data-studio-tab]").forEach(b=>b.addEventListener("click",()=>studioTab(b.dataset.studioTab)));
 function studioPrint(id,data){
   const el=$(id);
-  const result=data?.result ?? data?.data ?? data;
+  if(id==="proposalOutput"){
+    const text=data?.proposal_text || data?.proposal?.proposal_text || data?.result?.proposal_text;
+    if(text){el.textContent=text;return;}
+  }
+  const result=data?.insights ?? data?.result ?? data?.meeting ?? data?.proposal ?? data?.data ?? data;
   el.textContent=typeof result==="string"?result:JSON.stringify(result,null,2);
 }
 async function studioRequest(action,payload,button,outputId){
   if(!currentUser)throw new Error("Please sign in first.");
   const original=button.textContent;
+  const output=$(outputId);
+  if(!output)throw new Error("AI Sales Studio output area is missing: "+outputId);
   button.disabled=true;button.textContent="Working…";
-  $(outputId).textContent="AI is processing your request. Please wait…";
+  output.textContent="AI is processing your request. Please wait…";
   try{
     const {data,error}=await sb.functions.invoke("ai-sales-studio",{body:{action,...payload}});
     if(error)throw new Error(error.message||"AI Sales Studio request failed.");
@@ -349,11 +371,57 @@ async function studioRequest(action,payload,button,outputId){
     return data;
   }catch(err){
     console.error("AI Sales Studio error:",err);
-    $(outputId).textContent="Request failed: "+(err.message||"Please try again.")+"\n\nCheck that the ai-sales-studio Edge Function is deployed, its Gemini secret name is configured, and the function accepts this action.";
+    output.textContent="Request failed: "+(err.message||"Please try again.")+"\n\nCheck the deployed ai-sales-studio function, Gemini secret, and browser connection.";
     toast("AI Sales Studio: "+(err.message||"Request failed"));
     return null;
   }finally{button.disabled=false;button.textContent=original}
 }
+
+$("meetingTranscriptFile").addEventListener("change",async e=>{
+  const file=e.target.files?.[0]; if(!file)return;
+  const box=$("meetingTranscript");
+  if(file.size>10*1024*1024){toast("Choose a transcript file smaller than 10 MB.");e.target.value="";return}
+  try{
+    let textContent="";
+    if(/\.txt$/i.test(file.name)||file.type==="text/plain"){
+      textContent=await file.text();
+    }else if(/\.docx$/i.test(file.name)){
+      if(!window.mammoth)throw new Error("DOCX reader could not load. Check your internet connection and try again.");
+      const arrayBuffer=await file.arrayBuffer();
+      const result=await window.mammoth.extractRawText({arrayBuffer});
+      textContent=result.value||"";
+    }else{
+      throw new Error("This file type is not supported. Use TXT or DOCX.");
+    }
+    if(!textContent.trim())throw new Error("No readable transcript text was found in this file.");
+    box.value=textContent.slice(0,50000);
+    toast("Transcript imported. Review it before analysis.");
+  }catch(err){toast(err.message||"Could not read this transcript file.");}
+});
+function printProposal(){
+  const content=$("proposalOutput").textContent.trim();
+  if(!content||content==="AI results will appear here."){toast("Generate a proposal before exporting.");return}
+  const title=$("proposalTitle").value.trim()||"Client Proposal";
+  const client=$("proposalClient").value.trim();
+  const win=window.open("","_blank");
+  if(!win){toast("Allow pop-ups to print or save the proposal.");return}
+  const safe=(v)=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${safe(title)}</title><style>
+  body{font:14px/1.65 Arial,sans-serif;color:#172033;max-width:850px;margin:40px auto;padding:0 28px}
+  h1{font-size:26px;margin-bottom:4px} .meta{color:#526078;border-bottom:2px solid #dbe3ef;padding-bottom:18px;margin-bottom:24px}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 Arial,sans-serif}
+  @media print{body{margin:15mm auto;padding:0}button{display:none}}
+  </style></head><body><h1>${safe(title)}</h1><div class="meta">${safe(client)} · Prepared with LeadPilot</div><pre>${safe(content)}</pre><script>window.onload=()=>window.print()<\/script></body></html>`);
+  win.document.close();
+}
+$("exportProposalBtn").onclick=printProposal;
+$("copyProposalBtn").onclick=async()=>{
+  const content=$("proposalOutput").textContent.trim();
+  if(!content||content==="AI results will appear here."){toast("Generate a proposal before copying.");return}
+  try{await navigator.clipboard.writeText(content);toast("Proposal copied.");}
+  catch(e){toast("Clipboard unavailable. Select and copy the proposal text.");}
+};
+
 $("analyseMeetingBtn").onclick=()=>{
   const transcript=$("meetingTranscript").value.trim();
   if(!transcript){toast("Paste a meeting transcript first.");return}
@@ -362,7 +430,7 @@ $("analyseMeetingBtn").onclick=()=>{
     transcript,
     meeting_title:$("meetingTitle").value.trim()||"Sales meeting",
     meeting_date:new Date().toISOString(),
-    ...(leadId?{lead_id:Number(leadId)}:{})
+    ...(leadId?{lead_id:String(leadId)}:{})
   },$("analyseMeetingBtn"),"meetingOutput");
 };
 $("generateProposalBtn").onclick=()=>{
@@ -370,23 +438,100 @@ $("generateProposalBtn").onclick=()=>{
   if(!title||!client||!scope){toast("Complete proposal title, client name, and project brief.");return}
   const leadId=$("proposalLead").value,meetingId=$("proposalMeeting").value;
   studioRequest("generate_proposal",{
-    proposal_title:title,client_name:client,scope_of_work:scope,currency:$("proposalCurrency").value,
-    ...(leadId?{lead_id:Number(leadId)}:{}),
-    ...(meetingId?{meeting_id:Number(meetingId)}:{})
-  },$("generateProposalBtn"),"proposalOutput");
+    brief:`Proposal title: ${title}\nClient / company: ${client}\nProject scope and requirements:\n${scope}\nCurrency: ${$("proposalCurrency").value}`,
+    proposal_title:title, client_name:client, currency:$("proposalCurrency").value,
+    ...(leadId?{lead_id:String(leadId)}:{}),
+    ...(meetingId?{meeting_id:meetingId}:{})
+  },$("generateProposalBtn"),"proposalOutput").then(d=>{
+    const pid=d?.proposal_id||d?.data?.proposal_id||d?.id;
+    if(pid){lastSavedProposalId=pid;$("proposalStatusId").value=pid;}
+    lastGeneratedProposalText=$("proposalOutput").textContent;
+    if(pid){const sel=$("savedProposalSelect");if(sel&&!Array.from(sel.options).some(o=>o.value===pid)){sel.add(new Option(title+" — "+client+" (Draft)",pid));}if(sel)sel.value=pid;}
+  });
 };
 $("checkProposalBtn").onclick=()=>{
   const proposal_text=$("checkerText").value.trim();
   if(!proposal_text){toast("Paste proposal text first.");return}
-  studioRequest("check_proposal",{proposal_text},$("checkProposalBtn"),"checkerOutput");
+  studioRequest("check_proposal",{proposal_content:proposal_text},$("checkProposalBtn"),"checkerOutput");
 };
 $("compareMeetingsBtn").onclick=()=>{
   const leadId=$("compareLead").value;
   studioRequest("compare_meetings",{
-    ...(leadId?{lead_id:Number(leadId)}:{})
+    ...(leadId?{lead_id:String(leadId)}:{})
   },$("compareMeetingsBtn"),"compareOutput");
 };
 
+// AI Sales Studio Pro: persisted history and proposal lifecycle controls.
+let lastSavedProposalId = null;
+let lastGeneratedProposalText = "";
+let savedMeetingsCache = [];
+let savedProposalsCache = [];
+function studioResultText(d){const v=d?.result??d?.data??d;return typeof v==="string"?v:JSON.stringify(v,null,2)}
+$("loadMeetingHistoryBtn").onclick=async()=>{
+ const d=await studioRequest("list_meetings",{},$("loadMeetingHistoryBtn"),"meetingHistoryOutput");
+ if(!d)return;
+ savedMeetingsCache=d.meetings||[];
+ const select=$("meetingHistorySelect");
+ select.innerHTML='<option value="">Choose a saved meeting</option>'+savedMeetingsCache.map(m=>`<option value="${esc(m.id)}">${esc(m.meeting_title||"Sales meeting")} · ${esc(new Date(m.meeting_date||m.created_at).toLocaleDateString())}</option>`).join("");
+ $("meetingHistoryOutput").textContent=savedMeetingsCache.length?savedMeetingsCache.map(m=>`${m.meeting_title||"Sales meeting"}\nID: ${m.id}\nDate: ${m.meeting_date||m.created_at}\nLead: ${m.lead_id||"Not linked"}`).join("\n\n────────────\n\n"):"No saved meetings yet.";
+};
+$("useMeetingForProposalBtn").onclick=()=>{
+ const id=$("meetingHistorySelect").value;
+ const meeting=savedMeetingsCache.find(m=>String(m.id)===String(id));
+ if(!meeting){toast("Select a saved meeting first.");return;}
+ $("proposalMeeting").value=meeting.id;
+ if(meeting.lead_id){$("proposalLead").value=String(meeting.lead_id);}
+ const insights=meeting.insights||{};
+ const context=`Meeting: ${meeting.meeting_title||"Sales meeting"}\nExecutive brief: ${insights.executive_brief||""}\nRequirements: ${JSON.stringify(insights.requirements||[])}\nPain points: ${JSON.stringify(insights.pain_points||[])}\nObjections: ${JSON.stringify(insights.objections||[])}\nBuying intent: ${JSON.stringify(insights.buying_intent||insights.buying_signals||[])}\nStakeholders: ${JSON.stringify(insights.stakeholders||[])}\nCompetitors: ${JSON.stringify(insights.competitors||[])}\nDeal risks: ${JSON.stringify(insights.deal_risks||[])}\nAction items: ${JSON.stringify(insights.action_items||[])}`;
+ const scope=$("proposalScope");
+ scope.value=(scope.value.trim()?scope.value.trim()+"\n\n":"")+"MEETING INTELLIGENCE (review and edit):\n"+context;
+ studioTab("proposal");
+ toast("Meeting linked. Its intelligence has been added to the proposal brief.");
+};
+$("loadStudioHistoryBtn").onclick=async()=>{
+ const d=await studioRequest("list_proposals",{},$("loadStudioHistoryBtn"),"proposalHistoryOutput");
+ if(!d)return;
+ savedProposalsCache=d.proposals||[];
+ const select=$("savedProposalSelect");
+ select.innerHTML='<option value="">Choose a saved proposal</option>'+savedProposalsCache.map(p=>`<option value="${esc(p.id)}">${esc(p.proposal_title)} — ${esc(p.client_name)} (${esc(p.status)})</option>`).join("");
+ $("proposalHistoryOutput").textContent=savedProposalsCache.length?savedProposalsCache.map(p=>`${p.proposal_title} — ${p.client_name}\nStatus: ${p.status} · Version ${p.current_version}\nID: ${p.id}`).join("\n\n────────────\n\n"):"No saved proposals yet.";
+};
+$("loadSelectedProposalBtn").onclick=async()=>{
+ const id=$("savedProposalSelect").value;
+ if(!id){toast("Choose a saved proposal first.");return;}
+ const d=await studioRequest("get_proposal",{proposal_id:id},$("loadSelectedProposalBtn"),"proposalOutput");
+ const p=d?.proposal;
+ if(!p)return;
+ lastSavedProposalId=p.id;
+ $("proposalStatusId").value=p.id;
+ $("proposalTitle").value=p.proposal_title||"";
+ $("proposalClient").value=p.client_name||"";
+ $("proposalCurrency").value=p.currency||"USD";
+ $("proposalStatusSelect").value=p.status||"Draft";
+ $("proposalMeeting").value=p.meeting_id||"";
+ $("proposalOutput").textContent=p.proposal_text||JSON.stringify(p.proposal,null,2);
+ toast("Saved proposal loaded. You can revise it or update its status.");
+};
+$("saveProposalStatusBtn").onclick=async()=>{
+ const id=$("proposalStatusId").value.trim()||lastSavedProposalId;
+ if(!id){toast("Generate a proposal first, then update its status.");return}
+ const d=await studioRequest("update_proposal_status",{proposal_id:id,status:$("proposalStatusSelect").value},$("saveProposalStatusBtn"),"proposalHistoryOutput");
+ if(d)toast("Proposal status updated.");
+};
+$("reviseProposalBtn").onclick=async()=>{
+ const id=$("proposalStatusId").value.trim()||lastSavedProposalId, instruction=$("proposalRevisionInstruction").value.trim();
+ if(!id){toast("Generate or select a saved proposal first.");return}
+ if(instruction.length<5){toast("Write what you want changed in the proposal.");return}
+ const d=await studioRequest("revise_proposal",{proposal_id:id,revision_instruction:instruction},$("reviseProposalBtn"),"proposalOutput");
+ if(d?.proposal_id||d?.id){lastSavedProposalId=d.proposal_id||d.id;$("proposalStatusId").value=lastSavedProposalId;}
+ if(d?.proposal?.proposal_text){$("proposalOutput").textContent=d.proposal.proposal_text;}
+ if(d){$("proposalRevisionInstruction").value="";toast("New proposal version saved.");}
+};
+$("loadProposalVersionsBtn").onclick=async()=>{
+ const id=$("proposalStatusId").value.trim()||lastSavedProposalId;
+ if(!id){toast("Generate a proposal first.");return}
+ await studioRequest("list_proposal_versions",{proposal_id:id},$("loadProposalVersionsBtn"),"proposalHistoryOutput");
+};
 function showDraft(id){
   let l=leads.find(x=>String(x.id)===String(id));
   if(!l)return;
