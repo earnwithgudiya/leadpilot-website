@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1b">
 <meta name="description" content="LeadPilot — secure lead management and follow-up workspace.">
-<meta name="leadpilot-build" content="2026.12-ai-sales-studio-pro-final">
+<meta name="leadpilot-build" content="2026.12-ai-sales-studio-readable-results">
 <title>LeadPilot — Lead Recovery Workspace</title>
 <style>
 :root{--bg:#080d1b;--panel:#10182a;--panel2:#131f35;--line:#25314a;--text:#eef4ff;--muted:#9aa9c2;--blue:#5794ff;--cyan:#55d7f3;--green:#4adea3;--amber:#ffc66d;--red:#ff8290}
@@ -38,6 +38,11 @@ margin:8px 0;
 .studio-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
 .studio-help{font-size:12px;color:var(--muted);margin:7px 0 14px}.studio-output{max-height:560px;overflow:auto;overflow-wrap:anywhere}.studio-actions .btn:disabled{opacity:.55;cursor:wait}.studio-panel .form-group{min-width:0}
 .studio-panel .form-grid{margin-bottom:12px}
+
+
+/* AI Sales Studio readable structured results */
+.studio-output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;max-height:620px}
+#meetingOutput,#checkerOutput,#compareOutput{font-size:13px}
 
 </style>
  <!-- Google tag (gtag.js) -->
@@ -151,7 +156,7 @@ margin:8px 0;
     </div>
     <div class="card studio-panel" id="studio-compare">
       <div class="card-head"><div><h2>Meeting Comparison</h2><p>Compare saved meetings to identify progress, changed requirements, and unresolved objections.</p></div></div>
-      <div class="form-group"><label for="compareLead">Lead (optional)</label><select class="field" id="compareLead"><option value="">All my meetings</option></select></div>
+      <div class="form-group"><label for="compareLead">Lead (blank selection compares unlinked meetings)</label><select class="field" id="compareLead"><option value="">All my meetings</option></select></div>
       <p class="studio-help">The comparison uses saved meeting records. For a useful comparison, analyse at least two meetings first.</p>
       <div class="studio-actions"><button class="btn primary" id="compareMeetingsBtn" type="button">Compare saved meetings</button></div>
       <div class="studio-output" id="compareOutput" aria-live="polite"></div>
@@ -192,7 +197,7 @@ margin:8px 0;
 <script>
 
 function localDate(offset){let d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
-const SUPABASE_URL="https://kpqjdegogmxwmujvolho.supabase.co";
+const SUPABASE_URL="https://kpqjdegoqmxwmujolvho.supabase.co";
 // Paste the Supabase publishable key from Project Settings > API Keys in the string below.
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_wKR47lrTUT4-W0hO6SZhtA_3F1BpmwD";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
@@ -335,7 +340,7 @@ function studioLeadOptions(){
   ["meetingLead","proposalLead","compareLead"].forEach(id=>{
     const el=$(id); if(!el)return;
     const keep=el.value;
-    const emptyLabel=id==="compareLead"?"All my meetings":"No linked lead";
+    const emptyLabel=id==="compareLead"?"Unlinked meetings":"No linked lead";
     el.innerHTML=`<option value="">${emptyLabel}</option>`+leads.map(l=>`<option value="${esc(l.id)}">${esc(l.name)} · ${esc(l.business)}</option>`).join("");
     if([...el.options].some(o=>o.value===keep))el.value=keep;
   });
@@ -345,14 +350,57 @@ function studioTab(name){
   document.querySelectorAll(".studio-panel").forEach(p=>p.classList.toggle("active",p.id==="studio-"+name));
 }
 document.querySelectorAll("[data-studio-tab]").forEach(b=>b.addEventListener("click",()=>studioTab(b.dataset.studioTab)));
+function studioHumanLabel(key){
+  return String(key).replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+}
+function studioFormatValue(value,depth=0){
+  if(value===null||value===undefined||value==="")return "";
+  if(Array.isArray(value)){
+    return value.map((item,index)=>{
+      if(item&&typeof item==="object"){
+        const lines=Object.entries(item).map(([key,val])=>{
+          const text=studioFormatValue(val,depth+1);
+          return text?`${studioHumanLabel(key)}: ${text.replace(/\n/g,"\n   ")}`:"";
+        }).filter(Boolean);
+        return lines.length?`${"  ".repeat(depth)}${index+1}. ${lines.join("\n   ")}`:"";
+      }
+      const text=String(item??"").trim();
+      return text?`${"  ".repeat(depth)}${index+1}. ${text}`:"";
+    }).filter(Boolean).join("\n");
+  }
+  if(typeof value==="object"){
+    return Object.entries(value).map(([key,val])=>{
+      const text=studioFormatValue(val,depth+1);
+      return text?`${studioHumanLabel(key)}: ${text}`:"";
+    }).filter(Boolean).join("\n");
+  }
+  return String(value);
+}
 function studioPrint(id,data){
   const el=$(id);
+  if(!el)return;
+  // Prefer the complete proposal text returned by the backend.
   if(id==="proposalOutput"){
-    const text=data?.proposal_text || data?.proposal?.proposal_text || data?.result?.proposal_text;
-    if(text){el.textContent=text;return;}
+    const proposal=data?.proposal||data?.data?.proposal||data?.data||data;
+    const text=proposal?.proposal_text||data?.proposal_text||data?.result?.proposal_text;
+    if(typeof text==="string"&&text.trim()){
+      el.textContent=text.trim();
+      return;
+    }
+    if(proposal?.proposal&&typeof proposal.proposal==="object"){
+      el.textContent=studioFormatValue(proposal.proposal);
+      return;
+    }
   }
-  const result=data?.insights ?? data?.result ?? data?.meeting ?? data?.proposal ?? data?.data ?? data;
-  el.textContent=typeof result==="string"?result:JSON.stringify(result,null,2);
+  let result;
+  if(id==="meetingOutput"){
+    result=data?.meeting?.insights??data?.insights??data?.result??data?.meeting??data;
+  }else if(id==="compareOutput"||id==="checkerOutput"){
+    result=data?.result??data?.insights??data?.data??data;
+  }else{
+    result=data?.result??data?.insights??data?.meeting??data?.proposal??data?.data??data;
+  }
+  el.textContent=typeof result==="string"?result:studioFormatValue(result);
 }
 async function studioRequest(action,payload,button,outputId){
   if(!currentUser)throw new Error("Please sign in first.");
