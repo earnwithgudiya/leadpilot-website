@@ -44,6 +44,53 @@ margin:8px 0;
 .studio-output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;max-height:620px}
 #meetingOutput,#checkerOutput,#compareOutput{font-size:13px}
 
+
+/* =========================================================
+   LEADPILOT PREMIUM UI REFRESH — visual layer only
+   Existing IDs, forms, data bindings and JavaScript preserved.
+   ========================================================= */
+:root{
+ --bg:#070b16;--panel:#0e1728;--panel2:#121f34;--line:#253653;
+ --text:#f2f6ff;--muted:#9aabc6;--blue:#6aa5ff;--cyan:#62e0f4;
+ --green:#4fe0ae;--amber:#ffd080;--red:#ff8295;
+ --shadow:0 18px 55px rgba(0,0,0,.22)
+}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 78% -12%,rgba(55,105,190,.25),transparent 38%),radial-gradient(ellipse at 5% 45%,rgba(33,72,130,.10),transparent 42%),var(--bg);letter-spacing:.005em}
+.app{grid-template-columns:258px minmax(0,1fr)}
+aside{background:rgba(8,14,27,.94);border-right:1px solid rgba(110,145,195,.18);padding:26px 17px;backdrop-filter:blur(18px)}
+.brand{padding:0 9px 30px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#72c7ff,#536bff 70%,#8a62ff);box-shadow:0 9px 28px rgba(73,128,255,.3)}
+.brand strong{font-size:18px;letter-spacing:-.6px}.brand small{letter-spacing:1.1px;font-size:9px;color:#91a7c9}
+.nav-label{color:#7186a9;letter-spacing:1.8px;font-size:9px;padding:13px 12px}
+.nav button{border:1px solid transparent;border-radius:12px;padding:12px 13px;margin:4px 0;color:#aebed8;transition:background .18s,border-color .18s,transform .18s}
+.nav button:hover{background:rgba(44,75,125,.32);border-color:rgba(105,153,225,.16);transform:translateX(2px)}
+.nav button.active{background:linear-gradient(100deg,rgba(57,112,205,.28),rgba(49,79,145,.12));border-color:rgba(103,157,255,.25);color:#fff;box-shadow:inset 3px 0 #69a6ff}
+.nav .ico{color:#80b7ff}
+.side-bottom{background:linear-gradient(145deg,#14243d,#0d1729);border-color:#2b4266;box-shadow:var(--shadow)}
+main{padding:34px clamp(18px,3.3vw,48px);max-width:1680px}
+.top{align-items:center;margin-bottom:30px}.eyebrow{font-size:10px;letter-spacing:2px;color:#72dff1}.top h1{font-size:clamp(28px,3vw,38px);letter-spacing:-1.4px;font-weight:780}.subtitle{color:#9eafca;font-size:14px}
+.top-actions{align-items:center}.top-actions .pill{padding:8px 12px;border:1px solid rgba(105,160,255,.22);background:#142641}
+.btn{border:1px solid #2b3d5c;background:linear-gradient(180deg,#172640,#111c30);border-radius:11px;padding:10px 15px;transition:transform .16s,filter .16s,border-color .16s;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.btn:hover{filter:brightness(1.15);border-color:#5278b1;transform:translateY(-1px)}.btn:active{transform:translateY(0)}
+.btn.primary{background:linear-gradient(115deg,#367ce9,#5c6cf4 65%,#6c65e9);border-color:#789eff;box-shadow:0 8px 24px rgba(57,111,232,.25)}
+.card{background:linear-gradient(145deg,rgba(18,30,51,.97),rgba(11,20,36,.98));border:1px solid rgba(105,137,185,.22);border-radius:18px;padding:21px;box-shadow:0 10px 35px rgba(0,0,0,.13)}
+.stats{gap:15px;margin-bottom:19px}.stats .card{position:relative;overflow:hidden;min-height:138px}.stats .card:after{content:"";position:absolute;width:110px;height:110px;right:-48px;top:-54px;border-radius:50%;background:rgba(80,145,255,.08);pointer-events:none}
+.stat-top{font-size:12px;color:#a8b8d1}.stat-icon{width:36px;height:36px;border:1px solid rgba(110,165,255,.18);background:#172c4b;border-radius:12px}.stat-number{font-size:34px;font-weight:800;letter-spacing:-1.5px;margin:13px 0 1px}.stat-note{color:#91a4c2}
+.grid{gap:17px;margin-bottom:19px}.card-head{margin-bottom:19px}.card h2{font-size:16px;font-weight:750;letter-spacing:-.25px}.card-head p{color:#91a4c2;font-size:12px}
+.table-card{padding:0}.table-top{padding:21px 22px 16px}th{background:#0b1424;color:#8197b8;letter-spacing:1.2px}td{border-top-color:rgba(95,126,171,.17)}tbody tr:hover{background:rgba(40,69,112,.18)}
+.field{background:#091323;border:1px solid #2a3c5b;border-radius:10px;color:#f2f6ff;padding:11px 12px;transition:border-color .15s,box-shadow .15s}.field:focus{border-color:#69a6ff;box-shadow:0 0 0 3px rgba(83,145,255,.13)}.field::placeholder{color:#7184a2}
+.form-group label{color:#b3c2d9;font-size:12px;font-weight:650}.notice{background:linear-gradient(100deg,rgba(28,66,112,.48),rgba(19,43,75,.42));border-color:#315987;border-radius:12px;padding:14px 16px;color:#d6e7ff}
+.pill{letter-spacing:.2px}.pill.blue{background:#172e50;color:#a9ceff}.pill.green{background:#123b35}.pill.amber{background:#40301b}
+.studio-tabs{gap:9px}.studio-tabs button{background:#0d192b;border-color:#2a3c5b;border-radius:11px;padding:10px 14px;color:#a7b8d2;font-weight:650;transition:.16s}.studio-tabs button:hover{border-color:#638dc9;color:#fff}.studio-tabs button.active{background:linear-gradient(120deg,#244b83,#293b79);border-color:#6a9dff;color:#fff;box-shadow:0 6px 18px rgba(46,93,174,.18)}
+.studio-panel{border-radius:18px}.studio-output{background:#081221;border-color:#2a3c59;border-radius:13px;color:#dce8fa}.studio-help{color:#8fa3c2}.studio-actions{gap:9px}
+.queue-item{border-bottom-color:rgba(104,137,184,.18)}.draft-box{background:#091323;border-color:#2b3d5b;border-radius:12px}
+.modal{background:#101b2e;border-color:#344b70;border-radius:20px;box-shadow:0 28px 90px rgba(0,0,0,.55)}.toast{border-radius:12px;box-shadow:var(--shadow)}
+.mobile-menu{border-color:#30486b;background:#14243c;border-radius:11px}
+@media(min-width:1200px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr)}}
+@media(max-width:1050px){.app{grid-template-columns:220px minmax(0,1fr)}aside{padding-left:13px;padding-right:13px}}
+@media(max-width:700px){aside{padding:13px 14px;background:rgba(8,14,27,.98)}.brand{padding-bottom:10px}.app{display:block}main{padding:20px 13px}.top{gap:13px}.top h1{font-size:29px}.stats{gap:9px}.stats .card{min-height:125px;padding:14px}.stat-number{font-size:28px}.card{border-radius:15px;padding:15px}.table-top{padding:16px}.studio-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.studio-tabs button{font-size:12px;padding:10px 8px}.studio-actions .btn{flex:1}.top-actions{gap:8px}.top-actions .btn{flex:1}.top-actions #accountEmail{max-width:100%;overflow:hidden;text-overflow:ellipsis}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
 </style>
  <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6XBQRVEFHE"></script>
@@ -122,7 +169,7 @@ margin:8px 0;
       <div class="form-grid">
         <div class="form-group"><label for="meetingLead">Link to lead (optional)</label><select class="field" id="meetingLead"><option value="">No linked lead</option></select></div>
         <div class="form-group"><label for="meetingTitle">Meeting title</label><input class="field" id="meetingTitle" maxlength="160" placeholder="Website project discovery call"></div>
-        <div class="form-group full"><label for="meetingTranscriptFile">Import transcript file (TXT or DOCX)</label><input class="field" id="meetingTranscriptFile" type="file" accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><p class="studio-help">Files are read in your browser; the extracted transcript is placed in the box below. Maximum 10 MB.</p></div>
+        <div class="form-group full"><label for="meetingTranscriptFile">Import transcript file (PDF, DOCX or TXT)</label><input class="field" id="meetingTranscriptFile" type="file" accept=".pdf,.txt,.docx,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><p class="studio-help">PDF, DOCX and TXT files are read in your browser. Extracted text is placed in the transcript box for review. Maximum 10 MB; text-based PDFs only (scanned/image-only PDFs need OCR).</p></div>
         <div class="form-group full"><label for="meetingTranscript">Meeting transcript *</label><textarea class="field" id="meetingTranscript" rows="9" maxlength="50000" placeholder="Paste the meeting transcript here..."></textarea></div>
       </div>
       <p class="studio-help">Paste only information you are permitted to process. Remove passwords, payment-card details, and unrelated sensitive information.</p>
@@ -150,7 +197,7 @@ margin:8px 0;
     </div>
     <div class="card studio-panel" id="studio-checker">
       <div class="card-head"><div><h2>Proposal Quality Checker</h2><p>Find missing information, unclear terms, and potential risks before sending.</p></div></div>
-      <div class="form-group"><label for="checkerText">Proposal text *</label><textarea class="field" id="checkerText" rows="10" maxlength="30000" style="width:100%" placeholder="Paste the proposal you want reviewed..."></textarea></div>
+      <div class="form-group full"><label for="checkerFile">Import proposal file (PDF, DOCX or TXT)</label><input class="field" id="checkerFile" type="file" accept=".pdf,.docx,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><p class="studio-help">Upload a text-based PDF, DOCX or TXT. The extracted text will appear below so you can review it before checking. Maximum 10 MB; scanned/image-only PDFs are not supported without OCR.</p></div><div class="form-group full"><label for="checkerText">Proposal text *</label><textarea class="field" id="checkerText" rows="10" maxlength="30000" style="width:100%" placeholder="Upload a proposal file or paste the proposal text here..."></textarea></div>
       <div class="studio-actions"><button class="btn primary" id="checkProposalBtn" type="button">Check proposal</button></div>
       <div class="studio-output" id="checkerOutput" aria-live="polite"></div>
     </div>
@@ -194,6 +241,7 @@ margin:8px 0;
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 
 function localDate(offset){let d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
@@ -425,27 +473,66 @@ async function studioRequest(action,payload,button,outputId){
   }finally{button.disabled=false;button.textContent=original}
 }
 
+// PDF/DOCX/TXT import: extract text locally in the browser; never upload the raw file.
+const LP_IMPORT_MAX_BYTES = 10 * 1024 * 1024;
+async function lpExtractPdfText(file, maxChars) {
+  if (!window.pdfjsLib) throw new Error("PDF reader could not load. Check your internet connection and try again.");
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const data = new Uint8Array(await file.arrayBuffer());
+  const pdf = await window.pdfjsLib.getDocument({ data }).promise;
+  const pageLimit = Math.min(pdf.numPages, 150);
+  let chunks = [];
+  let total = 0;
+  for (let pageNo = 1; pageNo <= pageLimit && total < maxChars; pageNo++) {
+    const page = await pdf.getPage(pageNo);
+    const content = await page.getTextContent();
+    const pageText = content.items.map(item => item.str || "").join(" ").replace(/[ \t]+/g, " ").trim();
+    if (pageText) { chunks.push(`\n[Page ${pageNo}]\n${pageText}`); total += pageText.length; }
+  }
+  const text = chunks.join("\n").trim().slice(0, maxChars);
+  if (!text) throw new Error("No selectable text was found. This may be a scanned/image-only PDF; OCR is not included in this update.");
+  if (pdf.numPages > pageLimit) throw new Error(`This PDF has ${pdf.numPages} pages. The importer currently supports up to ${pageLimit} pages per file.`);
+  return text;
+}
+async function lpExtractDocumentText(file, maxChars) {
+  if (!file) throw new Error("Choose a file first.");
+  if (file.size > LP_IMPORT_MAX_BYTES) throw new Error("Choose a file smaller than 10 MB.");
+  const name = file.name.toLowerCase();
+  let textContent = "";
+  if (name.endsWith(".pdf") || file.type === "application/pdf") {
+    textContent = await lpExtractPdfText(file, maxChars);
+  } else if (name.endsWith(".txt") || file.type === "text/plain") {
+    textContent = await file.text();
+  } else if (name.endsWith(".docx") || file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
+    if (!window.mammoth) throw new Error("DOCX reader could not load. Check your internet connection and try again.");
+    const result = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+    textContent = result.value || "";
+  } else {
+    throw new Error("Unsupported file. Please choose a PDF, DOCX or TXT file.");
+  }
+  textContent = textContent.replace(/\u0000/g, "").trim();
+  if (!textContent) throw new Error("No readable text was found in this file.");
+  return textContent.slice(0, maxChars);
+}
 $("meetingTranscriptFile").addEventListener("change",async e=>{
   const file=e.target.files?.[0]; if(!file)return;
   const box=$("meetingTranscript");
-  if(file.size>10*1024*1024){toast("Choose a transcript file smaller than 10 MB.");e.target.value="";return}
   try{
-    let textContent="";
-    if(/\.txt$/i.test(file.name)||file.type==="text/plain"){
-      textContent=await file.text();
-    }else if(/\.docx$/i.test(file.name)){
-      if(!window.mammoth)throw new Error("DOCX reader could not load. Check your internet connection and try again.");
-      const arrayBuffer=await file.arrayBuffer();
-      const result=await window.mammoth.extractRawText({arrayBuffer});
-      textContent=result.value||"";
-    }else{
-      throw new Error("This file type is not supported. Use TXT or DOCX.");
-    }
-    if(!textContent.trim())throw new Error("No readable transcript text was found in this file.");
-    box.value=textContent.slice(0,50000);
+    const textContent=await lpExtractDocumentText(file,50000);
+    box.value=textContent;
     toast("Transcript imported. Review it before analysis.");
   }catch(err){toast(err.message||"Could not read this transcript file.");}
 });
+
+$("checkerFile").addEventListener("change",async e=>{
+  const file=e.target.files?.[0]; if(!file)return;
+  try{
+    const textContent=await lpExtractDocumentText(file,30000);
+    $("checkerText").value=textContent;
+    toast("Proposal imported. Review the extracted text before checking.");
+  }catch(err){toast(err.message||"Could not read this proposal file.");}
+});
+
 function printProposal(){
   const content=$("proposalOutput").textContent.trim();
   if(!content||content==="AI results will appear here."){toast("Generate a proposal before exporting.");return}
