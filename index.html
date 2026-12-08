@@ -667,21 +667,7 @@ function printProposal(){
   pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 Arial,sans-serif}
   @media print{body{margin:15mm auto;padding:0}button{display:none}}
   </style></head><body><h1>${safe(title)}</h1><div class="meta">${safe(client)} · Prepared with LeadPilot</div><pre>${safe(content)}</pre><script>window.onload=()=>window.print()<\/script>
-<script>
-if("serviceWorker" in navigator && location.hostname!=="localhost"){
- window.addEventListener("load",()=>navigator.serviceWorker.register("/leadpilot-website/service-worker.js",{scope:"/leadpilot-website/"}).catch(err=>console.warn("PWA setup:",err)));
-}
-let leadPilotInstallPrompt=null;
-window.addEventListener("beforeinstallprompt",event=>{
- event.preventDefault();leadPilotInstallPrompt=event;
- const button=document.getElementById("installAppBtn");if(button)button.hidden=false;
-});
-window.addEventListener("appinstalled",()=>{leadPilotInstallPrompt=null;const b=document.getElementById("installAppBtn");if(b)b.hidden=true;});
-async function installLeadPilot(){
- if(!leadPilotInstallPrompt){alert("To install: open your browser menu and choose 'Install app' or 'Add to Home screen'.");return;}
- leadPilotInstallPrompt.prompt();await leadPilotInstallPrompt.userChoice;leadPilotInstallPrompt=null;
-}
-</script>
+
 </body></html>`);
   win.document.close();
 }
