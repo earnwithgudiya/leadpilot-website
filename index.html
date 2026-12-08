@@ -138,20 +138,77 @@ body.light-theme .mobile-menu{color:#29486f}
   gtag('js', new Date());
   gtag('config', 'G-6XBQRVEFHE');
 </script>
+
+<link rel="manifest" href="/leadpilot-website/manifest.webmanifest">
+<style>
+.public-shell{min-height:100vh;background:radial-gradient(ellipse at 78% 0%,#18345f 0,transparent 38%),#080d1b;color:#f2f6ff}
+.public-nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 clamp(18px,6vw,90px);border-bottom:1px solid #263653;background:#080d1bdc;position:sticky;top:0;z-index:30;backdrop-filter:blur(16px)}
+.public-brand{display:flex;gap:11px;align-items:center;color:#fff;text-decoration:none;font-weight:800;font-size:17px}.public-brand small{display:block;color:#91a7c9;font-size:9px;letter-spacing:1.5px}.public-logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#72c7ff,#536bff 70%,#8a62ff);display:grid;place-items:center}
+.public-nav nav{display:flex;gap:28px}.public-nav nav a,.public-footer{color:#a8b8d1;text-decoration:none;font-size:13px}.public-nav nav a:hover{color:#fff}
+.public-main{padding:0!important;max-width:none!important}.public-hero{max-width:1220px;margin:auto;padding:90px 28px 78px;display:grid;grid-template-columns:1.08fr .92fr;gap:55px;align-items:center;min-height:570px}
+.public-kicker{font-size:10px;letter-spacing:2px;font-weight:850;color:#65d9ed}.hero-copy h1{font-size:clamp(39px,5.4vw,66px);line-height:1.05;letter-spacing:-2.8px;margin:18px 0}.hero-copy h1 em{font-style:normal;background:linear-gradient(90deg,#75c8ff,#8b8cff,#68e3e2);background-clip:text;color:transparent}.hero-copy>p,.section-heading>p{color:#a8b8d1;font-size:16px;line-height:1.8;max-width:620px}.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin:27px 0}.hero-proof{display:flex;gap:18px;flex-wrap:wrap;color:#9fb1ce;font-size:11px}
+.hero-visual{padding:22px;border:1px solid #31476b;border-radius:22px;background:linear-gradient(145deg,#152642,#0d1729);box-shadow:0 28px 80px #0007;transform:rotate(1deg)}.visual-top,.visual-title,.chart-head{display:flex;justify-content:space-between;gap:10px}.visual-top{font-size:9px;letter-spacing:1.3px;color:#8ea6c8}.live-dot{color:#67dfb1}.visual-title{font-size:22px;font-weight:800;margin:24px 0}.visual-title span{color:#7bb4ff}.visual-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.visual-metrics>div,.visual-task{padding:15px;border:1px solid #2a3d5d;background:#101d32;border-radius:13px}.visual-metrics small,.visual-metrics i{display:block;color:#91a5c5;font-size:10px;font-style:normal}.visual-metrics strong{display:block;margin:7px 0;font-size:16px}.visual-chart{margin-top:13px;padding:15px;border:1px solid #2a3d5d;background:#101d32;border-radius:13px}.chart-head{font-size:12px;font-weight:700}.chart-head span{font-size:9px;color:#8298b8;font-weight:400}.chart-bars{height:105px;display:flex;align-items:end;gap:12px;padding:12px 5px 0}.chart-bars i{display:block;flex:1;border-radius:5px 5px 1px 1px;background:linear-gradient(#67d9f1,#527af0);opacity:.85}.visual-task{margin-top:13px}.visual-task b,.visual-task span,.visual-task strong{display:block}.visual-task b{font-size:12px;color:#7bdff0}.visual-task span{font-size:11px;color:#a4b5d0;margin:5px 0 10px}.visual-task strong{font-size:11px;color:#8db8ff}
+.public-section{max-width:1220px;margin:auto;padding:75px 28px}.section-heading{text-align:center;margin-bottom:35px}.section-heading h2{font-size:clamp(28px,4vw,43px);letter-spacing:-1.5px;margin:12px 0}.section-heading>p{margin:0 auto}.public-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.public-feature-grid article{padding:24px;border:1px solid #263a5a;background:linear-gradient(145deg,#111e33,#0c1525);border-radius:16px;min-height:185px}.public-feature-grid article>b{color:#66cce9;font-size:11px;letter-spacing:1px}.public-feature-grid h3,.workflow-steps h3{margin:14px 0 7px;font-size:17px}.public-feature-grid p,.workflow-steps p,.plan-card p{color:#9eafca;font-size:13px;line-height:1.7;margin:0}
+.workflow-section{border-top:1px solid #22334e;border-bottom:1px solid #22334e;max-width:none;background:#0b1322}.workflow-section .section-heading,.workflow-steps{max-width:1164px;margin-left:auto;margin-right:auto}.workflow-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.workflow-steps>div{padding:20px;border:1px solid #263a5a;border-radius:14px;background:#101c30}.workflow-steps b{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:#1b3153;color:#8fc1ff}
+.plan-card{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px;border:1px solid #34517b;border-radius:18px;background:linear-gradient(120deg,#142a49,#111a30)}.plan-card h3{font-size:22px;margin:10px 0}.plan-card p{max-width:700px}.public-footer{max-width:1220px;margin:auto;padding:25px 28px 35px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid #263653}.public-footer button{border:0;background:none;color:#8fbaff}
+.auth-overlay{position:fixed;inset:0;background:#020611d9;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;overflow:auto;backdrop-filter:blur(8px)}.auth-overlay.open{display:flex}.auth-card{width:min(440px,100%);padding:26px;position:relative}.auth-close{position:absolute;right:15px;top:12px;background:none;border:0;color:#b8c9e4;font-size:27px}
+@media(max-width:850px){.public-hero{grid-template-columns:1fr;padding-top:60px;gap:32px}.hero-visual{max-width:600px;width:100%;margin:auto}.public-feature-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.public-nav{height:auto;min-height:68px;padding:12px 15px;flex-wrap:wrap}.public-nav nav{order:3;width:100%;justify-content:center;gap:22px;padding:8px 0 3px}.public-nav nav a{font-size:12px}.public-nav>.btn{padding:8px 10px;font-size:11px}.public-hero{padding:48px 18px 55px}.hero-copy h1{font-size:42px;letter-spacing:-1.8px}.hero-copy>p{font-size:14px}.public-section{padding:55px 18px}.public-feature-grid,.workflow-steps{grid-template-columns:1fr}.plan-card{align-items:flex-start;flex-direction:column}.public-footer{padding:22px 18px}.hero-proof{gap:10px}.visual-metrics{grid-template-columns:1fr 1fr}}
+</style>
+
 </head>
 <body>
-<div id="authGate" style="position:fixed;inset:0;z-index:100;background:#080d1b;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto">
- <div class="card" style="width:min(440px,100%);padding:26px">
-  <div class="brand" style="padding:0 0 18px"><div class="logo">L</div><div><strong>LeadPilot</strong><small>YOUR PRIVATE LEAD WORKSPACE</small></div></div>
-  <h1 style="font-size:25px;margin:0 0 6px">Welcome to LeadPilot</h1><p class="subtitle" style="margin-bottom:20px">Sign in or create an account to manage your leads securely.</p>
-  <div class="form-grid" style="grid-template-columns:1fr;gap:12px">
-   <div class="form-group"><label for="authEmail">Email address</label><input class="field" id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com" style="width:100%"></div>
-   <div class="form-group"><label for="authPassword">Password (at least 8 characters)</label><input class="field" id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Your password" style="width:100%"></div>
+<div id="authGate" class="public-shell">
+ <header class="public-nav">
+  <a class="public-brand" href="#home"><span class="public-logo">L</span><span>LeadPilot<small>AI SALES INTELLIGENCE</small></span></a>
+  <nav><a href="#features">Platform</a><a href="#workflow">How it works</a><a href="#plans">Plans</a></nav>
+  <div style="display:flex;gap:8px;align-items:center"><button class="btn" id="installAppBtn" type="button" onclick="installLeadPilot()" hidden>Install app</button><button class="btn primary" type="button" onclick="showAuth()">Sign in / Get started</button></div>
+ </header>
+ <main class="public-main" id="home">
+  <section class="public-hero">
+   <div class="hero-copy">
+    <span class="public-kicker">REVENUE WORKSPACE FOR MODERN TEAMS</span>
+    <h1>Turn every sales conversation into your <em>next opportunity.</em></h1>
+    <p>Bring leads, meeting insights, proposals and follow-ups into one focused workspace. Understand what buyers need, spot deal risks and move conversations forward.</p>
+    <div class="hero-ctas"><button class="btn primary" type="button" onclick="showAuth()">Create your workspace&nbsp; →</button><a class="btn" href="#features">Explore the platform</a></div>
+    <div class="hero-proof"><span>✦ Lead management</span><span>✦ Meeting intelligence</span><span>✦ Proposal workflow</span></div>
+   </div>
+   <div class="hero-visual" aria-label="Illustrative LeadPilot sales intelligence dashboard preview">
+    <div class="visual-top"><span>◉ SALES INTELLIGENCE</span><span class="live-dot">● WORKSPACE PREVIEW</span></div>
+    <div class="visual-title">Deal overview <span>↗</span></div>
+    <div class="visual-metrics"><div><small>Pipeline focus</small><strong>Opportunity</strong><i>Lead signals</i></div><div><small>Meeting insight</small><strong>Action-ready</strong><i>Requirements & risks</i></div></div>
+    <div class="visual-chart"><div class="chart-head">Conversation signals <span>Illustrative preview</span></div><div class="chart-bars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:75%"></i><i style="height:62%"></i><i style="height:92%"></i><i style="height:78%"></i></div></div>
+    <div class="visual-task"><b>✦ Next best action</b><span>Prepare a relevant follow-up from the meeting context</span><strong>Review action items&nbsp; →</strong></div>
+   </div>
+  </section>
+  <section class="public-section" id="features"><div class="section-heading"><span class="public-kicker">ONE CONNECTED WORKFLOW</span><h2>From first lead to confident follow-up.</h2><p>Use the tools already inside LeadPilot to keep sales work organised and make the next step clearer.</p></div>
+   <div class="public-feature-grid">
+    <article><b>01</b><h3>Lead management</h3><p>Organise prospects, track lead status and focus attention on the opportunities that need action.</p></article>
+    <article><b>02</b><h3>Meeting intelligence</h3><p>Turn supported meeting transcripts into structured briefs, requirements, pain points, objections, risks and action items.</p></article>
+    <article><b>03</b><h3>Proposal workspace</h3><p>Create proposal drafts, review gaps and keep proposal work connected to the sales conversation.</p></article>
+    <article><b>04</b><h3>Follow-up assistance</h3><p>Prepare contextual follow-up drafts and manage your follow-up queue from one workspace.</p></article>
+    <article><b>05</b><h3>Gmail workflow</h3><p>Connect supported Gmail actions to help keep outreach and follow-up work close to your sales process.</p></article>
+    <article><b>06</b><h3>Private workspace</h3><p>Sign in to access your own saved leads and work. Your account is separate from other users.</p></article>
+   </div>
+  </section>
+  <section class="public-section workflow-section" id="workflow"><div class="section-heading"><span class="public-kicker">A CLEARER SALES PROCESS</span><h2>Less scattered work. More useful context.</h2></div><div class="workflow-steps"><div><b>1</b><h3>Capture</h3><p>Add and organise your leads.</p></div><div><b>2</b><h3>Understand</h3><p>Review meeting context and buyer signals.</p></div><div><b>3</b><h3>Prepare</h3><p>Build proposals and relevant follow-ups.</p></div><div><b>4</b><h3>Move forward</h3><p>Track the next action in your workspace.</p></div></div></section>
+  <section class="public-section plans-section" id="plans"><div class="section-heading"><span class="public-kicker">START WITH YOUR WORKSPACE</span><h2>Explore LeadPilot</h2><p>Create an account to access the current platform. Subscription plans and paid limits will be shown here when billing is enabled.</p></div><div class="plan-card"><div><span class="public-kicker">EARLY ACCESS</span><h3>Your sales workspace, in one place.</h3><p>Sign up to start using the available LeadPilot tools. Feature availability may depend on connected services and account setup.</p></div><button class="btn primary" type="button" onclick="showAuth()">Create account&nbsp; →</button></div></section>
+  <footer class="public-footer"><span>© <span id="publicYear"></span> LeadPilot</span><span>AI-assisted sales workflow · Secure account access</span><button type="button" onclick="showAuth()">Sign in</button></footer>
+ </main>
+ <div class="auth-overlay" id="authPanel" aria-hidden="true">
+  <div class="card auth-card">
+   <button class="auth-close" type="button" onclick="hideAuth()" aria-label="Close sign in">×</button>
+   <div class="brand" style="padding:0 0 18px"><div class="logo">L</div><div><strong>LeadPilot</strong><small>YOUR PRIVATE SALES WORKSPACE</small></div></div>
+   <h1 style="font-size:25px;margin:0 0 6px">Welcome back</h1><p class="subtitle" style="margin-bottom:20px">Sign in or create an account to access your private workspace.</p>
+   <div class="form-grid" style="grid-template-columns:1fr;gap:12px">
+    <div class="form-group"><label for="authEmail">Email address</label><input class="field" id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com" style="width:100%"></div>
+    <div class="form-group"><label for="authPassword">Password (at least 8 characters)</label><input class="field" id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Your password" style="width:100%"></div>
+   </div>
+   <p id="authMessage" role="status" style="font-size:13px;color:#9aa9c2;min-height:20px"></p>
+   <button class="btn primary" id="signInBtn" style="width:100%;margin-bottom:9px">Sign in</button>
+   <button class="btn" id="signUpBtn" style="width:100%">Create account</button>
+   <p style="font-size:11px;color:#8291aa;margin:16px 0 0">Your data is protected by account authentication and database access policies. Email confirmation may be required.</p>
   </div>
-  <p id="authMessage" role="status" style="font-size:13px;color:#9aa9c2;min-height:20px"></p>
-  <button class="btn primary" id="signInBtn" style="width:100%;margin-bottom:9px">Sign in</button>
-  <button class="btn" id="signUpBtn" style="width:100%">Create account</button>
-  <p style="font-size:11px;color:#8291aa;margin:16px 0 0">Your data is protected by Supabase authentication and row-level security. Email confirmation may be required.</p>
  </div>
 </div>
 <div class="app" id="mainApp" style="visibility:hidden">
@@ -196,21 +253,8 @@ body.light-theme .mobile-menu{color:#29486f}
 
   <section class="view" id="studio">
     <div class="card" style="margin-bottom:16px">
-       <div class="card-head">
-  <div>
-    <h2>AI Sales Studio</h2>
-    <p>Turn sales conversations into actionable intelligence, stronger proposals, and smarter deal decisions.</p>
-  </div>
-  <span class="pill blue">SALES INTELLIGENCE</span>
-</div>
-
-<div class="notice">
-  Your intelligent workspace for transforming sales meetings into clear business insights. Analyze customer requirements, uncover pain points and objections, identify buying signals, assess deal risks, and plan effective follow-ups.
-
-  <br><br>
-
-  <strong>Secure connection:</strong> Your signed-in LeadPilot session connects automatically to the deployed AI Sales Studio backend. No access token copying required.
-</div>
+      <div class="card-head"><div><h2>AI Sales Studio</h2><p>Turn sales conversations into clear next steps and client-ready proposals.</p></div><span class="pill blue">AI WORKSPACE</span></div>
+      <div class="notice">Your signed-in LeadPilot session is used automatically. You do not need to copy or paste an access token. Meeting transcripts and proposal details are sent to your deployed ai-sales-studio Edge Function.</div>
       <div class="studio-tabs">
         <button type="button" class="active" data-studio-tab="meeting">Meeting Intelligence</button>
         <button type="button" data-studio-tab="proposal">Proposal Generator</button>
@@ -309,8 +353,12 @@ function toDb(l){return {user_id:currentUser.id,name:l.name,company:l.business,e
 async function save(){render()}
 function authMessage(msg,isError=false){$("authMessage").textContent=msg;$("authMessage").style.color=isError?"#ff8290":"#9aa9c2"}
 async function loadLeads(){const {data,error}=await sb.from("leads").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});if(error){toast("Could not load leads: "+error.message);return}leads=(data||[]).map(fromDb);nextId=leads.length+1;render()}
-async function enterWorkspace(user){currentUser=user;$("authGate").style.display="none";$("mainApp").style.visibility="visible";$("accountEmail").textContent=user.email||"Signed in";$("logoutBtn").style.display="inline-block";await loadLeads();await refreshGmailStatus()}
-async function exitWorkspace(){currentUser=null;leads=[];$("mainApp").style.visibility="hidden";$("authGate").style.display="flex";$("accountEmail").textContent="Not signed in";$("logoutBtn").style.display="none";await sb.auth.signOut()}
+function showAuth(){const panel=document.getElementById("authPanel");panel.classList.add("open");panel.setAttribute("aria-hidden","false");setTimeout(()=>document.getElementById("authEmail")?.focus(),80)}
+function hideAuth(){const panel=document.getElementById("authPanel");panel.classList.remove("open");panel.setAttribute("aria-hidden","true")}
+document.getElementById("publicYear").textContent=new Date().getFullYear();
+document.getElementById("authPanel").addEventListener("click",e=>{if(e.target.id==="authPanel")hideAuth()});
+async function enterWorkspace(user){currentUser=user;hideAuth();$("authGate").style.display="none";$("mainApp").style.visibility="visible";$("accountEmail").textContent=user.email||"Signed in";$("logoutBtn").style.display="inline-block";await loadLeads();await refreshGmailStatus()}
+async function exitWorkspace(){currentUser=null;leads=[];$("mainApp").style.visibility="hidden";$("authGate").style.display="block";hideAuth();$("accountEmail").textContent="Not signed in";$("logoutBtn").style.display="none";await sb.auth.signOut()}
 $("signInBtn").onclick=async()=>{
 const email=$("authEmail").value.trim(),password=$("authPassword").value;
 if(!email||!password){authMessage("Enter your email and password.",true);return}
@@ -618,7 +666,23 @@ function printProposal(){
   h1{font-size:26px;margin-bottom:4px} .meta{color:#526078;border-bottom:2px solid #dbe3ef;padding-bottom:18px;margin-bottom:24px}
   pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 Arial,sans-serif}
   @media print{body{margin:15mm auto;padding:0}button{display:none}}
-  </style></head><body><h1>${safe(title)}</h1><div class="meta">${safe(client)} · Prepared with LeadPilot</div><pre>${safe(content)}</pre><script>window.onload=()=>window.print()<\/script></body></html>`);
+  </style></head><body><h1>${safe(title)}</h1><div class="meta">${safe(client)} · Prepared with LeadPilot</div><pre>${safe(content)}</pre><script>window.onload=()=>window.print()<\/script>
+<script>
+if("serviceWorker" in navigator && location.hostname!=="localhost"){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("/leadpilot-website/service-worker.js",{scope:"/leadpilot-website/"}).catch(err=>console.warn("PWA setup:",err)));
+}
+let leadPilotInstallPrompt=null;
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();leadPilotInstallPrompt=event;
+ const button=document.getElementById("installAppBtn");if(button)button.hidden=false;
+});
+window.addEventListener("appinstalled",()=>{leadPilotInstallPrompt=null;const b=document.getElementById("installAppBtn");if(b)b.hidden=true;});
+async function installLeadPilot(){
+ if(!leadPilotInstallPrompt){alert("To install: open your browser menu and choose 'Install app' or 'Add to Home screen'.");return;}
+ leadPilotInstallPrompt.prompt();await leadPilotInstallPrompt.userChoice;leadPilotInstallPrompt=null;
+}
+</script>
+</body></html>`);
   win.document.close();
 }
 $("exportProposalBtn").onclick=printProposal;
@@ -885,6 +949,22 @@ $("leadForm").addEventListener("submit",async e=>{e.preventDefault();if(!current
 $("leadSearch" ).addEventListener("input",filterLeads);$("statusFilter").addEventListener("change",filterLeads);
 $("exportBtn").onclick=()=>{const rows=[["Name","Business","Email","Phone","Service","Budget","Status","Follow-up date","Notes","Priority estimate"],...leads.map(l=>[l.name,l.business,l.email,l.phone,l.service,l.budget,l.status,l.date,l.notes,l.score])];const csv=rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));a.download="leadpilot-leads.csv";a.click();URL.revokeObjectURL(a.href);toast("CSV export started.")};
 let toastTimer;function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2800)}
+</script>
+
+<script>
+if("serviceWorker" in navigator && location.hostname!=="localhost"){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("/leadpilot-website/service-worker.js",{scope:"/leadpilot-website/"}).catch(err=>console.warn("PWA setup:",err)));
+}
+let leadPilotInstallPrompt=null;
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();leadPilotInstallPrompt=event;
+ const button=document.getElementById("installAppBtn");if(button)button.hidden=false;
+});
+window.addEventListener("appinstalled",()=>{leadPilotInstallPrompt=null;const b=document.getElementById("installAppBtn");if(b)b.hidden=true;});
+async function installLeadPilot(){
+ if(!leadPilotInstallPrompt){alert("To install: open your browser menu and choose 'Install app' or 'Add to Home screen'.");return;}
+ leadPilotInstallPrompt.prompt();await leadPilotInstallPrompt.userChoice;leadPilotInstallPrompt=null;
+}
 </script>
 </body>
 </html>
