@@ -1,0 +1,34 @@
+/* LeadPilot premium visual layer — isolated from core app logic */
+:root{
+ --lp-bg:#090b18;--lp-panel:#111528;--lp-panel2:#171b32;--lp-line:#303452;
+ --lp-violet:#9b78ff;--lp-cyan:#42d9e8;--lp-magenta:#e879f9;--lp-green:#49dfb0;
+}
+body{background:radial-gradient(ellipse at 78% -8%,rgba(103,75,190,.23),transparent 38%),radial-gradient(ellipse at 5% 55%,rgba(27,183,205,.08),transparent 34%),var(--lp-bg)}
+.public-shell{background:radial-gradient(ellipse at 76% 0%,rgba(112,83,211,.24),transparent 39%),radial-gradient(ellipse at 4% 48%,rgba(26,188,206,.10),transparent 35%),#090b18}
+.public-nav{background:rgba(9,11,24,.86);border-color:rgba(155,120,255,.20)}
+.public-logo,.logo{background:linear-gradient(135deg,var(--lp-violet),#6556d9 52%,var(--lp-cyan));box-shadow:0 8px 30px rgba(130,100,255,.30)}
+.public-kicker,.eyebrow{color:var(--lp-cyan)}
+.hero-copy h1 em{background-image:linear-gradient(95deg,#b49aff 0%,#65dce8 52%,#ee91e9 100%)}
+.btn.primary{background:linear-gradient(115deg,#7656df,#a15de2 55%,#368da9);border-color:rgba(196,169,255,.65);box-shadow:0 8px 26px rgba(135,91,228,.27)}
+.public-hero{position:relative;isolation:isolate}
+.hero-visual{position:relative;isolation:isolate;overflow:hidden;border-color:rgba(151,125,255,.48);background:linear-gradient(145deg,rgba(32,35,66,.94),rgba(12,22,39,.97));box-shadow:0 30px 90px rgba(4,5,18,.68),0 0 48px rgba(125,91,230,.15);transform:perspective(1200px) rotateY(-5deg) rotateX(2deg);transition:transform .45s ease,border-color .45s ease}
+.hero-visual:hover{transform:perspective(1200px) rotateY(-1deg) rotateX(0) translateY(-5px);border-color:rgba(66,217,232,.72)}
+.hero-visual>*:not(.lp-three-canvas){position:relative;z-index:2}
+.lp-three-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.96}
+.visual-metrics>div,.visual-chart,.visual-task{background:rgba(13,19,39,.76);border-color:rgba(151,125,255,.20);box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 28px rgba(0,0,0,.14)}
+.visual-task b{color:#80e6ed}.visual-task strong{color:#b9a3ff}
+/* Authenticated workspace: restrained premium CRM styling */
+.app{background:radial-gradient(ellipse at 80% 0%,rgba(111,77,204,.10),transparent 35%),#090b18}
+aside{background:rgba(12,14,29,.94);border-color:rgba(155,120,255,.17);backdrop-filter:blur(18px)}
+.nav button.active,.nav button:hover{background:linear-gradient(100deg,rgba(137,103,235,.23),rgba(55,197,211,.09));box-shadow:inset 2px 0 var(--lp-violet);color:#fff}
+.nav .ico,.stat-icon{color:#c1aaff}.stat-icon{background:linear-gradient(145deg,rgba(145,113,255,.22),rgba(66,217,232,.12));border:1px solid rgba(164,143,255,.18)}
+.card{background:linear-gradient(145deg,rgba(24,27,50,.96),rgba(14,19,36,.98));border-color:rgba(155,120,255,.18);box-shadow:0 12px 32px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.025);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(66,217,232,.35);box-shadow:0 18px 38px rgba(0,0,0,.25),0 0 24px rgba(129,97,220,.08)}
+.stats .card{background:linear-gradient(145deg,rgba(32,30,62,.95),rgba(16,22,41,.98))}
+.pill.blue{color:#d0c1ff;background:rgba(139,105,231,.19)}
+.fill{background:linear-gradient(90deg,#9270f5,#42d9e8,#e879f9)}
+.field{background:#0d1225;border-color:rgba(155,120,255,.24)}.field:focus{border-color:var(--lp-cyan);box-shadow:0 0 0 3px rgba(66,217,232,.10)}
+th{background:#11152a}tbody tr:hover{background:rgba(132,102,225,.09)}
+.side-bottom{background:linear-gradient(145deg,#1b1b39,#10182a);border-color:rgba(155,120,255,.22)}
+@media(max-width:850px){.hero-visual{transform:none}.hero-visual:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.hero-visual,.card{transition:none!important}.hero-visual:hover,.card:hover{transform:none!important}}
