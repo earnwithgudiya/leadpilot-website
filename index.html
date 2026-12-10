@@ -229,12 +229,40 @@ body.light-theme .mobile-menu{color:#29486f}
 
 </style>
 
+
+<style id="leadpilot-public-enhancements">
+/* Premium glass workflow + lightweight CSS 3D (no external runtime) */
+.workflow-section{perspective:1200px}
+.workflow-steps>div{min-height:190px;padding:25px 23px;border:1px solid rgba(125,171,235,.25);background:linear-gradient(145deg,rgba(24,43,72,.72),rgba(12,24,43,.58));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 45px rgba(0,0,0,.18);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.75,.2,1),opacity .7s ease,border-color .3s,box-shadow .3s;opacity:0}
+.workflow-steps>div:nth-child(odd){transform:translate3d(-64px,28px,-35px) rotateY(13deg) rotateX(4deg)}
+.workflow-steps>div:nth-child(even){transform:translate3d(64px,28px,-35px) rotateY(-13deg) rotateX(4deg)}
+.workflow-steps>div.is-visible{opacity:1;transform:translate3d(0,0,0) rotateY(0) rotateX(0)}
+.workflow-steps>div:hover{transform:translateY(-8px) rotateX(2deg) rotateY(0deg);border-color:rgba(105,197,255,.65);box-shadow:0 25px 60px rgba(38,116,220,.2),inset 0 1px 0 rgba(255,255,255,.12)}
+.workflow-steps>div b{width:42px;height:42px;border:1px solid rgba(123,188,255,.3);background:linear-gradient(145deg,rgba(58,112,190,.5),rgba(25,48,86,.75));box-shadow:0 8px 24px rgba(41,112,220,.22);font-size:15px}
+.workflow-steps h3{font-size:19px}.workflow-steps p{font-size:13px}
+.plan-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.plan-tile{position:relative;overflow:hidden;padding:23px 20px;border:1px solid rgba(123,164,220,.24);border-radius:18px;background:linear-gradient(145deg,rgba(22,40,68,.8),rgba(11,21,38,.78));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 45px rgba(0,0,0,.18);transform:perspective(900px) rotateX(2deg);transition:transform .3s,border-color .3s,box-shadow .3s}
+.plan-tile:hover{transform:perspective(900px) translateY(-7px) rotateX(0);border-color:#5b9de5;box-shadow:0 24px 55px rgba(44,111,215,.2)}
+.plan-tile.featured{border-color:rgba(104,177,255,.65);box-shadow:0 0 0 1px rgba(104,177,255,.12),0 20px 55px rgba(48,112,220,.17)}
+.plan-tile .plan-label{color:#76d9ee;font-size:10px;font-weight:850;letter-spacing:1.5px}.plan-tile h3{font-size:20px;margin:12px 0 4px}.plan-tile .price{font-size:29px;font-weight:850;letter-spacing:-1px;margin:8px 0}.plan-tile .price small{font-size:11px;color:#9eafca;font-weight:500;letter-spacing:0}.plan-tile p{min-height:62px;color:#9eafca;font-size:12px;line-height:1.65}.plan-tile ul{padding-left:17px;color:#c8d7ed;font-size:12px;line-height:2.0;margin:12px 0 18px}.plan-tile .btn{width:100%;justify-content:center}
+.billing-note{text-align:center;color:#8fa5c5;font-size:11px;margin:18px auto 0;max-width:760px}
+.contact-section{max-width:none;background:radial-gradient(ellipse at 85% 20%,rgba(47,107,194,.18),transparent 40%),linear-gradient(180deg,#0a1424,#080e1b);border-top:1px solid #223653;border-bottom:1px solid #223653}
+.contact-inner{max-width:1164px;margin:auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:center}
+.contact-copy h2{font-size:clamp(29px,4vw,43px);line-height:1.1;letter-spacing:-1.6px;margin:12px 0}.contact-copy p{color:#9eafca;line-height:1.8;font-size:14px}
+.contact-form{padding:24px;border:1px solid rgba(125,171,235,.27);border-radius:20px;background:linear-gradient(145deg,rgba(22,40,68,.72),rgba(10,20,36,.8));backdrop-filter:blur(18px);box-shadow:0 24px 65px rgba(0,0,0,.22)}
+.contact-form .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.contact-form label{display:block;color:#b9c9df;font-size:11px;font-weight:700;margin-bottom:6px}.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:12px;border:1px solid #304767;border-radius:10px;background:#0b1729;color:#eef5ff;font:inherit;font-size:13px;outline:none}.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:#6aa9f5;box-shadow:0 0 0 3px #5b9dff20}.contact-form .full{grid-column:1/-1}.contact-form .form-foot{font-size:10px;color:#8fa5c5;line-height:1.6;margin:12px 0}.contact-form .btn{width:100%;justify-content:center}
+.contact-feedback{display:none;margin-top:12px;padding:11px;border:1px solid #456c9e;border-radius:10px;background:#10223a;color:#d6e9ff;font-size:12px}
+@media(max-width:950px){.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.workflow-steps>div:nth-child(odd),.workflow-steps>div:nth-child(even){transform:translate3d(0,35px,-25px) rotateX(3deg)}.workflow-steps>div.is-visible{transform:translate3d(0,0,0) rotateX(0)}.workflow-steps>div:hover{transform:translateY(-4px)}.plan-grid{grid-template-columns:1fr}.plan-tile p{min-height:0}.contact-inner{grid-template-columns:1fr;gap:22px}.contact-form{padding:18px}.contact-form .form-grid{grid-template-columns:1fr}.contact-form .full{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.workflow-steps>div{opacity:1!important;transform:none!important;transition:none!important}.plan-tile{transition:none!important}}
+</style>
+
 </head>
 <body>
 <div id="authGate" class="public-shell">
  <header class="public-nav">
   <a class="public-brand" href="#home"><span class="public-logo">L</span><span>LeadPilot<small>AI SALES INTELLIGENCE</small></span></a>
-  <nav><a href="#features">Platform</a><a href="#intelligence">Intelligence</a><a href="#workflow">Workflow</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#features">Platform</a><a href="#intelligence">Intelligence</a><a href="#workflow">Workflow</a><a href="#plans">Pricing</a><a href="#contact">Contact</a><a href="#faq">FAQ</a></nav>
   <div style="display:flex;gap:8px;align-items:center"><button class="btn" id="installAppBtn" type="button" onclick="installLeadPilot()" hidden>Install app</button><button class="btn primary" type="button" onclick="showAuth()">Sign in / Get started</button></div>
  </header>
  <main class="public-main" id="home">
@@ -283,8 +311,14 @@ body.light-theme .mobile-menu{color:#29486f}
     </div>
    </div>
   </section>
-  <section class="public-section workflow-section" id="workflow"><div class="section-heading"><span class="public-kicker">A CLEARER SALES PROCESS</span><h2>Less scattered work. More useful context.</h2></div><div class="workflow-steps"><div><b>1</b><h3>Capture</h3><p>Add and organise your leads.</p></div><div><b>2</b><h3>Understand</h3><p>Review meeting context and buyer signals.</p></div><div><b>3</b><h3>Prepare</h3><p>Build proposals and relevant follow-ups.</p></div><div><b>4</b><h3>Move forward</h3><p>Track the next action in your workspace.</p></div></div></section>
-  <section class="public-section plans-section" id="plans"><div class="section-heading"><span class="public-kicker">START WITH YOUR WORKSPACE</span><h2>Explore LeadPilot</h2><p>Create an account to access the current platform. Subscription plans and paid limits will be shown here when billing is enabled.</p></div><div class="plan-card"><div><span class="public-kicker">EARLY ACCESS</span><h3>Your sales workspace, in one place.</h3><p>Sign up to start using the available LeadPilot tools. Feature availability may depend on connected services and account setup.</p></div><button class="btn primary" type="button" onclick="showAuth()">Create account&nbsp; →</button></div></section>
+  <section class="public-section workflow-section" id="workflow"><div class="section-heading"><span class="public-kicker">A CLEARER SALES PROCESS</span><h2>Less scattered work. More useful context.</h2><p>One connected path from the first lead to the next meaningful action.</p></div><div class="workflow-steps"><div><b>01</b><h3>Capture</h3><p>Add and organise leads, contact details and opportunity context in your private workspace.</p></div><div><b>02</b><h3>Understand</h3><p>Review meeting context, buyer needs, objections and signals before deciding what to do next.</p></div><div><b>03</b><h3>Prepare</h3><p>Build proposal drafts and relevant follow-ups with the conversation context close at hand.</p></div><div><b>04</b><h3>Move forward</h3><p>Track priorities and follow-up actions so the next step is easier to see.</p></div></div></section>
+  <section class="public-section plans-section" id="plans"><div class="section-heading"><span class="public-kicker">SIMPLE, TRANSPARENT PLANS</span><h2>Choose how you want to grow.</h2><p>Plan previews only. Paid checkout, billing and subscription limits are not active yet.</p></div><div class="plan-grid">
+   <article class="plan-tile"><span class="plan-label">GET STARTED</span><h3>Starter</h3><div class="price">Free</div><p>Explore the core LeadPilot workspace and organise your sales activity.</p><ul><li>Lead workspace</li><li>Follow-up organisation</li><li>Core dashboard access</li></ul><button class="btn" type="button" onclick="showAuth()">Create account</button></article>
+   <article class="plan-tile featured"><span class="plan-label">FOR GROWING TEAMS</span><h3>Professional</h3><div class="price">$29 <small>/ user / month · preview</small></div><p>For individuals and small teams building a consistent sales process.</p><ul><li>AI Sales Studio tools</li><li>Meeting intelligence workflow</li><li>Proposal workspace</li></ul><button class="btn primary" type="button" onclick="showAuth()">Explore workspace</button></article>
+   <article class="plan-tile"><span class="plan-label">TEAM WORKFLOW</span><h3>Business</h3><div class="price">$79 <small>/ user / month · preview</small></div><p>For teams coordinating more opportunities and shared sales workflows.</p><ul><li>Professional plan preview</li><li>Expanded team workflow concept</li><li>Priority support concept</li></ul><button class="btn" type="button" onclick="showAuth()">Explore workspace</button></article>
+   <article class="plan-tile"><span class="plan-label">CUSTOM NEEDS</span><h3>Enterprise</h3><div class="price">Custom</div><p>Discuss tailored requirements for larger or more specialised teams.</p><ul><li>Custom setup discussion</li><li>Integration requirements</li><li>Deployment planning</li></ul><button class="btn" type="button" onclick="showAuth()">Get started</button></article>
+  </div><p class="billing-note">All paid prices and plan features are previews for planning purposes only. No payment will be collected and no paid subscription is activated from this page.</p></section>
+  <section class="public-section contact-section" id="contact"><div class="contact-inner"><div class="contact-copy"><span class="public-kicker">LET’S TALK ABOUT YOUR WORKFLOW</span><h2>Make every sales conversation easier to act on.</h2><p>Tell us what you want to organise. This enquiry form is currently a visual preview and is not connected to email or a submission backend yet. You can still create an account to explore the available workspace.</p></div><form class="contact-form" id="publicEnquiryForm"><div class="form-grid"><div><label for="publicName">Your name</label><input id="publicName" name="name" maxlength="80" placeholder="Your name" required></div><div><label for="publicCompany">Company</label><input id="publicCompany" name="company" maxlength="100" placeholder="Company name"></div><div class="full"><label for="publicInterest">What would you like help with?</label><select id="publicInterest" name="interest"><option>Lead management</option><option>Meeting intelligence</option><option>Proposal workflow</option><option>Sales follow-ups</option><option>Team / enterprise requirements</option></select></div><div class="full"><label for="publicMessage">A little about your needs</label><textarea id="publicMessage" name="message" rows="3" maxlength="1000" placeholder="Tell us about your current sales workflow..."></textarea></div></div><p class="form-foot">Email delivery is not connected yet. This form will not send or store your details.</p><button class="btn primary" type="submit">Continue to LeadPilot&nbsp; →</button><div class="contact-feedback" id="publicEnquiryFeedback" role="status"></div></form></div></section>
   <section class="security-strip"><div class="security-inner"><div><h3>Your workspace. Your account. Your sales data.</h3><p>LeadPilot uses authenticated workspace access and account-scoped data controls. Actual security depends on correct account configuration and connected services; review the platform's security and privacy information before production use.</p></div><span class="security-badge">◈ ACCOUNT-BASED ACCESS</span></div></section>
   <section class="faq-section" id="faq"><div class="section-heading"><span class="public-kicker">GOOD TO KNOW</span><h2>Frequently asked questions</h2></div><div class="faq-list">
    <details><summary>What is LeadPilot?</summary><p>LeadPilot is an AI-assisted sales workspace for organising leads, understanding meeting context, preparing proposals and managing follow-ups.</p></details>
@@ -1034,6 +1068,19 @@ $("leadForm").addEventListener("submit",async e=>{e.preventDefault();if(!current
 $("leadSearch" ).addEventListener("input",filterLeads);$("statusFilter").addEventListener("change",filterLeads);
 $("exportBtn").onclick=()=>{const rows=[["Name","Business","Email","Phone","Service","Budget","Status","Follow-up date","Notes","Priority estimate"],...leads.map(l=>[l.name,l.business,l.email,l.phone,l.service,l.budget,l.status,l.date,l.notes,l.score])];const csv=rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8;"}));a.download="leadpilot-leads.csv";a.click();URL.revokeObjectURL(a.href);toast("CSV export started.")};
 let toastTimer;function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2800)}
+</script>
+
+
+<script id="leadpilot-public-motion">
+(()=>{
+ const cards=document.querySelectorAll('.workflow-steps>div');
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.16,rootMargin:'0px 0px -35px 0px'});
+  cards.forEach((card,index)=>{card.style.transitionDelay=(index*110)+'ms';observer.observe(card);});
+ }else{cards.forEach(card=>card.classList.add('is-visible'));}
+ const form=document.getElementById('publicEnquiryForm');
+ if(form)form.addEventListener('submit',event=>{event.preventDefault();const note=document.getElementById('publicEnquiryFeedback');note.textContent='Thanks for your interest. This enquiry is not sent or saved yet because email/backend delivery is not connected. You can create an account to explore LeadPilot.';note.style.display='block';});
+})();
 </script>
 
 <script>
