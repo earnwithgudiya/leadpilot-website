@@ -257,6 +257,7 @@ body.light-theme .mobile-menu{color:#29486f}
 @media(prefers-reduced-motion:reduce){.workflow-steps>div{opacity:1!important;transform:none!important;transition:none!important}.plan-tile{transition:none!important}}
 </style>
 
+<link rel="stylesheet" href="leadpilot-premium.css">
 </head>
 <body>
 <div id="authGate" class="public-shell">
@@ -801,6 +802,7 @@ function printProposal(){
   @media print{body{margin:15mm auto;padding:0}button{display:none}}
   </style></head><body><h1>${safe(title)}</h1><div class="meta">${safe(client)} · Prepared with LeadPilot</div><pre>${safe(content)}</pre><script>window.onload=()=>window.print()<\/script>
 
+<script src="leadpilot-3d.js" defer></script>
 </body></html>`);
   win.document.close();
 }
@@ -1098,6 +1100,5 @@ async function installLeadPilot(){
  leadPilotInstallPrompt.prompt();await leadPilotInstallPrompt.userChoice;leadPilotInstallPrompt=null;
 }
 </script>
- <script src="leadpilot-3d.js" defer></script>
 </body>
 </html>
