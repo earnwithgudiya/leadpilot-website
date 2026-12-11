@@ -327,7 +327,19 @@ body.light-theme .mobile-menu{color:#29486f}
    <details><summary>Are the charts on this page live account data?</summary><p>No. Public-page charts and figures are illustrative product previews. Your private workspace displays data associated with your account.</p></details>
    <details><summary>Are paid subscriptions available now?</summary><p>This page currently provides early access to the workspace. Paid plans, checkout and subscription limits should not be considered active until billing is enabled and published.</p></details>
   </div></section>
-  <footer class="public-footer"><span>© <span id="publicYear"></span> LeadPilot</span><span>AI-assisted sales workflow · Secure account access</span><button type="button" onclick="showAuth()">Sign in</button></footer>
+  <footer class="public-footer">
+   <span>© <span id="publicYear"></span> LeadPilot</span>
+   <span>AI-assisted sales workflow · Secure account access</span>
+   <nav class="footer-legal-links" aria-label="Legal information">
+    <a href="#lp-privacy">Privacy</a><a href="#lp-terms">Terms</a><a href="#lp-cookies">Cookies</a>
+   </nav>
+   <button type="button" onclick="showAuth()">Sign in</button>
+  </footer>
+  <div class="legal-details" aria-label="Legal information">
+   <details id="lp-privacy"><summary>Privacy Policy</summary><p>Draft notice: LeadPilot provides account-based sales workflow tools. Account, lead and workspace information may be processed by LeadPilot and services a user chooses to connect. Before public launch, this notice must be updated to accurately identify the data collected, purposes, processors, retention periods, user rights and contact details. Do not treat this draft as final legal advice.</p></details>
+   <details id="lp-terms"><summary>Terms of Service</summary><p>Draft notice: Users are responsible for the information they enter and must review AI-generated insights, messages and proposals before relying on or sending them. Product availability, paid plans, support commitments and service levels must be confirmed in final terms before commercial launch. This draft requires legal review.</p></details>
+   <details id="lp-cookies"><summary>Cookie Policy</summary><p>Draft notice: LeadPilot may use essential browser storage and, where configured, analytics or preference technologies. The final policy must describe the actual cookies and local storage used, their purposes, duration and available consent controls. This draft requires verification against the deployed website.</p></details>
+  </div>
  </main>
  <div class="auth-overlay" id="authPanel" aria-hidden="true">
   <div class="card auth-card">
