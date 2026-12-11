@@ -130,14 +130,19 @@ body.light-theme .mobile-menu{color:#29486f}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 </style>
- <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6XBQRVEFHE"></script>
+ <!-- Google Analytics is consent-gated: optional analytics stays off until accepted. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});
   gtag('js', new Date());
-  gtag('config', 'G-6XBQRVEFHE');
+  try {
+    if (localStorage.getItem('leadpilot-cookie-consent') === 'accepted') {
+      gtag('consent','update',{analytics_storage:'granted'});
+    }
+  } catch(e) {}
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6XBQRVEFHE"></script>
 
 <link rel="manifest" href="/leadpilot-website/manifest.webmanifest">
 <style>
@@ -328,8 +333,8 @@ body.light-theme .mobile-menu{color:#29486f}
    <details><summary>Are paid subscriptions available now?</summary><p>This page currently provides early access to the workspace. Paid plans, checkout and subscription limits should not be considered active until billing is enabled and published.</p></details>
   </div></section>
   <footer class="public-footer">
-   <span>© <span id="publicYear"></span> LeadPilot</span>
-   <span>AI-assisted sales workflow · Secure account access</span>
+   <span>© <span id="publicYear"></span> LeadPilot. All rights reserved.</span>
+   <span>AI-assisted sales workflow · Created by Rakhi Arya</span>
    <nav class="footer-legal-links" aria-label="Legal information">
     <a href="#lp-privacy">Privacy</a><a href="#lp-terms">Terms</a><a href="#lp-cookies">Cookies</a>
    </nav>
@@ -341,6 +346,10 @@ body.light-theme .mobile-menu{color:#29486f}
    <details id="lp-cookies"><summary>Cookie Policy</summary><p>Draft notice: LeadPilot may use essential browser storage and, where configured, analytics or preference technologies. The final policy must describe the actual cookies and local storage used, their purposes, duration and available consent controls. This draft requires verification against the deployed website.</p></details>
   </div>
  </main>
+ <section class="lp-cookie-banner" id="lpCookieBanner" role="dialog" aria-label="Cookie preferences" aria-live="polite" hidden>
+  <div class="lp-cookie-copy"><strong>Cookie preferences</strong><p>Essential storage keeps LeadPilot working. Optional analytics helps us understand site usage. You can accept or reject optional analytics.</p><a href="#lp-cookies">Read Cookie Policy</a></div>
+  <div class="lp-cookie-actions"><button type="button" class="lp-cookie-reject" id="lpCookieReject">Reject optional</button><button type="button" class="lp-cookie-accept" id="lpCookieAccept">Accept all</button></div>
+ </section>
  <div class="auth-overlay" id="authPanel" aria-hidden="true">
   <div class="card auth-card">
    <button class="auth-close" type="button" onclick="hideAuth()" aria-label="Close sign in">×</button>
@@ -1085,18 +1094,6 @@ $("exportBtn").onclick=()=>{const rows=[["Name","Business","Email","Phone","Serv
 let toastTimer;function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2800)}
 </script>
 
-
-<script id="leadpilot-public-motion">
-(()=>{
- const cards=document.querySelectorAll('.workflow-steps>div');
- if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.16,rootMargin:'0px 0px -35px 0px'});
-  cards.forEach((card,index)=>{card.style.transitionDelay=(index*110)+'ms';observer.observe(card);});
- }else{cards.forEach(card=>card.classList.add('is-visible'));}
- const form=document.getElementById('publicEnquiryForm');
- if(form)form.addEventListener('submit',event=>{event.preventDefault();const note=document.getElementById('publicEnquiryFeedback');note.textContent='Thanks for your interest. This enquiry is not sent or saved yet because email/backend delivery is not connected. You can create an account to explore LeadPilot.';note.style.display='block';});
-})();
-</script>
 
 <script>
 if("serviceWorker" in navigator && location.hostname!=="localhost"){
