@@ -1086,6 +1086,18 @@ let toastTimer;function toast(msg){$("toast").textContent=msg;$("toast").classLi
 </script>
 
 
+<script id="leadpilot-public-motion">
+(()=>{
+ const cards=document.querySelectorAll('.workflow-steps>div');
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.16,rootMargin:'0px 0px -35px 0px'});
+  cards.forEach((card,index)=>{card.style.transitionDelay=(index*110)+'ms';observer.observe(card);});
+ }else{cards.forEach(card=>card.classList.add('is-visible'));}
+ const form=document.getElementById('publicEnquiryForm');
+ if(form)form.addEventListener('submit',event=>{event.preventDefault();const note=document.getElementById('publicEnquiryFeedback');note.textContent='Thanks for your interest. This enquiry is not sent or saved yet because email/backend delivery is not connected. You can create an account to explore LeadPilot.';note.style.display='block';});
+})();
+</script>
+
 <script>
 if("serviceWorker" in navigator && location.hostname!=="localhost"){
  window.addEventListener("load",()=>navigator.serviceWorker.register("/leadpilot-website/service-worker.js",{scope:"/leadpilot-website/"}).catch(err=>console.warn("PWA setup:",err)));
@@ -1101,6 +1113,6 @@ async function installLeadPilot(){
  leadPilotInstallPrompt.prompt();await leadPilotInstallPrompt.userChoice;leadPilotInstallPrompt=null;
 }
 </script>
-<script src="leadpilot-3d.js?v=2" defer></script>
+<script src="leadpilot-3d.js" defer></script>
 </body>
 </html>
