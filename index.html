@@ -263,8 +263,8 @@ body.light-theme .mobile-menu{color:#29486f}
 <div id="authGate" class="public-shell">
  <header class="public-nav">
   <a class="public-brand" href="#home"><span class="public-logo">L</span><span>LeadPilot<small>AI SALES INTELLIGENCE</small></span></a>
-  <nav><a href="#features">Platform</a><a href="#intelligence">Intelligence</a><a href="#workflow">Workflow</a><a href="#plans">Pricing</a><a href="#contact">Contact</a><a href="#faq">FAQ</a></nav>
-  <div style="display:flex;gap:8px;align-items:center"><button class="btn" id="installAppBtn" type="button" onclick="installLeadPilot()" hidden>Install app</button><button class="btn primary" type="button" onclick="showAuth()">Sign in / Get started</button></div>
+  <nav id="publicNavLinks" aria-label="Public navigation"><a href="#features">Platform</a><a href="#intelligence">Intelligence</a><a href="#workflow">Workflow</a><a href="#plans">Pricing</a><a href="#contact">Contact</a><a href="#faq">FAQ</a></nav>
+  <div class="public-nav-actions"><button class="public-theme-toggle" id="publicThemeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀</button><button class="public-menu-toggle" id="publicMenuToggle" type="button" aria-controls="publicNavLinks" aria-expanded="false" aria-label="Open menu">☰</button><button class="btn" id="installAppBtn" type="button" onclick="installLeadPilot()" hidden>Install app</button><button class="btn primary public-signin" type="button" onclick="showAuth()">Sign in / Get started</button></div>
  </header>
  <main class="public-main" id="home">
   <section class="public-hero">
@@ -574,6 +574,8 @@ function applyTheme(theme){
  themeToggleBtn.textContent=light?"☾":"☀";
  themeToggleBtn.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");
  themeToggleBtn.title=light?"Switch to dark mode":"Switch to light mode";
+ const publicToggle=document.getElementById("publicThemeToggle");
+ if(publicToggle){publicToggle.textContent=light?"☾":"☀";publicToggle.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");publicToggle.title=light?"Switch to dark mode":"Switch to light mode";}
 }
 let savedTheme="dark";
 try{savedTheme=localStorage.getItem("leadpilot-theme")||"dark"}catch(e){}
@@ -802,7 +804,6 @@ function printProposal(){
   @media print{body{margin:15mm auto;padding:0}button{display:none}}
   </style></head><body><h1>${safe(title)}</h1><div class="meta">${safe(client)} · Prepared with LeadPilot</div><pre>${safe(content)}</pre><script>window.onload=()=>window.print()<\/script>
 
-<script src="leadpilot-3d.js" defer></script>
 </body></html>`);
   win.document.close();
 }
@@ -1100,5 +1101,6 @@ async function installLeadPilot(){
  leadPilotInstallPrompt.prompt();await leadPilotInstallPrompt.userChoice;leadPilotInstallPrompt=null;
 }
 </script>
+<script src="leadpilot-3d.js" defer></script>
 </body>
 </html>
