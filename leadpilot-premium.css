@@ -32,3 +32,41 @@ th{background:#11152a}tbody tr:hover{background:rgba(132,102,225,.09)}
 .side-bottom{background:linear-gradient(145deg,#1b1b39,#10182a);border-color:rgba(155,120,255,.22)}
 @media(max-width:850px){.hero-visual{transform:none}.hero-visual:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.hero-visual,.card{transition:none!important}.hero-visual:hover,.card:hover{transform:none!important}}
+
+/* Public navigation controls + reliable mobile layout */
+.public-nav{width:100%;min-width:0}
+.public-nav-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.public-theme-toggle,.public-menu-toggle{width:42px;height:42px;display:inline-grid;place-items:center;border:1px solid rgba(155,120,255,.35);background:rgba(20,24,48,.92);color:#f7e7a2;border-radius:12px;font-size:19px;line-height:1}
+.public-menu-toggle{display:none;color:#e8eaff}
+.public-theme-toggle:focus-visible,.public-menu-toggle:focus-visible{outline:3px solid #42d9e8;outline-offset:2px}
+.public-nav nav{min-width:0}
+.public-nav nav a{white-space:nowrap}
+@media(max-width:760px){
+ .public-nav{height:auto;min-height:68px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .public-brand{min-width:0}
+ .public-nav-actions{grid-column:2;grid-row:1;gap:7px}
+ .public-nav-actions .public-signin{font-size:11px;padding:9px 10px;white-space:nowrap}
+ .public-menu-toggle{display:inline-grid}
+ .public-nav nav{display:none;grid-column:1/-1;grid-row:2;width:100%;padding:10px 2px 4px;gap:0;flex-direction:column;align-items:stretch;border-top:1px solid rgba(155,120,255,.18)}
+ .public-nav nav.is-open{display:flex}
+ .public-nav nav a{display:block;padding:11px 9px;border-radius:9px;font-size:14px}
+ .public-nav nav a:hover{background:rgba(139,92,246,.12)}
+ .public-hero{width:100%;max-width:100%;grid-template-columns:minmax(0,1fr);gap:28px;padding:44px 18px 52px;min-height:0}
+ .hero-copy,.hero-visual{min-width:0;width:100%;max-width:100%}
+ .hero-copy h1{font-size:clamp(34px,9vw,46px);letter-spacing:-1.5px;overflow-wrap:break-word}
+ .hero-visual{transform:none!important}
+ .public-section{padding-left:18px!important;padding-right:18px!important}
+}
+@media(max-width:380px){.public-nav-actions .public-signin{max-width:112px;white-space:normal;line-height:1.15}.public-theme-toggle,.public-menu-toggle{width:38px;height:38px}.public-hero{padding-left:14px;padding-right:14px}}
+/* Shared light theme for public page and signed-in workspace */
+body.light-theme .public-shell{background:radial-gradient(ellipse at 78% -8%,rgba(139,92,246,.12),transparent 38%),#f5f7ff;color:#172033}
+body.light-theme .public-nav{background:rgba(247,248,255,.94);border-color:#dce2f2}
+body.light-theme .public-brand{color:#172033}
+body.light-theme .public-brand small,body.light-theme .public-nav nav a{color:#58647d}
+body.light-theme .public-nav nav a:hover{color:#6d45d8}
+body.light-theme .public-theme-toggle,body.light-theme .public-menu-toggle{background:#fff;color:#6546bd;border-color:#d9d1f4}
+body.light-theme .hero-copy>p,body.light-theme .section-heading>p{color:#56627a}
+body.light-theme .public-section h2,body.light-theme .hero-copy h1{color:#172033}
+body.light-theme .workflow-steps>div,body.light-theme .plan-tile,body.light-theme .faq-item{background:linear-gradient(145deg,#fff,#f2f4ff);border-color:#dce2f2;color:#172033}
+body.light-theme .public-footer{background:#eef1fa;color:#56627a}
+@media(prefers-reduced-motion:reduce){.public-nav nav,.public-menu-toggle{transition:none!important}}

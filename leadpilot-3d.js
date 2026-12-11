@@ -40,3 +40,40 @@
    }catch(e){fallback();}
  }).catch(fallback);
 })();
+
+/* Public-page navigation and theme controls (kept outside the HTML). */
+(()=>{
+ 'use strict';
+ const menu=document.getElementById('publicMenuToggle');
+ const nav=document.getElementById('publicNavLinks');
+ if(menu&&nav){
+   menu.addEventListener('click',()=>{
+     const open=nav.classList.toggle('is-open');
+     menu.setAttribute('aria-expanded',String(open));
+     menu.setAttribute('aria-label',open?'Close menu':'Open menu');
+     menu.textContent=open?'×':'☰';
+   });
+   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+     nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu');menu.textContent='☰';
+   }));
+ }
+ const publicTheme=document.getElementById('publicThemeToggle');
+ if(publicTheme){
+   const update=()=>{
+     const light=document.body.classList.contains('light-theme');
+     publicTheme.textContent=light?'☾':'☀';
+     publicTheme.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+     publicTheme.title=light?'Switch to dark mode':'Switch to light mode';
+   };
+   update();
+   publicTheme.addEventListener('click',()=>{
+     const light=document.body.classList.toggle('light-theme');
+     try{localStorage.setItem('leadpilot-theme',light?'light':'dark')}catch(e){}
+     update();
+     const dashboardTheme=document.getElementById('themeToggleBtn');
+     if(dashboardTheme){dashboardTheme.textContent=light?'☾':'☀';dashboardTheme.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');}
+   });
+   const dashboardTheme=document.getElementById('themeToggleBtn');
+   if(dashboardTheme)dashboardTheme.addEventListener('click',()=>setTimeout(update,0));
+ }
+})();
