@@ -450,20 +450,64 @@ body.light-theme .rev-alert{color:#6b5a3c}
 }
 </style>
 
+
+<style id="leadpilot-public-dark-enterprise-skin">
+/* Public landing page only. Deliberately excluded from light mode and the signed-in app. */
+body:not(.light-theme) #authGate.public-shell{
+ background:radial-gradient(ellipse at 78% -8%,rgba(35,103,190,.34),transparent 38%),radial-gradient(ellipse at 8% 38%,rgba(10,74,128,.22),transparent 32%),linear-gradient(145deg,#061326 0%,#081a31 52%,#071426 100%);
+ color:#f4f8ff;
+}
+body:not(.light-theme) #authGate .public-nav{background:rgba(5,16,33,.91);border-color:#1b3556;box-shadow:0 12px 36px rgba(0,0,0,.28)}
+body:not(.light-theme) #authGate .public-logo{background:linear-gradient(145deg,#1d75ff,#16b9d4);box-shadow:0 0 0 5px rgba(42,139,255,.12),0 12px 30px rgba(21,111,232,.3)}
+body:not(.light-theme) #authGate .public-brand small{color:#8ca9ce}
+body:not(.light-theme) #authGate .public-nav nav a,body:not(.light-theme) #authGate .public-footer{color:#a8bad4}
+body:not(.light-theme) #authGate .public-nav nav a:hover{color:#fff}
+body:not(.light-theme) #authGate .public-theme-toggle,body:not(.light-theme) #authGate .public-menu-toggle{background:linear-gradient(145deg,#122a49,#0d2039);border-color:#294b72;color:#eaf4ff;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+body:not(.light-theme) #authGate .public-kicker{color:#45d5e8}
+body:not(.light-theme) #authGate .hero-copy h1{color:#f5f8ff;text-wrap:balance}
+body:not(.light-theme) #authGate .hero-copy h1 em{background:linear-gradient(95deg,#4c9bff 0%,#27c7e5 62%,#35d5ad 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+body:not(.light-theme) #authGate .hero-copy>p,body:not(.light-theme) #authGate .section-heading>p{color:#b1c2d9}
+body:not(.light-theme) #authGate .hero-ctas .btn.primary,body:not(.light-theme) #authGate .public-signin{background:linear-gradient(110deg,#1769e8,#087fae);border:1px solid #3699ef;color:#fff;box-shadow:0 12px 30px rgba(20,112,226,.28)}
+body:not(.light-theme) #authGate .hero-ctas .btn:not(.primary){background:linear-gradient(145deg,#122844,#0c1d34);border:1px solid #294766;color:#e8f1ff}
+body:not(.light-theme) #authGate .hero-proof span{background:rgba(13,34,59,.82);border-color:#274668;color:#b6c8df}
+body:not(.light-theme) #authGate .hero-visual,body:not(.light-theme) #authGate .intel-board,body:not(.light-theme) #authGate .analytics-shell{background:linear-gradient(145deg,#102844,#09192d 82%);border-color:#285079;box-shadow:0 28px 80px rgba(0,0,0,.38),0 0 48px rgba(36,126,220,.1)}
+body:not(.light-theme) #authGate .visual-metrics>div,body:not(.light-theme) #authGate .visual-chart,body:not(.light-theme) #authGate .visual-task,body:not(.light-theme) #authGate .analytics-card,body:not(.light-theme) #authGate .chart-panel,body:not(.light-theme) #authGate .signal-card{background:linear-gradient(145deg,#10233c,#0b1a2e);border-color:#254363}
+body:not(.light-theme) #authGate .visual-title span,body:not(.light-theme) #authGate .visual-task b,body:not(.light-theme) #authGate .chart-legend i{color:#53cfe4}
+body:not(.light-theme) #authGate .chart-bars i{background:linear-gradient(180deg,#36cce1,#2879f4);box-shadow:0 0 16px rgba(47,155,255,.25)}
+body:not(.light-theme) #authGate .live-dot,body:not(.light-theme) #authGate .signal-card em{color:#39d6a4}
+body:not(.light-theme) #authGate .public-feature-grid article,body:not(.light-theme) #authGate .workflow-steps>div,body:not(.light-theme) #authGate .faq-list details{background:linear-gradient(145deg,#10243d,#0b192c);border-color:#233f60;box-shadow:0 12px 30px rgba(0,0,0,.16)}
+body:not(.light-theme) #authGate .public-feature-grid article>b{color:#48cce3}
+body:not(.light-theme) #authGate .public-feature-grid h3,body:not(.light-theme) #authGate .workflow-steps h3,body:not(.light-theme) #authGate .faq-list summary{color:#edf5ff}
+body:not(.light-theme) #authGate .public-feature-grid p,body:not(.light-theme) #authGate .workflow-steps p,body:not(.light-theme) #authGate .faq-list p{color:#a8bad2}
+body:not(.light-theme) #authGate .workflow-section,body:not(.light-theme) #authGate .intel-section{background:linear-gradient(180deg,#08172a,#0a1b31 55%,#071426);border-color:#1d3858}
+body:not(.light-theme) #authGate .flow-node{background:#10243d;border-color:#294766}
+body:not(.light-theme) #authGate .flow-node i,body:not(.light-theme) #authGate .intel-points i{color:#4bd0e4}
+body:not(.light-theme) #authGate .plan-card,body:not(.light-theme) #authGate .security-inner{background:linear-gradient(115deg,#102a49,#0b1b30);border-color:#2a4b70}
+body:not(.light-theme) #authGate .security-badge{background:rgba(25,139,104,.16);border-color:rgba(49,205,153,.38);color:#59dfb2}
+body:not(.light-theme) #authGate .public-footer{border-color:#1e3858}
+@media(max-width:600px){
+ body:not(.light-theme) #authGate .public-hero{padding-top:46px;padding-bottom:54px;gap:28px}
+ body:not(.light-theme) #authGate .hero-copy h1{font-size:clamp(36px,9vw,46px);line-height:1.08;letter-spacing:-1.8px}
+ body:not(.light-theme) #authGate .hero-copy>p{font-size:15px;line-height:1.65}
+ body:not(.light-theme) #authGate .hero-ctas{display:grid;grid-template-columns:1fr}
+ body:not(.light-theme) #authGate .hero-ctas .btn{width:100%;min-height:48px}
+}
+</style>
+
 </head>
 <body>
 <div id="authGate" class="public-shell">
  <header class="public-nav">
-  <a class="public-brand" href="#home"><span class="public-logo">L</span><span>LeadPilot<small>AI SALES INTELLIGENCE</small></span></a>
+  <a class="public-brand" href="#home"><span class="public-logo">L</span><span>LeadPilot<small>LEAD RECOVERY WORKSPACE</small></span></a>
   <nav id="publicNavLinks" aria-label="Public navigation"><a href="#features">Platform</a><a href="#intelligence">Intelligence</a><a href="#workflow">Workflow</a><a href="#plans">Pricing</a><a href="#contact">Contact</a><a href="#faq">FAQ</a></nav>
   <div class="public-nav-actions"><button class="public-theme-toggle" id="publicThemeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀</button><button class="public-menu-toggle" id="publicMenuToggle" type="button" aria-controls="publicNavLinks" aria-expanded="false" aria-label="Open menu">☰</button><button class="btn" id="installAppBtn" type="button" onclick="installLeadPilot()" hidden>Install app</button><button class="btn primary public-signin" type="button" onclick="showAuth()">Sign in / Get started</button></div>
  </header>
  <main class="public-main" id="home">
   <section class="public-hero">
    <div class="hero-copy">
-    <span class="public-kicker">REVENUE WORKSPACE FOR MODERN TEAMS</span>
-    <h1>Turn every sales conversation into your <em>next opportunity.</em></h1>
-    <p>Bring leads, meeting insights, proposals and follow-ups into one focused workspace. Understand what buyers need, spot deal risks and move conversations forward.</p>
+    <span class="public-kicker">AI-POWERED SALES INTELLIGENCE</span>
+    <h1>Find better opportunities. <em>Follow up smarter.</em></h1>
+    <p>Close more deals with smarter lead recovery, buyer insights and follow-ups.</p>
     <div class="hero-ctas"><button class="btn primary" type="button" onclick="showAuth()">Create your workspace&nbsp; →</button><a class="btn" href="#features">Explore the platform</a></div>
     <div class="hero-proof"><span>✦ Lead management</span><span>✦ Meeting intelligence</span><span>✦ Proposal workflow</span></div>
    </div>
