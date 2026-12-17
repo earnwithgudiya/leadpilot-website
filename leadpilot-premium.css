@@ -180,3 +180,9 @@ body.light-theme #authGate .lp-auto-track p{color:#36566a!important}
 body.light-theme .lp-cookie-banner{background:rgba(255,255,255,.98);color:#10283a;border-color:#b9e5df}.light-theme .lp-cookie-copy p{color:#496477}.light-theme .lp-cookie-actions button{background:#edf7f7;color:#17394a}.light-theme .lp-cookie-actions .lp-cookie-accept{background:linear-gradient(110deg,#0dbb88,#119fb5);color:#041b22}
 @media(max-width:700px){#authGate .public-section.workflow-section{padding-top:58px;padding-bottom:58px}#authGate .workflow-section .section-heading{margin-bottom:28px}#authGate .lp-auto-track{gap:13px;padding-bottom:16px}#authGate .lp-auto-track>*{flex-basis:82vw;width:82vw;min-height:225px;padding:23px 20px}#authGate .analytics-section{padding:58px 18px}#authGate .chart-bars{height:165px!important}.lp-cookie-banner{left:10px;right:10px;bottom:10px;display:block;padding:16px}.lp-cookie-actions{margin-top:12px}.lp-cookie-actions button{flex:1}}
 @media(prefers-reduced-motion:reduce){#authGate .lp-auto-track{animation:none!important;transform:none!important}.lp-cookie-banner{backdrop-filter:none}}
+
+/* LeadPilot dedicated /login route */
+.auth-overlay.route-login{position:fixed;inset:0;z-index:9999;display:flex!important;align-items:center;justify-content:center;background:radial-gradient(ellipse at top,#17365f 0,transparent 55%),#070c18;padding:24px;overflow:auto}
+.auth-overlay.route-login .auth-card{width:min(100%,480px);max-height:calc(100vh - 48px);overflow:auto;border:1px solid #29496f;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+body.light-theme .auth-overlay.route-login{background:radial-gradient(ellipse at top,#dbe9ff 0,transparent 55%),#f4f7fc}
+@media(max-width:560px){.auth-overlay.route-login{padding:12px}.auth-overlay.route-login .auth-card{max-height:calc(100vh - 24px)}}
