@@ -161,8 +161,7 @@ body.light-theme .mobile-menu{color:#29486f}
 @media(max-width:600px){.public-nav{height:auto;min-height:68px;padding:12px 15px;flex-wrap:wrap}.public-nav nav{order:3;width:100%;justify-content:center;gap:22px;padding:8px 0 3px}.public-nav nav a{font-size:12px}.public-nav>.btn{padding:8px 10px;font-size:11px}.public-hero{padding:48px 18px 55px}.hero-copy h1{font-size:42px;letter-spacing:-1.8px}.hero-copy>p{font-size:14px}.public-section{padding:55px 18px}.public-feature-grid,.workflow-steps{grid-template-columns:1fr}.plan-card{align-items:flex-start;flex-direction:column}.public-footer{padding:22px 18px}.hero-proof{gap:10px}.visual-metrics{grid-template-columns:1fr 1fr}}
 
 /* Premium public experience */
-.public-shell{overflow:hidden;background:radial-gradient(ellipse at 78% -8%,#193e73 0,transparent 36%),,#070D1B;
- color:#F4F7FF;}
+.public-shell{overflow:hidden;background:radial-gradient(ellipse at 78% -8%,#193e73 0,transparent 36%),radial-gradient(ellipse at 4% 42%,#101d43 0,transparent 28%),#070c18}
 .public-nav{box-shadow:0 12px 40px #02071355}
 .public-nav nav a{transition:color .2s ease}
 .public-logo{box-shadow:0 0 0 5px #568cff12,0 10px 30px #3d76ff55;font-weight:900;color:#fff}
@@ -454,7 +453,7 @@ body.light-theme .rev-alert{color:#6b5a3c}
 
 <style id="leadpilot-public-dark-enterprise-skin">
 /* Public landing page only. Deliberately excluded from light mode and the signed-in app. */
-body:not(.light-theme) #authGate{
+body:not(.light-theme) #authGate.public-shell{
  background:radial-gradient(ellipse at 78% -8%,rgba(35,103,190,.34),transparent 38%),radial-gradient(ellipse at 8% 38%,rgba(10,74,128,.22),transparent 32%),linear-gradient(145deg,#061326 0%,#081a31 52%,#071426 100%);
  color:#f4f8ff;
 }
@@ -544,7 +543,7 @@ body:not(.light-theme) #authGate .public-footer{border-color:#263b60}
     <span class="public-kicker">AI-POWERED SALES INTELLIGENCE</span>
     <h1>Find better opportunities. <em>Follow up smarter.</em></h1>
     <p>Close more deals with smarter lead recovery, buyer insights and follow-ups.</p>
-    <div class="hero-ctas"><button class="btn primary" type="button" onclick="showAuth()">Create your workspace&nbsp; →</button><a class="btn" href="#features">Explore the platform</a></div>
+    <div class="hero-ctas"><button class="btn primary" type="button" onclick="showAuth()">Create your workspace&nbsp; →</button><a class="btn" href="#features">Explore the platform</a><button class="btn" type="button" onclick="openLeadPilotDemo()">Explore Interactive Demo (No Sign-up)</button></div>
     <div class="hero-proof"><span>✦ Lead management</span><span>✦ Meeting intelligence</span><span>✦ Proposal workflow</span></div>
    </div>
    <div class="hero-visual" aria-label="Illustrative LeadPilot sales intelligence dashboard preview">
@@ -608,18 +607,19 @@ body:not(.light-theme) #authGate .public-footer{border-color:#263b60}
    <button type="button" onclick="showAuth()">Sign in</button>
   </footer>
   <div class="legal-details" aria-label="Legal information">
-   <details id="lp-privacy"><summary>Privacy Policy</summary><p>Draft notice: LeadPilot provides account-based sales workflow tools. Account, lead and workspace information may be processed by LeadPilot and services a user chooses to connect. Before public launch, this notice must be updated to accurately identify the data collected, purposes, processors, retention periods, user rights and contact details. Do not treat this draft as final legal advice.</p></details>
-   <details id="lp-terms"><summary>Terms of Service</summary><p>Draft notice: Users are responsible for the information they enter and must review AI-generated insights, messages and proposals before relying on or sending them. Product availability, paid plans, support commitments and service levels must be confirmed in final terms before commercial launch. This draft requires legal review.</p></details>
-   <details id="lp-cookies"><summary>Cookie Policy</summary><p>Draft notice: LeadPilot may use essential browser storage and, where configured, analytics or preference technologies. The final policy must describe the actual cookies and local storage used, their purposes, duration and available consent controls. This draft requires verification against the deployed website.</p></details>
+   <details id="lp-privacy"><summary>Privacy Policy</summary><p>LeadPilot processes account details and sales information that users submit to provide its lead-management, meeting-intelligence, proposal and follow-up features. Connected services may process data according to their own policies. Users should avoid uploading unnecessary sensitive information. Data retention, user-request handling and the privacy contact should be confirmed in the published policy before commercial launch.</p></details>
+   <details id="lp-terms"><summary>Terms of Service</summary><p>Users must provide information they are authorised to use and review AI-generated insights, messages and proposals before relying on or sending them. LeadPilot features may change as the service develops. Paid plans, billing, support commitments, liability limits and governing law must be published and reviewed before commercial launch.</p></details>
+   <details id="lp-cookies"><summary>Cookie Policy</summary><p>LeadPilot uses browser storage for essential session and preference functions, including theme and cookie-consent settings. Optional analytics may be used where enabled. Browser settings can be used to clear stored preferences. The deployed analytics and consent configuration should be checked before public launch.</p></details>
   </div>
  </main>
+ <section id="lpDemoPanel" class="public-section" hidden style="max-width:1180px;margin:0 auto;padding:28px"><div class="card"><div class="card-head"><div><span class="public-kicker">INTERACTIVE SAMPLE</span><h2>LeadPilot Sandbox</h2><p>Sample data only — no real leads, messages, or customer records are connected.</p></div><button class="btn" type="button" onclick="closeLeadPilotDemo()">Back to website</button></div><div class="analytics-cards"><div class="analytics-card"><small>Sample leads</small><strong>5</strong><span>Demo records</span></div><div class="analytics-card"><small>Recovery suggestions</small><strong>3</strong><span>Illustrative</span></div><div class="analytics-card"><small>Proposal status</small><strong>Viewed</strong><span>Sample workflow</span></div></div><div class="card" style="margin-top:16px"><h3>Sample lead workspace</h3><div style="overflow:auto"><table><thead><tr><th>Name</th><th>Company</th><th>Status</th><th>Next action</th></tr></thead><tbody><tr><td>John Miller</td><td>Northstar Studio</td><td>Cold</td><td>Prepare re-engagement</td></tr><tr><td>Sarah Chen</td><td>BrightPath</td><td>Proposal sent</td><td>Check decision</td></tr><tr><td>Alex Morgan</td><td>Summit Labs</td><td>Follow-up</td><td>Share meeting recap</td></tr><tr><td>Priya Shah</td><td>GrowthWorks</td><td>New</td><td>Qualify opportunity</td></tr><tr><td>Daniel Reed</td><td>Oak &amp; Co.</td><td>Lost</td><td>Review recovery fit</td></tr></tbody></table></div><h3 style="margin-top:20px">Sample meeting insight</h3><p>Buyer wants a clearer lead follow-up process, CRM visibility and proposal turnaround. Key next step: confirm timeline and decision-maker before sending a final proposal.</p><h3>Sample proposal</h3><p>Sales Workflow Optimisation · Sample scope: lead process review, follow-up templates and reporting setup · Status: Viewed · This is illustrative content only.</p></div></div></section>
  <section class="lp-cookie-banner" id="lpCookieBanner" role="dialog" aria-label="Cookie preferences" aria-live="polite" hidden>
   <div class="lp-cookie-copy"><strong>Cookie preferences</strong><p>Essential storage keeps LeadPilot working. Optional analytics helps us understand site usage. You can accept or reject optional analytics.</p><a href="#lp-cookies">Read Cookie Policy</a></div>
   <div class="lp-cookie-actions"><button type="button" class="lp-cookie-reject" id="lpCookieReject">Reject optional</button><button type="button" class="lp-cookie-accept" id="lpCookieAccept">Accept all</button></div>
  </section>
  <div class="auth-overlay" id="authPanel" aria-hidden="true">
   <div class="card auth-card">
-   <button class="auth-close" type="button" onclick="hideAuth()" aria-label="Close sign in">×</button>
+   <button class="auth-close" type="button" onclick="goRoute('/')" aria-label="Close sign in">×</button>
    <div class="brand" style="padding:0 0 18px"><div class="logo">L</div><div><strong>LeadPilot</strong><small>YOUR PRIVATE SALES WORKSPACE</small></div></div>
    <h1 style="font-size:25px;margin:0 0 6px">Welcome back</h1><p class="subtitle" style="margin-bottom:20px">Sign in or create an account to access your private workspace.</p>
    <div class="form-grid" style="grid-template-columns:1fr;gap:12px">
@@ -787,12 +787,18 @@ function toDb(l){return {user_id:currentUser.id,name:l.name,company:l.business,e
 async function save(){render()}
 function authMessage(msg,isError=false){$("authMessage").textContent=msg;$("authMessage").style.color=isError?"#ff8290":"#9aa9c2"}
 async function loadLeads(){const {data,error}=await sb.from("leads").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});if(error){toast("Could not load leads: "+error.message);return}leads=(data||[]).map(fromDb);nextId=leads.length+1;render()}
-function showAuth(){const panel=document.getElementById("authPanel");panel.classList.add("open");panel.setAttribute("aria-hidden","false");setTimeout(()=>document.getElementById("authEmail")?.focus(),80)}
-function hideAuth(){const panel=document.getElementById("authPanel");panel.classList.remove("open");panel.setAttribute("aria-hidden","true")}
+function openLeadPilotDemo(){const panel=document.getElementById("lpDemoPanel");panel.hidden=false;panel.scrollIntoView({behavior:"smooth",block:"start"});}
+function closeLeadPilotDemo(){const panel=document.getElementById("lpDemoPanel");panel.hidden=true;document.getElementById("home")?.scrollIntoView({behavior:"smooth",block:"start"});}
+function routePath(){return location.pathname.replace(/\/+$/,"")||"/"}
+function goRoute(path){if(location.pathname!==path)history.pushState({},"",path);routePage()}
+function showAuth(){goRoute("/login")}
+function routePage(){const path=routePath();if(path==="/dashboard"){if(!currentUser){$("mainApp").style.visibility="hidden";$ ("authGate").style.display="block";showLoginPanel();return}hideAuth();$("authGate").style.display="none";$("mainApp").style.visibility="visible";applyTheme(dashboardTheme);return}$("mainApp").style.visibility="hidden";$("authGate").style.display="block";applyTheme(publicTheme);if(path==="/login")showLoginPanel();else hideAuth()}
+function showLoginPanel(){const panel=document.getElementById("authPanel");panel.classList.add("open","route-login");panel.setAttribute("aria-hidden","false");setTimeout(()=>document.getElementById("authEmail")?.focus(),80)}
+function hideAuth(){const panel=document.getElementById("authPanel");panel.classList.remove("open","route-login");panel.setAttribute("aria-hidden","true")}
 document.getElementById("publicYear").textContent=new Date().getFullYear();
 document.getElementById("authPanel").addEventListener("click",e=>{if(e.target.id==="authPanel")hideAuth()});
-async function enterWorkspace(user){currentUser=user;hideAuth();$("authGate").style.display="none";applyTheme(dashboardTheme);$("mainApp").style.visibility="visible";$("accountEmail").textContent=user.email||"Signed in";$("logoutBtn").style.display="inline-block";await loadLeads();await loadRevenue();await refreshGmailStatus()}
-async function exitWorkspace(){currentUser=null;leads=[];$("mainApp").style.visibility="hidden";$("authGate").style.display="block";applyTheme(publicTheme);hideAuth();$("accountEmail").textContent="Not signed in";$("logoutBtn").style.display="none";await sb.auth.signOut()}
+async function enterWorkspace(user){currentUser=user;goRoute("/dashboard");hideAuth();$("authGate").style.display="none";applyTheme(dashboardTheme);$("mainApp").style.visibility="visible";$("accountEmail").textContent=user.email||"Signed in";$("logoutBtn").style.display="inline-block";await loadLeads();await loadRevenue();await refreshGmailStatus()}
+async function exitWorkspace(){currentUser=null;leads=[];goRoute("/");$("mainApp").style.visibility="hidden";$("authGate").style.display="block";applyTheme(publicTheme);hideAuth();$("accountEmail").textContent="Not signed in";$("logoutBtn").style.display="none";await sb.auth.signOut()}
 $("signInBtn").onclick=async()=>{
 const email=$("authEmail").value.trim(),password=$("authPassword").value;
 if(!email||!password){authMessage("Enter your email and password.",true);return}
@@ -824,7 +830,7 @@ authMessage("Account created. Check your email to confirm, then sign in.")
 };
 $("logoutBtn").onclick=exitWorkspace;
 sb.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session?.user&&currentUser?.id!==session.user.id)enterWorkspace(session.user);if(event==="SIGNED_OUT"&&currentUser)exitWorkspace()});
-(async()=>{const {data}=await sb.auth.getSession();if(data.session?.user)await enterWorkspace(data.session.user)})();
+(async()=>{const {data}=await sb.auth.getSession();if(data.session?.user){currentUser=data.session.user;await enterWorkspace(data.session.user)}else{routePage()}})();window.addEventListener("popstate",routePage);
 
 function money(n){return n!==null&&n!==undefined&&n!==""&&Number(n)>0?new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number(n)):"—"}
 function fmtDate(d){if(!d)return"Not set";let x=new Date(d+"T12:00:00");return isNaN(x)?"Not set":x.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
