@@ -797,8 +797,9 @@ function showLoginPanel(){const panel=document.getElementById("authPanel");panel
 function hideAuth(){const panel=document.getElementById("authPanel");panel.classList.remove("open","route-login");panel.setAttribute("aria-hidden","true")}
 document.getElementById("publicYear").textContent=new Date().getFullYear();
 document.getElementById("authPanel").addEventListener("click",e=>{if(e.target.id==="authPanel")hideAuth()});
-async function enterWorkspace(user){currentUser=user;sessionStorage.setItem("lp_dashboard_route_allowed","1");location.href="/dashboard";hideAuth();$("authGate").style.display="none";applyTheme(dashboardTheme);$("mainApp").style.visibility="visible";$("accountEmail").textContent=user.email||"Signed in";$("logoutBtn").style.display="inline-block";await loadLeads();await loadRevenue();await refreshGmailStatus()}
-async function exitWorkspace(){currentUser=null;leads=[];sessionStorage.removeItem("lp_dashboard_route_allowed");goRoute("/");$("mainApp").style.visibility="hidden";$("authGate").style.display="block";applyTheme(publicTheme);hideAuth();$("accountEmail").textContent="Not signed in";$("logoutBtn").style.display="none";await sb.auth.signOut()}
+let workspaceLoadPromise=null;
+async function enterWorkspace(user){if(!user)return;currentUser=user;try{sessionStorage.setItem("lp_dashboard_route_allowed","1")}catch(e){}if(routePath()!=="/dashboard")history.pushState({},"","/dashboard");hideAuth();$("authGate").style.display="none";applyTheme(dashboardTheme);$("mainApp").style.visibility="visible";$("accountEmail").textContent=user.email||"Signed in";$("logoutBtn").style.display="inline-block";if(workspaceLoadPromise)return workspaceLoadPromise;workspaceLoadPromise=(async()=>{try{await loadLeads();await loadRevenue();await refreshGmailStatus()}catch(err){console.error("Workspace load error",err);authMessage("Signed in, but workspace data could not load. Refresh and try again.",true)}finally{workspaceLoadPromise=null}})();return workspaceLoadPromise}
+async function exitWorkspace(){currentUser=null;leads=[];try{sessionStorage.removeItem("lp_dashboard_route_allowed")}catch(e){}history.pushState({},"","/");$("mainApp").style.visibility="hidden";$("authGate").style.display="block";applyTheme(publicTheme);hideAuth();$("accountEmail").textContent="Not signed in";$("logoutBtn").style.display="none";await sb.auth.signOut()}
 $("signInBtn").onclick=async()=>{
 const email=$("authEmail").value.trim(),password=$("authPassword").value;
 if(!email||!password){authMessage("Enter your email and password.",true);return}
@@ -829,8 +830,8 @@ authMessage("Account created. Check your email to confirm, then sign in.")
 }
 };
 $("logoutBtn").onclick=exitWorkspace;
-sb.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session?.user&&currentUser?.id!==session.user.id)enterWorkspace(session.user);if(event==="SIGNED_OUT"&&currentUser)exitWorkspace()});
-(async()=>{const {data}=await sb.auth.getSession();if(data.session?.user){currentUser=data.session.user;location.replace("/dashboard")}else{document.getElementById("authGate").style.display="none";document.getElementById("mainApp").style.visibility="hidden";showLoginPanel()}})();window.addEventListener("popstate",routePage);
+sb.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session?.user&&currentUser?.id!==session.user.id)setTimeout(()=>enterWorkspace(session.user),0);if(event==="SIGNED_OUT"&&currentUser){currentUser=null;leads=[];history.replaceState({},"","/");routePage()}});
+(async()=>{try{const {data,error}=await sb.auth.getSession();if(error)throw error;if(data.session?.user)await enterWorkspace(data.session.user);else{document.getElementById("authGate").style.display="none";document.getElementById("mainApp").style.visibility="hidden";showLoginPanel()}}catch(err){console.error("Session restore error",err);document.getElementById("authGate").style.display="block";document.getElementById("mainApp").style.visibility="hidden";showLoginPanel();authMessage("Could not restore session. Please sign in again.",true)}})();window.addEventListener("popstate",routePage);
 
 function money(n){return n!==null&&n!==undefined&&n!==""&&Number(n)>0?new Intl.NumberFormat("en-US",{maximumFractionDigits:0}).format(Number(n)):"—"}
 function fmtDate(d){if(!d)return"Not set";let x=new Date(d+"T12:00:00");return isNaN(x)?"Not set":x.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
