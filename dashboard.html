@@ -529,7 +529,16 @@ body:not(.light-theme) #authGate .public-footer{border-color:#263b60}
 
 </style>
 
-<link rel="stylesheet" href="leadpilot-premium.css">\n</head>
+<link rel="stylesheet" href="leadpilot-premium.css">\n<script>
+/* Route protection UX guard. Supabase RLS remains the data security boundary. */
+(function(){
+  var p=location.pathname.replace(/\\/+$/,"")||"/";
+  if(p==="/dashboard" && !sessionStorage.getItem("lp_dashboard_route_allowed")){
+    location.replace("/login");
+  }
+})();
+</script>
+</head>
 <body>
 <div id="authGate" class="public-shell">
  <header class="public-nav">
@@ -791,7 +800,7 @@ function openLeadPilotDemo(){const panel=document.getElementById("lpDemoPanel");
 function closeLeadPilotDemo(){const panel=document.getElementById("lpDemoPanel");panel.hidden=true;document.getElementById("home")?.scrollIntoView({behavior:"smooth",block:"start"});}
 function routePath(){return location.pathname.replace(/\/+$/,"")||"/"}
 function goRoute(path){if(location.pathname!==path)history.pushState({},"",path);routePage()}
-function showAuth(){goRoute("/login")}
+function showAuth(){goRoute("/login");sessionStorage.setItem("lp_dashboard_route_allowed","1")}
 function routePage(){const path=routePath();if(path==="/dashboard"){if(!currentUser){location.replace("/login");return}hideAuth();$("authGate").style.display="none";$("mainApp").style.visibility="visible";applyTheme(dashboardTheme);return}$("mainApp").style.visibility="hidden";$("authGate").style.display="block";applyTheme(publicTheme);if(path==="/login")showLoginPanel();else hideAuth()}
 function showLoginPanel(){const panel=document.getElementById("authPanel");panel.classList.add("open","route-login");panel.setAttribute("aria-hidden","false");setTimeout(()=>document.getElementById("authEmail")?.focus(),80)}
 function hideAuth(){const panel=document.getElementById("authPanel");panel.classList.remove("open","route-login");panel.setAttribute("aria-hidden","true")}
@@ -817,7 +826,7 @@ const email=$("authEmail").value.trim(),password=$("authPassword").value;
 if(!email||password.length<8){authMessage("Enter a valid email and a password of at least 8 characters.",true);return}
 $("signUpBtn").disabled=true;
 authMessage("Creating your account…");
-const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:"https://leadpilot-website-navy.vercel.app/login"}});
+const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:"https://earnwithgudiya.github.io/leadpilot-website/"}});
 $("signUpBtn").disabled=false;
 if(error){authMessage(error.message,true);return}
 if(typeof gtag==="function")gtag("event","sign_up",{method:"email"});
