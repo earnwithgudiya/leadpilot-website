@@ -538,6 +538,17 @@ body:not(.light-theme) #authGate .public-footer{border-color:#263b60}
   }
 })();
 </script>
+ <style>
+  /* Purana landing page aur sandbox kabhi dashboard.html mein nahi dikhega */
+  body > header:first-of-type,
+  main:not(#workspaceMain):not(.workspace-main):not([data-workspace]),
+  #sandboxSection,
+  .sandbox-section,
+  footer {
+    display: none !important;
+  }
+</style>
+
 </head>
 <body>
 <div id="authGate" class="public-shell">
@@ -1519,5 +1530,48 @@ async function installLeadPilot(){
 }
 </script>
 <script src="leadpilot-3d.js" defer></script>
+<script>
+  (function () {
+    // 1. Purane landing page section ko automatically dhoondh kar hide karein
+    function hideOldLandingSection() {
+      document.querySelectorAll("h1").forEach((h1) => {
+        if (h1.textContent.includes("Find better opportunities")) {
+          const oldWrapper = h1.closest("section, main, div.hero, div[class*='landing'], div[class*='public']") || h1.parentElement;
+          if (oldWrapper) {
+            // Sirf public sections hide karein, workspace sidebar/main ko nahi
+            let el = oldWrapper;
+            while (el && el.parentElement && el.parentElement !== document.body) {
+              el = el.parentElement;
+            }
+            if (el && !el.textContent.includes("Overview") && !el.textContent.includes("AI Sales Studio")) {
+              el.style.display = "none";
+            }
+          }
+        }
+      });
+    }
+
+    // 2. Log out button dabate hi seedha naye index.html (/) par redirect karein
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest("button, a");
+      if (btn && /log\s*out|sign\s*out/i.test(btn.textContent)) {
+        setTimeout(() => {
+          window.location.replace("/");
+        }, 350);
+      }
+    });
+
+    // 3. Purana Service Worker cache clear karein
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((r) => r.unregister());
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", hideOldLandingSection);
+    hideOldLandingSection();
+  })();
+</script>
+
 </body>
 </html>
