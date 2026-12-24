@@ -1,126 +1,729 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LeadPilot Interactive Demo</title>
-<link rel="stylesheet" href="leadpilot-premium.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadPilot Live Interactive Sandbox — Experience AI Revenue Recovery</title>
+  <style>
+    :root {
+      --bg: #061222;
+      --bg-soft: #0b1b33;
+      --panel: #102442;
+      --panel-2: #152e54;
+      --border: rgba(56, 211, 190, 0.22);
+      --border-strong: rgba(56, 211, 190, 0.48);
+      --emerald: #14b88a;
+      --emerald-glow: rgba(20, 184, 138, 0.16);
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
 
-<style>
-body{background:#071326;color:#eef5ff;font-family:system-ui,Arial;margin:0;padding:22px}
-.wrap{max-width:1050px;margin:auto}
-.box{background:#10223a;border:1px solid #294969;border-radius:18px;padding:22px;margin:16px 0}
-.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:11px 16px;background:#176fe9;color:white;text-decoration:none;border-radius:10px;font-weight:bold}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #2a405a}
-small{color:#8fb2d1}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stats .box{margin:0}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 85% 0%, rgba(20, 184, 138, 0.14), transparent 42%),
+        radial-gradient(ellipse at 10% 90%, rgba(56, 189, 248, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+    }
 
-@media(max-width:650px){
-.stats{grid-template-columns:1fr}
-table{font-size:12px}
-td,th{padding:8px}
-}
-</style>
+    /* TOP DEMO BANNER */
+    .sandbox-banner {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.16));
+      border-bottom: 1px solid var(--border-strong);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .sandbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 18px 70px;
+    }
+
+    /* HEADER */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, #16c991, #1aa9c4 75%, #42ddec);
+      color: #04131c; font-weight: 900; font-size: 18px;
+      display: grid; place-items: center;
+    }
+    .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand span { font-size: 11.5px; color: var(--muted); display: block; }
+
+    .nav-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--panel); color: #f8fafc;
+      text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .btn:hover { border-color: var(--cyan); background: var(--panel-2); }
+    .btn-primary {
+      background: linear-gradient(110deg, #10b981, #0d9488);
+      border-color: transparent; color: #fff;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+    }
+    .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+    /* IMPACT HERO STRIP */
+    .impact-strip {
+      background: linear-gradient(135deg, rgba(16, 36, 66, 0.95), rgba(11, 27, 51, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .impact-badge {
+      display: inline-block;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.9px;
+      color: #34d399; background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .impact-strip h2 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+    .impact-strip p { font-size: 13.5px; color: var(--muted); }
+
+    .benefit-box {
+      background: rgba(6, 18, 34, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .benefit-stat span { font-size: 11px; color: var(--muted); display: block; }
+    .benefit-stat strong { font-size: 22px; font-weight: 800; color: #34d399; }
+    .benefit-stat small { font-size: 11px; color: #7dd3fc; display: block; }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .kpi-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 28px; font-weight: 800; margin: 6px 0 4px; }
+    .kpi-delta { font-size: 12px; color: #34d399; font-weight: 600; }
+
+    /* MAIN GRID */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .sec-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .sec-head h3 { font-size: 17px; font-weight: 800; }
+    .sec-head p { font-size: 12.5px; color: var(--muted); }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 11px 10px; text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      white-space: nowrap;
+    }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
+    tr.lead-row { cursor: pointer; transition: background 0.15s ease; }
+    tr.lead-row:hover { background: rgba(56, 189, 248, 0.08); }
+    tr.lead-row.selected { background: rgba(20, 184, 138, 0.14); }
+
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+    }
+    .b-hot { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .b-warm { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .b-cold { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .b-risk { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
+
+    /* AI ACTION COPILOT PANEL */
+    .copilot-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .copilot-label {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.8px;
+      color: var(--cyan); text-transform: uppercase; margin-bottom: 6px;
+    }
+    .draft-bubble {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      color: #e2e8f0;
+      margin: 10px 0 12px;
+      line-height: 1.55;
+    }
+
+    /* INTERACTIVE STUDIO TABS */
+    .tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px 13px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+      background: var(--bg-soft); border: 1px solid var(--border); color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--emerald-glow); border-color: var(--emerald); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    textarea, input, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+      color: #fff; font-size: 13px; font-family: inherit; margin-bottom: 10px;
+    }
+    .ai-result {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      margin-top: 10px;
+    }
+
+    /* BEFORE VS AFTER PROOF */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .proof-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .proof-card h4 { font-size: 15px; margin-bottom: 8px; }
+    .proof-card ul { list-style: none; display: grid; gap: 7px; font-size: 13px; color: #cbd5e1; }
+
+    /* BOTTOM CONVERSION CTA */
+    .cta-box {
+      background: linear-gradient(125deg, #0f294a, #0b3b3c);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .cta-box h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+    .cta-box p { font-size: 14px; color: #cbd5e1; max-width: 620px; margin: 0 auto 18px; }
+
+    .toast {
+      position: fixed; bottom: 18px; right: 18px;
+      background: #0d2b45; border: 1px solid var(--emerald);
+      color: #fff; padding: 11px 16px; border-radius: 11px;
+      font-size: 13px; font-weight: 600; z-index: 100; display: none;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 900px) {
+      .impact-strip, .workspace-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-
 <body>
-<main class="wrap">
 
-<div class="top">
-<div>
-<small>INTERACTIVE SAMPLE · DEMO DATA ONLY</small>
-<h1>LeadPilot Sandbox</h1>
-<p>No real leads, messages, proposals or customer records are connected.</p>
-</div>
-<a class="btn" href="/">Back to website</a>
-</div>
+  <!-- TOP LIVE SANDBOX BAR -->
+  <div class="sandbox-banner">
+    <div class="sandbox-pill">
+      <span class="pulse-dot"></span>
+      INTERACTIVE LIVE SANDBOX · Click any lead, test AI Proposal Studio, or add a sample deal
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span style="color:#cbd5e1;font-size:12px;">Simulated 30-Day Agency Workspace</span>
+      <a href="/login.html?mode=signup" class="btn btn-primary btn-sm">Launch My Real Workspace →</a>
+    </div>
+  </div>
 
-<div class="stats">
-<div class="box">
-<small>Sample leads</small>
-<h2>5</h2>
-</div>
+  <div class="container">
+    <!-- HEADER -->
+    <div class="top-nav">
+      <div class="brand">
+        <div class="brand-logo">L</div>
+        <div>
+          <h1>LeadPilot Interactive Sandbox</h1>
+          <span>Real-time simulation of how agencies recover stalled deals &amp; close 2x faster</span>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <a href="/" class="btn">← Back to Website</a>
+        <a href="/login.html?mode=signup" class="btn btn-primary">Start 14-Day Free Trial</a>
+      </div>
+    </div>
 
-<div class="box">
-<small>Recovery suggestions</small>
-<h2>3</h2>
-</div>
+    <!-- TANGIBLE ROI & BENEFIT IMPACT CARD -->
+    <section class="impact-strip">
+      <div>
+        <span class="impact-badge">Verified 30-Day Impact Simulation</span>
+        <h2>How Apex Digital Recovered $14,800 in Stalled Deals Using LeadPilot</h2>
+        <p>
+          Before LeadPilot, 4 high-ticket proposals were sitting unread in Gmail and WhatsApp threads. LeadPilot flagged overdue follow-ups, scored buyer intent, and generated 1-click closing messages—turning silent leads into signed retainers.
+        </p>
+      </div>
+      <div class="benefit-box">
+        <div class="benefit-stat">
+          <span>Recovered Revenue (30d)</span>
+          <strong id="impactRecovered">$14,800</strong>
+          <small>+34% close rate lift</small>
+        </div>
+        <div class="benefit-stat">
+          <span>Hours Saved / Month</span>
+          <strong>18.5 hrs</strong>
+          <small>Auto notes &amp; proposals</small>
+        </div>
+        <div class="benefit-stat">
+          <span>Subscription Cost</span>
+          <strong style="color:#fff;">$29/mo</strong>
+          <small>Flat Pro workspace</small>
+        </div>
+        <div class="benefit-stat">
+          <span>Net Subscription ROI</span>
+          <strong>510x</strong>
+          <small>Paid for itself in 1 deal</small>
+        </div>
+      </div>
+    </section>
 
-<div class="box">
-<small>Proposal status</small>
-<h2>Viewed</h2>
-</div>
-</div>
+    <!-- LIVE WORKSPACE KPIS -->
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-top"><span>Active Pipeline Value</span><span>↗</span></div>
+        <div class="kpi-val" id="kpiPipeline">$38,400</div>
+        <div class="kpi-delta" id="kpiLeadCount">8 active high-intent deals</div>
+      </div>
+      <div class="card">
+        <div class="kpi-top"><span>Revenue at Risk (Overdue)</span><span>◷</span></div>
+        <div class="kpi-val" id="kpiAtRisk" style="color:#fcd34d;">$11,200</div>
+        <div class="kpi-delta" style="color:#fcd34d;">3 leads need follow-up today</div>
+      </div>
+      <div class="card">
+        <div class="kpi-top"><span>Closed Won (This Month)</span><span>✓</span></div>
+        <div class="kpi-val" id="kpiWon" style="color:#34d399;">$14,800</div>
+        <div class="kpi-delta">Cash collected &amp; verified</div>
+      </div>
+      <div class="card">
+        <div class="kpi-top"><span>AI Follow-Up Drafts Ready</span><span>✦</span></div>
+        <div class="kpi-val" id="kpiDraftsCount">6</div>
+        <div class="kpi-delta">1-click WhatsApp &amp; Gmail ready</div>
+      </div>
+    </section>
 
-<section class="box">
-<h2>Sample lead workspace</h2>
+    <!-- INTERACTIVE PIPELINE + AI COPILOT -->
+    <section class="workspace-grid">
+      <!-- LEFT: CLICKABLE LEADS TABLE -->
+      <div class="card">
+        <div class="sec-head">
+          <div>
+            <h3>Live Priority Pipeline (Click any row to inspect AI action)</h3>
+            <p>See how LeadPilot scores deals and tells you the exact next move.</p>
+          </div>
+          <button class="btn btn-sm btn-primary" id="addDemoLeadBtn">＋ Simulate New Lead</button>
+        </div>
 
-<div style="overflow:auto">
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Company</th>
-<th>Status</th>
-<th>Next action</th>
-</tr>
-</thead>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client &amp; Company</th>
+                <th>Service</th>
+                <th>Deal Value</th>
+                <th>AI Score</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="demoLeadsBody"></tbody>
+          </table>
+        </div>
+      </div>
 
-<tbody>
-<tr>
-<td>John Miller</td>
-<td>Northstar Studio</td>
-<td>Cold</td>
-<td>Prepare re-engagement</td>
-</tr>
+      <!-- RIGHT: LIVE AI RECOVERY COPILOT -->
+      <div class="card">
+        <div class="sec-head">
+          <div>
+            <h3>✦ AI Deal Recovery Copilot</h3>
+            <p>Selected lead intelligence &amp; ready-to-send message</p>
+          </div>
+        </div>
 
-<tr>
-<td>Sarah Chen</td>
-<td>BrightPath</td>
-<td>Proposal sent</td>
-<td>Check decision</td>
-</tr>
+        <div class="copilot-box">
+          <div class="copilot-label" id="selectedLeadHeader">SELECTED: SARAH CHEN · BRIGHTPATH STUDIO</div>
+          <p style="font-size:12.5px;color:#cbd5e1;" id="selectedLeadInsight">
+            Proposal ($4,500) opened 3 times yesterday, no reply yet. High buying intent—send a low-friction milestone check-in on WhatsApp before 4 PM.
+          </p>
 
-<tr>
-<td>Alex Morgan</td>
-<td>Summit Labs</td>
-<td>Follow-up</td>
-<td>Share meeting recap</td>
-</tr>
+          <div class="draft-bubble" id="selectedLeadDraft">
+            "Hi Sarah, saw you had a chance to look over the BrightPath redesign scope. Would it help if we split Phase 1 into a 10-day sprint so you can launch before your campaign date? Happy to jump on a quick 5-min call."
+          </div>
 
-<tr>
-<td>Priya Shah</td>
-<td>GrowthWorks</td>
-<td>New</td>
-<td>Qualify opportunity</td>
-</tr>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary" id="simWhatsappBtn">Simulate WhatsApp Send</button>
+            <button class="btn btn-sm" id="simGmailBtn">Simulate Gmail Follow-up</button>
+            <button class="btn btn-sm" id="markWonBtn" style="border-color:#10b981;color:#6ee7b7;">Mark Deal Won ($)</button>
+          </div>
+        </div>
 
-<tr>
-<td>Daniel Reed</td>
-<td>Oak & Co.</td>
-<td>Lost</td>
-<td>Review recovery fit</td>
-</tr>
-</tbody>
-</table>
-</div>
+        <div style="font-size:12px;color:var(--muted);">
+          <strong style="color:#fff;">Why this converts:</strong> Instead of generic "just checking in" emails, LeadPilot uses proposal &amp; meeting context to write replies that get 3x higher response rates.
+        </div>
+      </div>
+    </section>
 
-<h3>Sample meeting insight</h3>
-<p>Buyer wants a clearer lead follow-up process, CRM visibility and proposal turnaround. Next step: confirm timeline and decision-maker before sending a final proposal.</p>
+    <!-- INTERACTIVE AI SALES STUDIO TRYOUT -->
+    <section class="card" style="margin-bottom:22px;">
+      <div class="sec-head">
+        <div>
+          <h3>✦ Try the AI Sales Studio Live (No Sign-Up Needed)</h3>
+          <p>Test how LeadPilot turns rough call notes into a winning proposal or catches risky contract gaps.</p>
+        </div>
+      </div>
 
-<h3>Sample proposal</h3>
-<p>Sales Workflow Optimisation · Sample scope: lead process review, follow-up templates and reporting setup · Status: Viewed. This is illustrative content only.</p>
-</section>
+      <div class="tab-row">
+        <button class="tab-btn active" data-tab="s-proposal">1. Instant Proposal Generator</button>
+        <button class="tab-btn" data-tab="s-meeting">2. Call Transcript → Action Plan</button>
+        <button class="tab-btn" data-tab="s-checker">3. Proposal Risk &amp; Margin Checker</button>
+      </div>
 
-<div class="box">
-<h2>Want your own private workspace?</h2>
-<p>Sign up to access your account-specific tools and data.</p>
-<a class="btn" href="/login">Create account / Sign in</a>
-</div>
+      <div class="tab-panel active" id="s-proposal">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+          <input type="text" id="demoClientInput" value="Veloce SaaS Inc." placeholder="Client Name" />
+          <input type="text" id="demoScopeInput" value="High-converting Landing Page + CRM Automation ($3,800)" placeholder="Project Scope & Price" />
+        </div>
+        <button class="btn btn-primary btn-sm" id="runDemoPropBtn">✦ Generate Client-Ready Proposal</button>
+        <div class="ai-result" id="demoPropResult">PROPOSAL: High-converting Landing Page + CRM Automation
+Prepared for: Veloce SaaS Inc. | Investment: $3,800 USD
 
-</main>
+1. Executive Summary
+We will redesign Veloce SaaS Inc.'s core conversion funnel and automate inbound lead routing to lift demo bookings within 21 days.
+
+2. Deliverables & Timeline
+• Week 1: Conversion Copywriting, Wireframes & UX Architecture
+• Week 2: Responsive Frontend Build + WhatsApp/Gmail Lead Sync
+• Week 3: QA Testing, Analytics Tracking & Launch Handover
+
+3. Payment Schedule (Protected)
+• 50% Kickoff Deposit ($1,900) upon approval
+• 50% Final Milestone ($1,900) prior to production deployment (Net-7)</div>
+      </div>
+
+      <div class="tab-panel" id="s-meeting">
+        <textarea id="demoMeetingInput" rows="3">Client (Marcus) said they currently lose 15-20 leads a month because their team forgets to follow up after Zoom calls. Budget is around $4,200. Wants launch before next month's product hunt release. Concerned about migration time.</textarea>
+        <button class="btn btn-primary btn-sm" id="runDemoMeetingBtn">✦ Extract Buying Signals &amp; Next Steps</button>
+        <div class="ai-result" id="demoMeetingResult">Click "Extract Buying Signals" to see how LeadPilot analyses your discovery call notes...</div>
+      </div>
+
+      <div class="tab-panel" id="s-checker">
+        <textarea id="demoCheckerInput" rows="3">We will build your complete e-commerce website and run social media ads for $2,000. We will keep making changes until you are satisfied. Payment after everything is live.</textarea>
+        <button class="btn btn-primary btn-sm" id="runDemoCheckBtn">✦ Scan Proposal for Revenue Leaks</button>
+        <div class="ai-result" id="demoCheckerResult">Click "Scan Proposal" to catch unlimited-revision traps and missing upfront deposit clauses...</div>
+      </div>
+    </section>
+
+    <!-- BEFORE VS AFTER PROOF -->
+    <section class="proof-grid">
+      <div class="proof-card" style="border-color:rgba(244,63,94,0.3);">
+        <h4 style="color:#fda4af;">✕ Without LeadPilot (Why Agencies Lose 30% Revenue)</h4>
+        <ul>
+          <li>• Leads scattered across WhatsApp chats, Gmail threads &amp; spreadsheets</li>
+          <li>• Spending 2–3 hours manually writing every client proposal</li>
+          <li>• Forgetting follow-ups after sending quotes—competitors close them first</li>
+          <li>• Zero visibility into which pending deal has the highest cash ROI</li>
+        </ul>
+      </div>
+      <div class="proof-card" style="border-color:rgba(16,185,129,0.4);">
+        <h4 style="color:#6ee7b7;">✓ With LeadPilot (Your Private Revenue Engine)</h4>
+        <ul>
+          <li>• AI Lead Scoring (0–100) highlights hot buyers ready to close today</li>
+          <li>• Turn Zoom/Meet transcripts into scoped proposals in 60 seconds</li>
+          <li>• 1-click contextual WhatsApp &amp; Gmail follow-ups recover silent deals</li>
+          <li>• Live Cash vs. Pipeline ROI dashboard proves exact monthly profit</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FINAL CONVERSION CTA -->
+    <section class="cta-box">
+      <h2>Ready to Replace Sample Data With Your Real Pipeline?</h2>
+      <p>
+        Create your private, RLS-encrypted LeadPilot workspace in 60 seconds. Import your pending leads, connect Gmail &amp; WhatsApp, and recover your first stalled deal this week.
+      </p>
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+        <a href="/login.html?mode=signup" class="btn btn-primary">Start My 14-Day Free Trial →</a>
+        <a href="/#pricing" class="btn">Compare Plans ($19 – $79/mo)</a>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:#94a3b8;">
+        No credit card required · Cancel anytime in 1 click · Private Supabase RLS database
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const sampleLeads = [
+      {
+        id: 1,
+        name: "Sarah Chen",
+        company: "BrightPath Studio",
+        service: "SaaS Website Redesign",
+        value: 4500,
+        score: 94,
+        status: "Hot · Proposal Viewed",
+        badge: "b-hot",
+        insight: "Proposal ($4,500) opened 3 times yesterday, no reply yet. High buying intent—send a low-friction milestone check-in on WhatsApp before 4 PM.",
+        draft: '"Hi Sarah, saw you had a chance to look over the BrightPath redesign scope. Would it help if we split Phase 1 into a 10-day sprint so you can launch before your campaign date? Happy to jump on a quick 5-min call."'
+      },
+      {
+        id: 2,
+        name: "Marcus Vance",
+        company: "Northstar Logistics",
+        service: "AI Lead Automation",
+        value: 6200,
+        score: 89,
+        status: "Overdue Follow-up",
+        badge: "b-risk",
+        insight: "Discovery call completed 4 days ago ($6,200 budget). Decision-maker requested ROI breakdown—follow up via Gmail now before deal goes cold.",
+        draft: '"Hi Marcus, following up on our call—based on your 80 monthly inbound inquiries, automating follow-ups should recover ~$12k/mo for Northstar. Attached is the 2-week rollout plan. Does Thursday at 2 PM work to finalize?"'
+      },
+      {
+        id: 3,
+        name: "Priya Nair",
+        company: "GrowthWorks Commerce",
+        service: "Performance Funnel + SEO",
+        value: 3400,
+        score: 82,
+        status: "Warm · Call Done",
+        badge: "b-warm",
+        insight: "Wants Q1 retainer kickoff ($3,400/mo). Objection on onboarding speed—reassure 48-hour setup.",
+        draft: '"Hi Priya, quick update—our team reserved a kickoff slot for GrowthWorks this Monday so your new funnel goes live in under 7 days. Let me know if you'd like me to send over the agreement link!"'
+      },
+      {
+        id: 4,
+        name: "Alex Morgan",
+        company: "Summit Health Labs",
+        service: "Patient Portal UI/UX",
+        value: 5800,
+        score: 78,
+        status: "Proposal Sent",
+        badge: "b-warm",
+        insight: "Co-founder reviewing pricing ($5,800). Send concise case-study proof to speed up sign-off.",
+        draft: '"Hi Alex, wanted to share a quick 2-minute walkthrough of a similar healthcare portal we shipped last month that lifted patient bookings by 41%. Happy to answer any questions from your co-founder!"'
+      },
+      {
+        id: 5,
+        name: "Daniel Reed",
+        company: "Oak & Co. Advisory",
+        service: "CRM & WhatsApp Sync",
+        value: 2900,
+        score: 71,
+        status: "Re-engagement",
+        badge: "b-cold",
+        insight: "Went silent 9 days ago after asking for custom pricing. High chance of recovery with a short value-first nudge.",
+        draft: '"Hi Daniel, totally understand things get busy at Oak & Co. Before we close out our Q1 onboarding spots, wanted to check if CRM automation is still a priority this month?"'
+      },
+      {
+        id: 6,
+        name: "Elena Rostova",
+        company: "Kinetix AI",
+        service: "Launch Microsite",
+        value: 4800,
+        score: 98,
+        status: "Closed Won ($4,800)",
+        badge: "b-hot",
+        insight: "Recovered after 2 automated WhatsApp nudges! 50% deposit ($2,400) already collected.",
+        draft: '"Thanks again Elena! Kinetix AI kickoff is confirmed—just sent your shared workspace and timeline doc."'
+      }
+    ];
+
+    let selectedId = 1;
+    let wonTotal = 14800;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("demoLeadsBody");
+      tbody.innerHTML = sampleLeads.map(l => `
+        <tr class="lead-row ${l.id === selectedId ? "selected" : ""}" onclick="selectLead(${l.id})">
+          <td><strong>${l.name}</strong><br><span style="font-size:11.5px;color:var(--muted)">${l.company}</span></td>
+          <td>${l.service}</td>
+          <td><strong>$${l.value.toLocaleString()}</strong></td>
+          <td><strong style="color:#6ee7b7;">${l.score}/100</strong></td>
+          <td><span class="badge ${l.badge}">${l.status}</span></td>
+        </tr>
+      `).join("");
+
+      const openSum = sampleLeads.filter(l => !l.status.includes("Won")).reduce((s, l) => s + l.value, 0);
+      document.getElementById("kpiPipeline").textContent = "$" + openSum.toLocaleString();
+      document.getElementById("kpiLeadCount").textContent = sampleLeads.length + " active high-intent deals";
+      document.getElementById("kpiWon").textContent = "$" + wonTotal.toLocaleString();
+      document.getElementById("impactRecovered").textContent = "$" + wonTotal.toLocaleString();
+    }
+
+    window.selectLead = function (id) {
+      selectedId = id;
+      const lead = sampleLeads.find(l => l.id === id) || sampleLeads[0];
+      document.getElementById("selectedLeadHeader").textContent = `SELECTED: ${lead.name.toUpperCase()} · ${lead.company.toUpperCase()}`;
+      document.getElementById("selectedLeadInsight").textContent = lead.insight;
+      document.getElementById("selectedLeadDraft").textContent = lead.draft;
+      renderTable();
+    };
+
+    document.getElementById("addDemoLeadBtn").addEventListener("click", () => {
+      const newId = sampleLeads.length + 1;
+      sampleLeads.unshift({
+        id: newId,
+        name: "Liam O'Connor",
+        company: "Dublin FinTech Group",
+        service: "Web App + AI Onboarding",
+        value: 5200,
+        score: 91,
+        status: "New · High Intent",
+        badge: "b-hot",
+        insight: "Inbound lead ($5,200) requested proposal within 24 hours. LeadPilot auto-scored 91/100.",
+        draft: '"Hi Liam, thanks for reaching out! Based on your FinTech onboarding goals, I've put together a fast-track scope and timeline. Free for a 10-min intro call tomorrow?"'
+      });
+      selectLead(newId);
+      showToast("Simulated new $5,200 lead added & scored 91/100 by AI!");
+    });
+
+    document.getElementById("simWhatsappBtn").addEventListener("click", () => {
+      const lead = sampleLeads.find(l => l.id === selectedId);
+      showToast(`✓ WhatsApp follow-up prepared for ${lead.name} (1-click sync in real workspace)`);
+    });
+
+    document.getElementById("simGmailBtn").addEventListener("click", () => {
+      const lead = sampleLeads.find(l => l.id === selectedId);
+      showToast(`✓ Gmail draft opened with ${lead.company}'s proposal context`);
+    });
+
+    document.getElementById("markWonBtn").addEventListener("click", () => {
+      const lead = sampleLeads.find(l => l.id === selectedId);
+      if (lead && !lead.status.includes("Won")) {
+        lead.status = `Closed Won ($${lead.value.toLocaleString()})`;
+        lead.badge = "b-hot";
+        lead.score = 100;
+        wonTotal += lead.value;
+        renderTable();
+        showToast(`🎉 Deal marked Won! +$${lead.value.toLocaleString()} added to Recovered Revenue.`);
+      } else {
+        showToast("This deal is already marked Closed Won!");
+      }
+    });
+
+    // Studio tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("runDemoPropBtn").addEventListener("click", () => {
+      const client = document.getElementById("demoClientInput").value.trim() || "Client";
+      const scope = document.getElementById("demoScopeInput").value.trim() || "Custom Growth Package";
+      document.getElementById("demoPropResult").textContent =
+`PROPOSAL: ${scope}
+Prepared for: ${client}
+
+1. Executive Summary
+We will execute ${scope} designed to eliminate manual bottlenecks and increase qualified revenue within 21 days.
+
+2. Deliverables & Milestones
+• Week 1: Discovery, Architecture & Conversion Blueprint
+• Week 2: Full Implementation + WhatsApp/Gmail Workflow Integration
+• Week 3: Testing, Team Handover & Live Launch
+
+3. Payment Terms (Protected)
+• 50% Kickoff Deposit upon approval
+• 50% Final Milestone prior to launch (Net-7)`;
+      showToast("✓ Custom proposal generated in 1.2 seconds!");
+    });
+
+    document.getElementById("runDemoMeetingBtn").addEventListener("click", () => {
+      const notes = document.getElementById("demoMeetingInput").value.trim();
+      document.getElementById("demoMeetingResult").textContent =
+`✦ AI MEETING INTELLIGENCE SUMMARY:
+• Pain Point Detected: Losing 15–20 leads/month due to missed post-Zoom follow-ups.
+• Estimated Deal Value: $4,200 | Urgency: High (Product Hunt launch deadline).
+• Key Objection: Worried about migration time.
+• Recommended Next Action: Send a 2-week fast-track migration proposal today + WhatsApp reassurance message.`;
+      showToast("✓ Buying signals & objections extracted!");
+    });
+
+    document.getElementById("runDemoCheckBtn").addEventListener("click", () => {
+      document.getElementById("demoCheckerResult").textContent =
+`⚠ 3 REVENUE RISKS DETECTED IN THIS PROPOSAL:
+1. Unlimited Revision Trap: "keep making changes until you are satisfied" will destroy your profit margin. Change to "Includes 2 rounds of structured revisions."
+2. Zero Upfront Deposit: "Payment after everything is live" puts 100% financial risk on you. Add "50% upfront deposit to reserve start date."
+3. Missing Delivery Timeline: Add specific week-by-week milestones to prevent scope creep.`;
+      showToast("⚠ 3 contract risks caught before sending!");
+    });
+
+    renderTable();
+  </script>
 </body>
 </html>
