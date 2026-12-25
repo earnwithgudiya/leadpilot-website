@@ -1654,6 +1654,29 @@ async function installLeadPilot(){
     });
   }
 
+  function getSupabaseConfigFromPage() {
+    let sbUrl = "", sbKey = "", accessToken = "";
+    // 1. Scan page scripts for Supabase URL and Anon Key
+    document.querySelectorAll("script").forEach((s) => {
+      const txt = s.textContent || "";
+      const urlMatch = txt.match(/https:\/\/[a-z0-9-]+\.supabase\.co/i);
+      const keyMatch = txt.match(/eyJ[a-zA-Z0-9_-]{30,}\.[a-zA-Z0-9_-]{30,}\.[a-zA-Z0-9_-]{20,}/);
+      if (urlMatch && !sbUrl) sbUrl = urlMatch[0];
+      if (keyMatch && !sbKey) sbKey = keyMatch[0];
+    });
+    // 2. Get logged-in user token from localStorage
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("sb-") && k.endsWith("-auth-token")) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(k) || "{}");
+          if (parsed.access_token) accessToken = parsed.access_token;
+        } catch (e) {}
+      }
+    }
+    return { sbUrl, sbKey, accessToken };
+  }
+
   genBtn?.addEventListener("click", async () => {
     if (!activeBlob) {
       alert("Please upload an audio/video file or record a voice note first.");
@@ -1661,20 +1684,36 @@ async function installLeadPilot(){
     }
     progressEl.textContent = "Listening & generating proposal...";
     genBtn.disabled = true;
+
     try {
       const base64Data = await blobToBase64(activeBlob);
-      const client = window.supabaseClient || window._supabase || window.supabase;
-      const { data, error } = await client.functions.invoke("media-proposal", {
-        body: {
-          action: "media_to_proposal",
+      const { sbUrl, sbKey, accessToken } = getSupabaseConfigFromPage();
+
+      if (!sbUrl || !sbKey) {
+        throw new Error("Supabase URL/Key not detected on page.");
+      }
+
+      const resp = await fetch(`${sbUrl}/functions/v1/media-proposal`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": sbKey,
+          "Authorization": `Bearer ${accessToken || sbKey}`,
+        },
+        body: JSON.stringify({
           audioBase64: base64Data,
           mimeType: activeMime,
           clientName: document.getElementById("lpVoiceClient").value,
           proposalTitle: document.getElementById("lpVoiceTitle").value,
           currency: document.getElementById("lpVoiceCurrency").value,
-        },
+        }),
       });
-      if (error) throw error;
+
+      const data = await resp.json();
+      if (!resp.ok || data.error) {
+        throw new Error(data.error || `Server error (${resp.status})`);
+      }
+
       const res = data.result || {};
       document.getElementById("lpExtractedSummary").textContent = res.extracted_summary || "";
       document.getElementById("lpGeneratedVoiceProposal").value = res.proposal_markdown || "";
@@ -1705,6 +1744,7 @@ async function installLeadPilot(){
   });
 })();
 </script>
+
 
 </body>
 </html>
