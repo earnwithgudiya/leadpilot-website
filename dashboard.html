@@ -1514,90 +1514,16 @@ const DEMO_INQUIRY_EMAIL = "ADD_YOUR_EMAIL_HERE";
 })();
 </script>
 
-<script>
-if("serviceWorker" in navigator && location.hostname!=="localhost"){
- window.addEventListener("load",()=>navigator.serviceWorker.register("/leadpilot-website/service-worker.js",{scope:"/leadpilot-website/"}).catch(err=>console.warn("PWA setup:",err)));
-}
-let leadPilotInstallPrompt=null;
-window.addEventListener("beforeinstallprompt",event=>{
- event.preventDefault();leadPilotInstallPrompt=event;
- const button=document.getElementById("installAppBtn");if(button)button.hidden=false;
-});
-window.addEventListener("appinstalled",()=>{leadPilotInstallPrompt=null;const b=document.getElementById("installAppBtn");if(b)b.hidden=true;});
-async function installLeadPilot(){
- if(!leadPilotInstallPrompt){alert("To install: open your browser menu and choose 'Install app' or 'Add to Home screen'.");return;}
- leadPilotInstallPrompt.prompt();await leadPilotInstallPrompt.userChoice;leadPilotInstallPrompt=null;
-}
-</script>
-<script src="leadpilot-3d.js" defer></script>
- <!-- MULTIMODAL VOICE & VIDEO PROPOSAL GENERATOR ADD-ON -->
-<section id="voiceVideoProposalStudio" style="max-width:980px;margin:24px auto;padding:22px;border-radius:18px;background:#0e223d;border:1px solid rgba(56,211,190,0.35);color:#f8fafc;font-family:inherit;">
-  <div style="margin-bottom:14px;">
-    <span style="font-size:11px;font-weight:800;letter-spacing:1px;color:#34d399;text-transform:uppercase;">NEW · MULTIMODAL AI STUDIO</span>
-    <h2 style="margin:4px 0 2px;font-size:20px;">🎙️ Audio / Video Call &amp; Voice Note → Proposal Generator</h2>
-    <p style="margin:0;font-size:13px;color:#94a3b8;">Upload a client call recording (.mp3, .mp4, .wav, .m4a) or record your voice note to generate a full proposal + AI voice pitch.</p>
-  </div>
-
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:14px;">
-    <div>
-      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#cbd5e1;">1. Upload Audio or Video File (Max 12 MB)</label>
-      <input type="file" id="lpMediaFile" accept="audio/*,video/mp4,video/webm,.mp3,.wav,.m4a,.ogg" style="width:100%;padding:9px;border-radius:10px;background:#071528;border:1px solid rgba(148,163,184,0.25);color:#f8fafc;font-size:12.5px;" />
-    </div>
-    <div>
-      <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#cbd5e1;">2. Or Record Live Voice Note</label>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <button type="button" id="lpRecordBtn" style="padding:9px 14px;border-radius:10px;border:none;background:#10b981;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;">🎙️ Start Recording</button>
-        <span id="lpRecordStatus" style="font-size:12px;color:#94a3b8;">Ready</span>
-      </div>
-    </div>
-  </div>
-
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px;">
-    <input type="text" id="lpVoiceClient" placeholder="Client / Company Name (optional)" style="padding:10px;border-radius:10px;background:#071528;border:1px solid rgba(148,163,184,0.25);color:#fff;font-size:13px;" />
-    <input type="text" id="lpVoiceTitle" placeholder="Proposal Title (e.g. Web Redesign)" style="padding:10px;border-radius:10px;background:#071528;border:1px solid rgba(148,163,184,0.25);color:#fff;font-size:13px;" />
-    <select id="lpVoiceCurrency" style="padding:10px;border-radius:10px;background:#071528;border:1px solid rgba(148,163,184,0.25);color:#fff;font-size:13px;">
-      <option value="USD">USD ($)</option>
-      <option value="INR">INR (₹)</option>
-      <option value="EUR">EUR (€)</option>
-      <option value="GBP">GBP (£)</option>
-      <option value="AED">AED</option>
-    </select>
-  </div>
-
-  <button type="button" id="lpGenerateMediaProposalBtn" style="padding:11px 18px;border-radius:10px;border:none;background:linear-gradient(110deg,#10b981,#0284c7);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;">
-    ✦ Generate Proposal &amp; Voice Pitch from Recording
-  </button>
-  <span id="lpMediaProgress" style="margin-left:10px;font-size:12.5px;color:#38bdf8;"></span>
-
-  <div id="lpMediaOutputWrap" style="display:none;margin-top:18px;padding-top:16px;border-top:1px solid rgba(148,163,184,0.2);">
-    <div style="margin-bottom:14px;padding:12px;border-radius:12px;background:#071528;border:1px solid rgba(56,189,248,0.25);">
-      <strong style="font-size:12px;color:#38bdf8;display:block;margin-bottom:4px;">EXTRACTED CALL / VOICE INSIGHTS</strong>
-      <div id="lpExtractedSummary" style="font-size:13px;color:#e2e8f0;white-space:pre-line;"></div>
-    </div>
-
-    <div style="margin-bottom:14px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <strong style="font-size:13px;color:#6ee7b7;">GENERATED CLIENT PROPOSAL</strong>
-        <button type="button" id="lpCopyVoiceProposal" style="padding:5px 10px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:#142d52;color:#fff;font-size:12px;cursor:pointer;">Copy Proposal</button>
-      </div>
-      <textarea id="lpGeneratedVoiceProposal" rows="10" style="width:100%;padding:12px;border-radius:12px;background:#071528;border:1px solid rgba(148,163,184,0.25);color:#f8fafc;font-size:13px;line-height:1.5;"></textarea>
-    </div>
-
-    <div style="padding:12px;border-radius:12px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.35);">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-        <strong style="font-size:13px;color:#6ee7b7;">🔊 AI VOICE PITCH SCRIPT (Send on WhatsApp / Loom)</strong>
-        <div style="display:flex;gap:8px;">
-          <button type="button" id="lpSpeakPitchBtn" style="padding:6px 12px;border-radius:8px;border:none;background:#10b981;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">▶ Listen Voiceover</button>
-          <button type="button" id="lpStopPitchBtn" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:#071528;color:#fff;font-size:12px;cursor:pointer;">■ Stop</button>
-        </div>
-      </div>
-      <p id="lpVoicePitchText" style="margin:0;font-size:13px;color:#e2e8f0;line-height:1.5;"></p>
     </div>
   </div>
 </section>
 
 <script>
 (function () {
+  // 1. YAHAN APNI SUPABASE URL AUR ANON KEY PASTE KAREIN:
+  const SB_URL = "https://kpqjdegogmxwmujvolho.supabase.co";
+  const SB_KEY = "sb_publishable_wKR47lrTUT4-W0hO6SZhtA_3F1BpmwD";
+
   let activeBlob = null, activeMime = "", mediaRecorder = null, recordedChunks = [];
   const fileInput = document.getElementById("lpMediaFile");
   const recordBtn = document.getElementById("lpRecordBtn");
@@ -1654,27 +1580,17 @@ async function installLeadPilot(){
     });
   }
 
-  function getSupabaseConfigFromPage() {
-    let sbUrl = "", sbKey = "", accessToken = "";
-    // 1. Scan page scripts for Supabase URL and Anon Key
-    document.querySelectorAll("script").forEach((s) => {
-      const txt = s.textContent || "";
-      const urlMatch = txt.match(/https:\/\/[a-z0-9-]+\.supabase\.co/i);
-      const keyMatch = txt.match(/eyJ[a-zA-Z0-9_-]{30,}\.[a-zA-Z0-9_-]{30,}\.[a-zA-Z0-9_-]{20,}/);
-      if (urlMatch && !sbUrl) sbUrl = urlMatch[0];
-      if (keyMatch && !sbKey) sbKey = keyMatch[0];
-    });
-    // 2. Get logged-in user token from localStorage
+  function getAuthToken() {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (k && k.startsWith("sb-") && k.endsWith("-auth-token")) {
         try {
           const parsed = JSON.parse(localStorage.getItem(k) || "{}");
-          if (parsed.access_token) accessToken = parsed.access_token;
+          if (parsed.access_token) return parsed.access_token;
         } catch (e) {}
       }
     }
-    return { sbUrl, sbKey, accessToken };
+    return "";
   }
 
   genBtn?.addEventListener("click", async () => {
@@ -1687,18 +1603,14 @@ async function installLeadPilot(){
 
     try {
       const base64Data = await blobToBase64(activeBlob);
-      const { sbUrl, sbKey, accessToken } = getSupabaseConfigFromPage();
+      const token = getAuthToken();
 
-      if (!sbUrl || !sbKey) {
-        throw new Error("Supabase URL/Key not detected on page.");
-      }
-
-      const resp = await fetch(`${sbUrl}/functions/v1/media-proposal`, {
+      const resp = await fetch(`${SB_URL}/functions/v1/media-proposal`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "apikey": sbKey,
-          "Authorization": `Bearer ${accessToken || sbKey}`,
+          "apikey": SB_KEY,
+          "Authorization": `Bearer ${token || SB_KEY}`,
         },
         body: JSON.stringify({
           audioBase64: base64Data,
@@ -1744,6 +1656,7 @@ async function installLeadPilot(){
   });
 })();
 </script>
+
 
 
 </body>
