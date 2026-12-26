@@ -1525,6 +1525,66 @@ $("revDealForm").addEventListener("submit",async e=>{e.preventDefault();const st
 $("revPaymentForm").addEventListener("submit",async e=>{e.preventDefault();const ok=await revInsert(revTables.payments,{deal_id:$("revPaymentDeal").value,amount:Number($("revPaymentAmount").value),received_date:$("revPaymentDate").value,payment_method:$("revPaymentMethod").value,reference:$("revPaymentReference").value.trim()},"Payment recorded.");if(ok)e.target.reset()});
 $("revExpenseForm").addEventListener("submit",async e=>{e.preventDefault();const ok=await revInsert(revTables.expenses,{expense_name:$("revExpenseName").value.trim(),amount:Number($("revExpenseAmount").value),category:$("revExpenseCategory").value,expense_date:$("revExpenseDate").value,notes:$("revExpenseNotes").value.trim()},"Expense recorded.");if(ok)e.target.reset()});
 $("revPaymentDate").value=localDate(0);$("revExpenseDate").value=localDate(0);
+ 
+</script>
+<script>
+/* LeadPilot demo enquiry: recipient is intentionally user-configurable. */
+const DEMO_INQUIRY_EMAIL = "ADD_YOUR_EMAIL_HERE";
+(function(){
+ const form=document.getElementById("publicEnquiryForm");
+ if(!form)return;
+ const feedback=document.getElementById("publicEnquiryFeedback");
+ const required=[...form.querySelectorAll("[required]")];
+ function showFieldError(field,message){
+   field.classList.add("invalid-field");
+   let error=field.parentElement.querySelector(".field-error");
+   if(!error){error=document.createElement("small");error.className="field-error";field.insertAdjacentElement("afterend",error)}
+   error.textContent=message;
+ }
+ function clearFieldError(field){
+   field.classList.remove("invalid-field");
+   field.parentElement.querySelector(".field-error")?.remove();
+ }
+ required.forEach(field=>{
+   field.addEventListener("input",()=>clearFieldError(field));
+   field.addEventListener("change",()=>clearFieldError(field));
+ });
+ form.addEventListener("submit",async event=>{
+   event.preventDefault();
+   let firstInvalid=null;
+   required.forEach(field=>{
+     clearFieldError(field);
+     const value=field.value.trim();
+     let message="";
+     if(!value)message="This field is required.";
+     else if(field.type==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))message="Enter a valid work email address.";
+     if(message){showFieldError(field,message);if(!firstInvalid)firstInvalid=field}
+   });
+   if(firstInvalid){feedback.textContent="Please complete the highlighted fields.";feedback.style.display="block";firstInvalid.focus();return}
+   if(DEMO_INQUIRY_EMAIL==="ADD_YOUR_EMAIL_HERE"||!DEMO_INQUIRY_EMAIL.includes("@")){
+     feedback.textContent="Add your receiving email in DEMO_INQUIRY_EMAIL before enabling submissions.";
+     feedback.style.display="block";return;
+   }
+   if(form.querySelector('[name="_honey"]').value)return;
+   const button=form.querySelector('button[type="submit"]');
+   const original=button.textContent;button.disabled=true;button.textContent="Sending request…";
+   feedback.textContent="Sending your demo request…";feedback.style.display="block";
+   try{
+     const response=await fetch("https://formsubmit.co/ajax/"+encodeURIComponent(DEMO_INQUIRY_EMAIL),{
+       method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+       body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+     });
+     const result=await response.json();
+     if(!response.ok||result.success===false)throw new Error(result.message||"Submission could not be sent.");
+     feedback.textContent="Thanks! Your demo request has been submitted. If this is the first submission, FormSubmit may ask the inbox owner to verify the email address.";
+     form.reset();
+   }catch(error){
+     feedback.textContent="We couldn't send your request right now. Please try again later.";
+     console.error("LeadPilot demo enquiry:",error);
+   }finally{button.disabled=false;button.textContent=original}
+ });
+})();
+</script>
  <script>
 (function () {
   let activeBlob = null;
@@ -1723,70 +1783,7 @@ $("revPaymentDate").value=localDate(0);$("revExpenseDate").value=localDate(0);
   });
 
 })();
-</script>
-
-</script>
-
-
-
-<script>
-/* LeadPilot demo enquiry: recipient is intentionally user-configurable. */
-const DEMO_INQUIRY_EMAIL = "ADD_YOUR_EMAIL_HERE";
-(function(){
- const form=document.getElementById("publicEnquiryForm");
- if(!form)return;
- const feedback=document.getElementById("publicEnquiryFeedback");
- const required=[...form.querySelectorAll("[required]")];
- function showFieldError(field,message){
-   field.classList.add("invalid-field");
-   let error=field.parentElement.querySelector(".field-error");
-   if(!error){error=document.createElement("small");error.className="field-error";field.insertAdjacentElement("afterend",error)}
-   error.textContent=message;
- }
- function clearFieldError(field){
-   field.classList.remove("invalid-field");
-   field.parentElement.querySelector(".field-error")?.remove();
- }
- required.forEach(field=>{
-   field.addEventListener("input",()=>clearFieldError(field));
-   field.addEventListener("change",()=>clearFieldError(field));
- });
- form.addEventListener("submit",async event=>{
-   event.preventDefault();
-   let firstInvalid=null;
-   required.forEach(field=>{
-     clearFieldError(field);
-     const value=field.value.trim();
-     let message="";
-     if(!value)message="This field is required.";
-     else if(field.type==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))message="Enter a valid work email address.";
-     if(message){showFieldError(field,message);if(!firstInvalid)firstInvalid=field}
-   });
-   if(firstInvalid){feedback.textContent="Please complete the highlighted fields.";feedback.style.display="block";firstInvalid.focus();return}
-   if(DEMO_INQUIRY_EMAIL==="ADD_YOUR_EMAIL_HERE"||!DEMO_INQUIRY_EMAIL.includes("@")){
-     feedback.textContent="Add your receiving email in DEMO_INQUIRY_EMAIL before enabling submissions.";
-     feedback.style.display="block";return;
-   }
-   if(form.querySelector('[name="_honey"]').value)return;
-   const button=form.querySelector('button[type="submit"]');
-   const original=button.textContent;button.disabled=true;button.textContent="Sending request…";
-   feedback.textContent="Sending your demo request…";feedback.style.display="block";
-   try{
-     const response=await fetch("https://formsubmit.co/ajax/"+encodeURIComponent(DEMO_INQUIRY_EMAIL),{
-       method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-       body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))
-     });
-     const result=await response.json();
-     if(!response.ok||result.success===false)throw new Error(result.message||"Submission could not be sent.");
-     feedback.textContent="Thanks! Your demo request has been submitted. If this is the first submission, FormSubmit may ask the inbox owner to verify the email address.";
-     form.reset();
-   }catch(error){
-     feedback.textContent="We couldn't send your request right now. Please try again later.";
-     console.error("LeadPilot demo enquiry:",error);
-   }finally{button.disabled=false;button.textContent=original}
- });
-})();
-</script>
+ </script>
 </section>
 </body>
 </html>
