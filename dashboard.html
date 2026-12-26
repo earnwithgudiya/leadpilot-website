@@ -529,14 +529,8 @@ body:not(.light-theme) #authGate .public-footer{border-color:#263b60}
 
 </style>
 
-<link rel="stylesheet" href="leadpilot-premium.css">\n<script>
-/* Route protection UX guard. Supabase RLS remains the data security boundary. */
-(function(){
-  var p=location.pathname.replace(/\\/+$/,"")||"/";
-  if(p==="/dashboard" && !sessionStorage.getItem("lp_dashboard_route_allowed")){
-    location.replace("/login");
-  }
-})();
+<link rel="stylesheet" href="leadpilot-premium.css">
+<script>
 </script>
 
 <style id="workspace-only-layout">
@@ -547,13 +541,14 @@ body:not(.light-theme) #authGate .public-footer{border-color:#263b60}
 #lpCookieBanner { display:none !important; }
 #authGate { min-height:100vh; background:transparent !important; }
 .auth-overlay.route-login,
-.auth-overlay.open { display:flex !important; }
+.auth-overlay.open,
+.auth-overlay.initial-login { display:flex !important; }
 </style>
 </head>
 <body>
 <div id="authGate" class="public-shell">
  <!-- Public marketing landing page removed. Auth panel and private workspace retained. -->
- <div class="auth-overlay" id="authPanel" aria-hidden="true">
+ <div class="auth-overlay initial-login" id="authPanel" aria-hidden="false">
   <div class="card auth-card">
    <button class="auth-close" type="button" onclick="goRoute('/')" aria-label="Close sign in">×</button>
    <div class="brand" style="padding:0 0 18px"><div class="logo">L</div><div><strong>LeadPilot</strong><small>YOUR PRIVATE SALES WORKSPACE</small></div></div>
@@ -730,7 +725,7 @@ function goRoute(path){if(location.pathname!==path)history.pushState({},"",path)
 function showAuth(){goRoute("/login");sessionStorage.setItem("lp_dashboard_route_allowed","1")}
 function routePage(){const path=routePath();if(path==="/dashboard"){if(!currentUser){location.replace("/login");return}hideAuth();$("authGate").style.display="block";$("mainApp").style.visibility="visible";applyTheme(dashboardTheme);return}$("mainApp").style.visibility="hidden";$("authGate").style.display="block";applyTheme(publicTheme);showLoginPanel()}
 function showLoginPanel(){const panel=document.getElementById("authPanel");panel.classList.add("open","route-login");panel.setAttribute("aria-hidden","false");setTimeout(()=>document.getElementById("authEmail")?.focus(),80)}
-function hideAuth(){const panel=document.getElementById("authPanel");panel.classList.remove("open","route-login");panel.setAttribute("aria-hidden","true")}
+function hideAuth(){const panel=document.getElementById("authPanel");panel.classList.remove("open","route-login","initial-login");panel.setAttribute("aria-hidden","true")}
 document.getElementById("publicYear").textContent=new Date().getFullYear();
 document.getElementById("authPanel").addEventListener("click",e=>{if(e.target.id==="authPanel")hideAuth()});
 async function enterWorkspace(user){currentUser=user;sessionStorage.setItem("lp_dashboard_route_allowed","1");goRoute("/dashboard");hideAuth();$("authGate").style.display="none";applyTheme(dashboardTheme);$("mainApp").style.visibility="visible";$("accountEmail").textContent=user.email||"Signed in";$("logoutBtn").style.display="inline-block";await loadLeads();await loadRevenue();await refreshGmailStatus()}
