@@ -552,91 +552,7 @@ body:not(.light-theme) #authGate .public-footer{border-color:#263b60}
 </head>
 <body>
 <div id="authGate" class="public-shell">
- <header class="public-nav">
-  <a class="public-brand" href="#home"><span class="public-logo">L</span><span>LeadPilot<small>LEAD RECOVERY WORKSPACE</small></span></a>
-  <nav id="publicNavLinks" aria-label="Public navigation"><a href="#features">Platform</a><a href="#intelligence">Intelligence</a><a href="#workflow">Workflow</a><a href="#plans">Pricing</a><a href="#contact">Contact</a><a href="#faq">FAQ</a></nav>
-  <div class="public-nav-actions"><button class="public-theme-toggle" id="publicThemeToggle" type="button" aria-label="Switch to light mode" title="Switch theme">☀</button><button class="public-menu-toggle" id="publicMenuToggle" type="button" aria-controls="publicNavLinks" aria-expanded="false" aria-label="Open menu">☰</button><button class="btn" id="installAppBtn" type="button" onclick="installLeadPilot()" hidden>Install app</button><button class="btn primary public-signin" type="button" onclick="showAuth()">Sign in / Get started</button></div>
- </header>
- <main class="public-main" id="home">
-  <section class="public-hero">
-   <div class="hero-copy">
-    <span class="public-kicker">AI-POWERED SALES INTELLIGENCE</span>
-    <h1>Find better opportunities. <em>Follow up smarter.</em></h1>
-    <p>Close more deals with smarter lead recovery, buyer insights and follow-ups.</p>
-    <div class="hero-ctas"><button class="btn primary" type="button" onclick="showAuth()">Create your workspace&nbsp; →</button><a class="btn" href="#features">Explore the platform</a><button class="btn" type="button" onclick="openLeadPilotDemo()">Explore Interactive Demo (No Sign-up)</button></div>
-    <div class="hero-proof"><span>✦ Lead management</span><span>✦ Meeting intelligence</span><span>✦ Proposal workflow</span></div>
-   </div>
-   <div class="hero-visual" aria-label="Illustrative LeadPilot sales intelligence dashboard preview">
-    <div class="visual-top"><span>◉ SALES INTELLIGENCE</span><span class="live-dot">● WORKSPACE PREVIEW</span></div>
-    <div class="visual-title">Deal overview <span>↗</span></div>
-    <div class="visual-metrics"><div><small>Pipeline focus</small><strong>Opportunity</strong><i>Lead signals</i></div><div><small>Meeting insight</small><strong>Action-ready</strong><i>Requirements & risks</i></div></div>
-    <div class="visual-chart"><div class="chart-head">Conversation signals <span>Illustrative preview</span></div><div class="chart-bars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:75%"></i><i style="height:62%"></i><i style="height:92%"></i><i style="height:78%"></i></div></div>
-    <div class="visual-task"><b>✦ Next best action</b><span>Prepare a relevant follow-up from the meeting context</span><strong>Review action items&nbsp; →</strong></div>
-   </div>
-  </section>
-  <section class="public-section" id="features"><div class="section-heading"><span class="public-kicker">ONE CONNECTED WORKFLOW</span><h2>From first lead to confident follow-up.</h2><p>Use the tools already inside LeadPilot to keep sales work organised and make the next step clearer.</p></div>
-   <div class="public-feature-grid">
-    <article><b>01</b><h3>Lead management</h3><p>Organise prospects, track lead status and focus attention on the opportunities that need action.</p></article>
-    <article><b>02</b><h3>Meeting intelligence</h3><p>Turn supported meeting transcripts into structured briefs, requirements, pain points, objections, risks and action items.</p></article>
-    <article><b>03</b><h3>Proposal workspace</h3><p>Create proposal drafts, review gaps and keep proposal work connected to the sales conversation.</p></article>
-    <article><b>04</b><h3>Follow-up assistance</h3><p>Prepare contextual follow-up drafts and manage your follow-up queue from one workspace.</p></article>
-    <article><b>05</b><h3>Gmail workflow</h3><p>Connect supported Gmail actions to help keep outreach and follow-up work close to your sales process.</p></article>
-    <article><b>06</b><h3>Private workspace</h3><p>Sign in to access your own saved leads and work. Your account is separate from other users.</p></article>
-   </div>
-  </section>
-  <section class="public-section intel-section" id="intelligence">
-   <div class="intel-inner"><div class="intel-grid">
-    <div class="intel-copy"><span class="public-kicker">CONNECTED SALES INTELLIGENCE</span><h2>See the whole deal.<br><em style="font-style:normal;color:#7bc7ff">Not just another task list.</em></h2><p>LeadPilot connects the context around a sales opportunity—from the first lead record to meeting signals, proposal readiness and the next follow-up—so teams can work with a clearer picture.</p>
-     <div class="intel-points"><div><i>✓</i> Lead context and priority signals</div><div><i>✓</i> Meeting requirements, objections and risks</div><div><i>✓</i> Proposal review and follow-up preparation</div></div>
-    </div>
-    <div class="intel-board" aria-label="Illustrative sales intelligence workflow diagram"><div class="board-head"><b>THE LEAD-TO-OPPORTUNITY FLOW</b><small>● PRODUCT CONCEPT</small></div>
-     <div class="flow-map"><div class="flow-node"><i>◎</i><b>Lead</b><span>Capture context</span></div><div class="flow-node"><i>◈</i><b>Meeting</b><span>Understand buyer</span></div><div class="flow-node"><i>▤</i><b>Proposal</b><span>Prepare response</span></div><div class="flow-node"><i>↗</i><b>Follow-up</b><span>Move forward</span></div></div>
-     <div class="signal-row"><div class="signal-card"><small>INTELLIGENCE LAYER</small><strong>Buyer signals</strong><em>Needs · objections · intent</em></div><div class="signal-card"><small>EXECUTION LAYER</small><strong>Next best action</strong><em>Owners · tasks · timing</em></div></div>
-    </div>
-   </div></div>
-  </section>
-  <section class="analytics-section" aria-label="Illustrative analytics preview"><div class="section-heading"><span class="public-kicker">A CLEARER VIEW OF YOUR PIPELINE</span><h2>Turn sales activity into useful visibility.</h2><p>Explore the kinds of views available in a connected sales workspace. The figures and charts below are illustrative—not live customer data.</p></div>
-   <div class="analytics-shell"><div class="analytics-head"><h3>Sales performance overview</h3><span class="preview-label">ILLUSTRATIVE PRODUCT PREVIEW</span></div>
-    <div class="analytics-cards"><div class="analytics-card"><small>Open opportunities</small><strong>128</strong><span>↗ Example metric</span></div><div class="analytics-card"><small>Follow-ups due</small><strong>24</strong><span>Action queue</span></div><div class="analytics-card"><small>Won opportunities</small><strong>36</strong><span>Example outcome</span></div></div>
-    <div class="chart-area"><div class="chart-panel"><h4>Pipeline activity · sample trend</h4><svg class="trend-svg" viewBox="0 0 620 205" role="img" aria-label="Illustrative rising pipeline activity line chart"><defs><linearGradient id="trendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5caeff" stop-opacity=".35"/><stop offset="1" stop-color="#5caeff" stop-opacity="0"/></linearGradient></defs><g stroke="#253a58" stroke-width="1"><path d="M42 25H600M42 65H600M42 105H600M42 145H600M42 185H600"/></g><path d="M42 157 C95 148 110 123 155 132 S225 105 265 116 S330 70 375 91 S455 56 495 68 S555 30 600 39 L600 185 L42 185Z" fill="url(#trendFill)"/><path d="M42 157 C95 148 110 123 155 132 S225 105 265 116 S330 70 375 91 S455 56 495 68 S555 30 600 39" fill="none" stroke="#67c5ff" stroke-width="3" stroke-linecap="round"/><g fill="#8fa8cb" font-size="10"><text x="42" y="201">Week 1</text><text x="175" y="201">Week 2</text><text x="310" y="201">Week 3</text><text x="445" y="201">Week 4</text><text x="570" y="201">Now</text></g><g fill="#8fe5ed"><circle cx="42" cy="157" r="4"/><circle cx="155" cy="132" r="4"/><circle cx="265" cy="116" r="4"/><circle cx="375" cy="91" r="4"/><circle cx="495" cy="68" r="4"/><circle cx="600" cy="39" r="4"/></g></svg><div class="chart-legend"><span><i></i>Example pipeline activity</span></div></div>
-     <div class="chart-panel"><h4>Opportunity stage mix · sample</h4><div class="donut-wrap"><div class="donut" role="img" aria-label="Illustrative opportunity stage mix chart"></div><div class="donut-legend"><span>New · 42%</span><span>Qualified · 30%</span><span>Proposal · 16%</span><span>Other · 12%</span></div></div></div>
-    </div>
-   </div>
-  </section>
-  <section class="public-section workflow-section" id="workflow"><div class="section-heading"><span class="public-kicker">A CLEARER SALES PROCESS</span><h2>Less scattered work. More useful context.</h2><p>One connected path from the first lead to the next meaningful action.</p></div><div class="workflow-steps"><div><b>01</b><h3>Capture</h3><p>Add and organise leads, contact details and opportunity context in your private workspace.</p></div><div><b>02</b><h3>Understand</h3><p>Review meeting context, buyer needs, objections and signals before deciding what to do next.</p></div><div><b>03</b><h3>Prepare</h3><p>Build proposal drafts and relevant follow-ups with the conversation context close at hand.</p></div><div><b>04</b><h3>Move forward</h3><p>Track priorities and follow-up actions so the next step is easier to see.</p></div></div></section>
-  <section class="public-section plans-section" id="plans"><div class="section-heading"><span class="public-kicker">SIMPLE, TRANSPARENT PLANS</span><h2>Choose how you want to grow.</h2><p>Plan previews only. Paid checkout, billing and subscription limits are not active yet.</p></div><div class="plan-grid">
-   <article class="plan-tile"><span class="plan-label">GET STARTED</span><h3>Starter</h3><div class="price">Free</div><p>Explore the core LeadPilot workspace and organise your sales activity.</p><ul><li>Lead workspace</li><li>Follow-up organisation</li><li>Core dashboard access</li></ul><button class="btn" type="button" onclick="showAuth()">Create account</button></article>
-   <article class="plan-tile featured"><span class="plan-label">FOR GROWING TEAMS</span><h3>Professional</h3><div class="price">$29 <small>/ user / month · preview</small></div><p>For individuals and small teams building a consistent sales process.</p><ul><li>AI Sales Studio tools</li><li>Meeting intelligence workflow</li><li>Proposal workspace</li></ul><button class="btn primary" type="button" onclick="showAuth()">Explore workspace</button></article>
-   <article class="plan-tile"><span class="plan-label">TEAM WORKFLOW</span><h3>Business</h3><div class="price">$79 <small>/ user / month · preview</small></div><p>For teams coordinating more opportunities and shared sales workflows.</p><ul><li>Professional plan preview</li><li>Expanded team workflow concept</li><li>Priority support concept</li></ul><button class="btn" type="button" onclick="showAuth()">Explore workspace</button></article>
-   <article class="plan-tile"><span class="plan-label">CUSTOM NEEDS</span><h3>Enterprise</h3><div class="price">Custom</div><p>Discuss tailored requirements for larger or more specialised teams.</p><ul><li>Custom setup discussion</li><li>Integration requirements</li><li>Deployment planning</li></ul><button class="btn" type="button" onclick="showAuth()">Get started</button></article>
-  </div><p class="billing-note">All paid prices and plan features are previews for planning purposes only. No payment will be collected and no paid subscription is activated from this page.</p></section>
-  <section class="public-section contact-section" id="contact"><div class="contact-inner"><div class="contact-copy"><span class="public-kicker">LET’S TALK ABOUT YOUR WORKFLOW</span><h2>Make every sales conversation easier to act on.</h2><p>Tell us what you want to organise. Share a few details and our team can follow up about a suitable LeadPilot demo.</p></div><form class="contact-form" id="publicEnquiryForm"><div class="form-grid"><div><label for="publicName">Full name <span class="required-star">*</span></label><input id="publicName" name="name" maxlength="80" placeholder="Your full name" autocomplete="name" required></div><div><label for="publicEmail">Work email <span class="required-star">*</span></label><input id="publicEmail" name="email" type="email" maxlength="160" placeholder="you@company.com" autocomplete="email" required></div><div class="full"><label for="publicCompany">Company name <span class="required-star">*</span></label><input id="publicCompany" name="company" maxlength="100" placeholder="Company name" autocomplete="organization" required></div><div class="full"><label for="publicInterest">What would you like help with? <span class="required-star">*</span></label><select id="publicInterest" name="interest" required><option>Lead management</option><option>Meeting intelligence</option><option>Proposal workflow</option><option>Sales follow-ups</option><option>Team / enterprise requirements</option></select></div><div class="full"><label for="publicMessage">A little about your needs</label><textarea id="publicMessage" name="message" rows="3" maxlength="1000" placeholder="Tell us about your current sales workflow..."></textarea></div></div><input class="form-honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="_subject" value="New LeadPilot demo request"><input type="hidden" name="_template" value="table"><p class="form-foot">Fields marked <span class="required-star">*</span> are required. Your details will be sent to the LeadPilot demo enquiries inbox.</p><button class="btn primary" type="submit">Request a demo&nbsp; →</button><div class="contact-feedback" id="publicEnquiryFeedback" role="status"></div></form></div></section>
-  <section class="security-strip"><div class="security-inner"><div><h3>Your workspace. Your account. Your sales data.</h3><p>LeadPilot uses authenticated workspace access and account-scoped data controls. Actual security depends on correct account configuration and connected services; review the platform's security and privacy information before production use.</p></div><span class="security-badge">◈ ACCOUNT-BASED ACCESS</span></div></section>
-  <section class="faq-section" id="faq"><div class="section-heading"><span class="public-kicker">GOOD TO KNOW</span><h2>Frequently asked questions</h2></div><div class="faq-list">
-   <details><summary>What is LeadPilot?</summary><p>LeadPilot is an AI-assisted sales workspace for organising leads, understanding meeting context, preparing proposals and managing follow-ups.</p></details>
-   <details><summary>Does LeadPilot make decisions or send messages automatically?</summary><p>AI-generated insights and drafts are intended to support human review. Review content and confirm actions before sending or relying on it.</p></details>
-   <details><summary>Are the charts on this page live account data?</summary><p>No. Public-page charts and figures are illustrative product previews. Your private workspace displays data associated with your account.</p></details>
-   <details><summary>Are paid subscriptions available now?</summary><p>This page currently provides early access to the workspace. Paid plans, checkout and subscription limits should not be considered active until billing is enabled and published.</p></details>
-  </div></section>
-  <footer class="public-footer">
-   <span>© <span id="publicYear"></span> LeadPilot. All rights reserved.</span>
-   <span>AI-assisted sales workflow · Created by Rakhi Arya</span>
-   <nav class="footer-legal-links" aria-label="Legal information">
-    <a href="#lp-privacy">Privacy</a><a href="#lp-terms">Terms</a><a href="#lp-cookies">Cookies</a>
-   </nav>
-   <button type="button" onclick="showAuth()">Sign in</button>
-  </footer>
-  <div class="legal-details" aria-label="Legal information">
-   <details id="lp-privacy"><summary>Privacy Policy</summary><p>LeadPilot processes account details and sales information that users submit to provide its lead-management, meeting-intelligence, proposal and follow-up features. Connected services may process data according to their own policies. Users should avoid uploading unnecessary sensitive information. Data retention, user-request handling and the privacy contact should be confirmed in the published policy before commercial launch.</p></details>
-   <details id="lp-terms"><summary>Terms of Service</summary><p>Users must provide information they are authorised to use and review AI-generated insights, messages and proposals before relying on or sending them. LeadPilot features may change as the service develops. Paid plans, billing, support commitments, liability limits and governing law must be published and reviewed before commercial launch.</p></details>
-   <details id="lp-cookies"><summary>Cookie Policy</summary><p>LeadPilot uses browser storage for essential session and preference functions, including theme and cookie-consent settings. Optional analytics may be used where enabled. Browser settings can be used to clear stored preferences. The deployed analytics and consent configuration should be checked before public launch.</p></details>
-  </div>
- </main>
- <section id="lpDemoPanel" class="public-section" hidden style="max-width:1180px;margin:0 auto;padding:28px"><div class="card"><div class="card-head"><div><span class="public-kicker">INTERACTIVE SAMPLE</span><h2>LeadPilot Sandbox</h2><p>Sample data only — no real leads, messages, or customer records are connected.</p></div><button class="btn" type="button" onclick="closeLeadPilotDemo()">Back to website</button></div><div class="analytics-cards"><div class="analytics-card"><small>Sample leads</small><strong>5</strong><span>Demo records</span></div><div class="analytics-card"><small>Recovery suggestions</small><strong>3</strong><span>Illustrative</span></div><div class="analytics-card"><small>Proposal status</small><strong>Viewed</strong><span>Sample workflow</span></div></div><div class="card" style="margin-top:16px"><h3>Sample lead workspace</h3><div style="overflow:auto"><table><thead><tr><th>Name</th><th>Company</th><th>Status</th><th>Next action</th></tr></thead><tbody><tr><td>John Miller</td><td>Northstar Studio</td><td>Cold</td><td>Prepare re-engagement</td></tr><tr><td>Sarah Chen</td><td>BrightPath</td><td>Proposal sent</td><td>Check decision</td></tr><tr><td>Alex Morgan</td><td>Summit Labs</td><td>Follow-up</td><td>Share meeting recap</td></tr><tr><td>Priya Shah</td><td>GrowthWorks</td><td>New</td><td>Qualify opportunity</td></tr><tr><td>Daniel Reed</td><td>Oak &amp; Co.</td><td>Lost</td><td>Review recovery fit</td></tr></tbody></table></div><h3 style="margin-top:20px">Sample meeting insight</h3><p>Buyer wants a clearer lead follow-up process, CRM visibility and proposal turnaround. Key next step: confirm timeline and decision-maker before sending a final proposal.</p><h3>Sample proposal</h3><p>Sales Workflow Optimisation · Sample scope: lead process review, follow-up templates and reporting setup · Status: Viewed · This is illustrative content only.</p></div></div></section>
- <section class="lp-cookie-banner" id="lpCookieBanner" role="dialog" aria-label="Cookie preferences" aria-live="polite" hidden>
-  <div class="lp-cookie-copy"><strong>Cookie preferences</strong><p>Essential storage keeps LeadPilot working. Optional analytics helps us understand site usage. You can accept or reject optional analytics.</p><a href="#lp-cookies">Read Cookie Policy</a></div>
-  <div class="lp-cookie-actions"><button type="button" class="lp-cookie-reject" id="lpCookieReject">Reject optional</button><button type="button" class="lp-cookie-accept" id="lpCookieAccept">Accept all</button></div>
- </section>
+ <!-- Public marketing landing page removed. Auth panel and private workspace retained. -->
  <div class="auth-overlay" id="authPanel" aria-hidden="true">
   <div class="card auth-card">
    <button class="auth-close" type="button" onclick="goRoute('/')" aria-label="Close sign in">×</button>
@@ -1455,64 +1371,7 @@ $("revPaymentDate").value=localDate(0);$("revExpenseDate").value=localDate(0);
 
 
 
-<script>
-/* LeadPilot demo enquiry: recipient is intentionally user-configurable. */
-const DEMO_INQUIRY_EMAIL = "ADD_YOUR_EMAIL_HERE";
-(function(){
- const form=document.getElementById("publicEnquiryForm");
- if(!form)return;
- const feedback=document.getElementById("publicEnquiryFeedback");
- const required=[...form.querySelectorAll("[required]")];
- function showFieldError(field,message){
-   field.classList.add("invalid-field");
-   let error=field.parentElement.querySelector(".field-error");
-   if(!error){error=document.createElement("small");error.className="field-error";field.insertAdjacentElement("afterend",error)}
-   error.textContent=message;
- }
- function clearFieldError(field){
-   field.classList.remove("invalid-field");
-   field.parentElement.querySelector(".field-error")?.remove();
- }
- required.forEach(field=>{
-   field.addEventListener("input",()=>clearFieldError(field));
-   field.addEventListener("change",()=>clearFieldError(field));
- });
- form.addEventListener("submit",async event=>{
-   event.preventDefault();
-   let firstInvalid=null;
-   required.forEach(field=>{
-     clearFieldError(field);
-     const value=field.value.trim();
-     let message="";
-     if(!value)message="This field is required.";
-     else if(field.type==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))message="Enter a valid work email address.";
-     if(message){showFieldError(field,message);if(!firstInvalid)firstInvalid=field}
-   });
-   if(firstInvalid){feedback.textContent="Please complete the highlighted fields.";feedback.style.display="block";firstInvalid.focus();return}
-   if(DEMO_INQUIRY_EMAIL==="ADD_YOUR_EMAIL_HERE"||!DEMO_INQUIRY_EMAIL.includes("@")){
-     feedback.textContent="Add your receiving email in DEMO_INQUIRY_EMAIL before enabling submissions.";
-     feedback.style.display="block";return;
-   }
-   if(form.querySelector('[name="_honey"]').value)return;
-   const button=form.querySelector('button[type="submit"]');
-   const original=button.textContent;button.disabled=true;button.textContent="Sending request…";
-   feedback.textContent="Sending your demo request…";feedback.style.display="block";
-   try{
-     const response=await fetch("https://formsubmit.co/ajax/"+encodeURIComponent(DEMO_INQUIRY_EMAIL),{
-       method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-       body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))
-     });
-     const result=await response.json();
-     if(!response.ok||result.success===false)throw new Error(result.message||"Submission could not be sent.");
-     feedback.textContent="Thanks! Your demo request has been submitted. If this is the first submission, FormSubmit may ask the inbox owner to verify the email address.";
-     form.reset();
-   }catch(error){
-     feedback.textContent="We couldn't send your request right now. Please try again later.";
-     console.error("LeadPilot demo enquiry:",error);
-   }finally{button.disabled=false;button.textContent=original}
- });
-})();
-</script>
+
 
     </div>
   </div>
